@@ -16,7 +16,15 @@ RewriteRule ^(\.(?!well-known/)|worker/) - [F,L]
   Header always set Cross-Origin-Opener-Policy "same-origin"
 </IfModule>
 
-# Caching: images and fonts rarely change; HTML, CSS and JS keep their names, so stay short.
+# HTML, CSS and JS keep their names, so browsers must recheck them (a cheap 304 when unchanged);
+# Hostinger's CDN otherwise tells browsers to keep them for 7 days.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header always set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Images and fonts rarely change.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 1 hour"
