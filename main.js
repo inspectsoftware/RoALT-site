@@ -89,9 +89,23 @@ function loadDiscord() {
   }).catch(() => {});
 }
 
+// Visitors on this page right now, from the Cloudflare Worker in worker/.
+// A random id per tab, never stored, so a reload counts as a new visitor for up to 60 s.
+const VISITORS_URL = ''; // VISITORS_URL: the deployed Worker address (cd worker && npx wrangler deploy); empty hides the count
+const tabId = crypto.randomUUID();
+function pingVisitors() {
+  if (!VISITORS_URL) return;
+  return getJSON(`${VISITORS_URL}/?id=${tabId}`).then((d) => {
+    setCount('visitors', d.online);
+    document.getElementById('stat-site').hidden = false;
+  }).catch(() => {});
+}
+
 loadReleases();
 loadDiscord();
+pingVisitors();
 // Refresh only while the tab is visible. GitHub allows 60 unauthenticated requests an hour per IP.
 const every = (ms, fn) => setInterval(() => { if (document.visibilityState === 'visible') fn(); }, ms);
 every(60_000, loadDiscord);
 every(300_000, loadReleases);
+every(30_000, pingVisitors);

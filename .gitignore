@@ -1,1 +1,3 @@
 .claude/
+worker/.wrangler/
+node_modules/
