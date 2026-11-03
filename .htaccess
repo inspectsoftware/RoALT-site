@@ -1,0 +1,28 @@
+# Hostinger (LiteSpeed) rules for roalt.dev.
+
+Options -Indexes
+
+# Only the site itself is public: block dotfiles (.git, .claude, .gitignore; .well-known stays open) and the Worker source.
+RewriteEngine On
+RewriteRule ^(\.(?!well-known/)|worker/) - [F,L]
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://discord.com https://roalt-visitors.iusethisemailforkrunker.workers.dev; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+# Caching: images and fonts rarely change; HTML, CSS and JS keep their names, so stay short.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

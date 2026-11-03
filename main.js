@@ -53,11 +53,28 @@ function renderNotes(md) {
   return html + (inList ? '</ul>' : '');
 }
 
+// The release list is ~150 KB and GitHub allows 60 requests an hour per IP,
+// so reuse it across tabs and reloads for `ttl` ms. Only the fields used are kept.
+function cachedJSON(key, url, ttl) {
+  try {
+    const c = JSON.parse(localStorage.getItem(key));
+    if (c && Date.now() - c.at < ttl) return Promise.resolve(c.data);
+  } catch (e) {}
+  return getJSON(url).then((rels) => {
+    const data = rels.map((r) => ({
+      draft: r.draft, prerelease: r.prerelease, tag_name: r.tag_name, published_at: r.published_at, html_url: r.html_url, body: r.body,
+      assets: r.assets.map((a) => ({ name: a.name, size: a.size, download_count: a.download_count, browser_download_url: a.browser_download_url })),
+    }));
+    try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) {}
+    return data;
+  });
+}
+
 // GitHub: latest setup .exe for one-click Download, total downloads, and What's new.
 // Download buttons keep the releases-page href if this fails.
 let newsShown = false;
 function loadReleases() {
-  return getJSON('https://api.github.com/repos/inspectsoftware/RoALT/releases?per_page=100').then((rels) => {
+  return cachedJSON('releases', 'https://api.github.com/repos/inspectsoftware/RoALT/releases?per_page=100', 600_000).then((rels) => {
     const live = rels.filter((r) => !r.draft && !r.prerelease);
     setCount('downloads', rels.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0));
     document.getElementById('stat-dl').hidden = false;
@@ -90,7 +107,7 @@ function loadDiscord() {
 }
 
 // Visitors on this page right now, from the Cloudflare Worker in worker/.
-// A random id per tab, never stored, so a reload counts as a new visitor for up to 60 s.
+// A random id per tab, never stored, so a reload counts as a new visitor for up to 150 s.
 const VISITORS_URL = 'https://roalt-visitors.iusethisemailforkrunker.workers.dev'; // deployed from worker/ with npx wrangler deploy; empty hides the count
 const tabId = crypto.randomUUID();
 function pingVisitors() {
@@ -107,5 +124,5 @@ pingVisitors();
 // Refresh only while the tab is visible. GitHub allows 60 unauthenticated requests an hour per IP.
 const every = (ms, fn) => setInterval(() => { if (document.visibilityState === 'visible') fn(); }, ms);
 every(60_000, loadDiscord);
-every(300_000, loadReleases);
-every(30_000, pingVisitors);
+every(900_000, loadReleases);
+every(60_000, pingVisitors);
