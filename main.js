@@ -18,15 +18,80 @@ swatches.forEach((b) => b.addEventListener('click', () => {
 }));
 markAccent();
 
-// One-click download: point every Download button at the latest setup .exe.
-// Falls back to the releases page (the href in the HTML) if GitHub can't be reached.
-fetch('https://api.github.com/repos/inspectsoftware/RoALT/releases/latest')
-  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then((rel) => {
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const getJSON = (url) => fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+
+// Count a number up from what it shows now; jump straight there under reduced motion.
+function setCount(name, to) {
+  document.querySelectorAll(`[data-count="${name}"]`).forEach((el) => {
+    const from = Number(el.dataset.value || 0);
+    el.dataset.value = to;
+    if (reduced || from === to) { el.textContent = to.toLocaleString(); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 900);
+      el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)).toLocaleString();
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+// Release notes are markdown. Escape first, then turn a small subset into HTML.
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+function renderNotes(md) {
+  let html = '', inList = false;
+  for (const raw of md.split(/\r?\n/)) {
+    const line = raw.trim();
+    const li = line.match(/^[-*] (.*)/);
+    if (inList && !li) { html += '</ul>'; inList = false; }
+    if (li) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inline(li[1])}</li>`; }
+    else if (/^#{1,6} /.test(line)) html += `<h3>${inline(line.replace(/^#+ /, ''))}</h3>`;
+    else if (line) html += `<p>${inline(line)}</p>`;
+  }
+  return html + (inList ? '</ul>' : '');
+}
+
+// GitHub: latest setup .exe for one-click Download, total downloads, and What's new.
+// Download buttons keep the releases-page href if this fails.
+let newsShown = false;
+function loadReleases() {
+  return getJSON('https://api.github.com/repos/inspectsoftware/RoALT/releases?per_page=100').then((rels) => {
+    const live = rels.filter((r) => !r.draft && !r.prerelease);
+    setCount('downloads', rels.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0));
+    document.getElementById('stat-dl').hidden = false;
+    const rel = live[0];
+    if (!rel) return;
     const exe = rel.assets.find((a) => /setup.*\.exe$/i.test(a.name) && !/-dev-/i.test(a.name));
-    if (!exe) return;
-    const mb = (exe.size / 1048576).toFixed(1);
-    document.querySelectorAll('[data-download]').forEach((a) => { a.href = exe.browser_download_url; });
-    document.querySelectorAll('[data-version]').forEach((s) => { s.textContent = `${rel.tag_name} · ${mb} MB · Windows x64`; });
-  })
-  .catch(() => {});
+    if (exe) {
+      const mb = (exe.size / 1048576).toFixed(1);
+      document.querySelectorAll('[data-download]').forEach((a) => { a.href = exe.browser_download_url; });
+      document.querySelectorAll('[data-version]').forEach((s) => { s.textContent = `${rel.tag_name} · ${mb} MB · Windows x64`; });
+    }
+    if (!newsShown && rel.body) {
+      const date = new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('news-title').innerHTML = `RoALT ${esc(rel.tag_name)}<small>Released ${esc(date)}</small>`;
+      document.getElementById('news-body').innerHTML = renderNotes(rel.body);
+      document.getElementById('news-link').href = rel.html_url;
+      document.getElementById('news').hidden = false;
+      newsShown = true;
+    }
+  }).catch(() => {});
+}
+
+// Discord: live online and member counts from the invite.
+function loadDiscord() {
+  return getJSON('https://discord.com/api/v9/invites/qcj68tHKCX?with_counts=true').then((d) => {
+    setCount('online', d.approximate_presence_count);
+    setCount('members', d.approximate_member_count);
+    document.getElementById('stat-dc').hidden = false;
+  }).catch(() => {});
+}
+
+loadReleases();
+loadDiscord();
+// Refresh only while the tab is visible. GitHub allows 60 unauthenticated requests an hour per IP.
+const every = (ms, fn) => setInterval(() => { if (document.visibilityState === 'visible') fn(); }, ms);
+every(60_000, loadDiscord);
+every(300_000, loadReleases);

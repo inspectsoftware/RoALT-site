@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoALT · Roblox account manager for Windows</title>
 <meta name="description" content="Every Roblox account you own, signed in, checked and one click from any game. A fast, local-only account manager and multi-client launcher for Windows.">
+<!-- SITE_URL: replace https://SITE_URL/ below with the real address after deploy, or previews show no image. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://SITE_URL/">
 <meta property="og:title" content="RoALT">
 <meta property="og:description" content="Every Roblox account you own, one click from any game.">
-<meta property="og:image" content="assets/home.png">
+<meta property="og:image" content="https://SITE_URL/assets/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://SITE_URL/assets/home.png">
+<meta name="theme-color" content="#0e0f12">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,9 +74,30 @@
       Source
     </a>
   </div>
-  <p class="fine">One-click installer · no admin rights · <a href="https://github.com/inspectsoftware/RoALT/releases/latest">SHA-256 &amp; all releases</a></p>
+  <div class="stats">
+    <a class="stat raise" id="stat-dl" href="https://github.com/inspectsoftware/RoALT/releases" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      <b data-count="downloads">0</b> downloads
+    </a>
+    <a class="stat raise" id="stat-dc" href="https://discord.gg/qcj68tHKCX" hidden>
+      <span class="live" aria-hidden="true"></span>
+      <b data-count="online">0</b> online · <b data-count="members">0</b> members
+    </a>
+  </div>
+  <p class="fine">Windows may warn on first run: choose <b>More info → Run anyway</b>. No admin rights needed. <a href="https://github.com/inspectsoftware/RoALT/releases/latest">Check the SHA-256</a></p>
   <div class="raise shot">
     <img src="assets/home.png" alt="RoALT's Home page: account tabs, running clients with live previews, and dials for what the clients use" width="1600" height="900">
+  </div>
+</section>
+
+<section id="news" class="wrap section narrow" hidden>
+  <div class="head">
+    <span class="eyebrow">What's new</span>
+    <h2 id="news-title">Latest release</h2>
+  </div>
+  <div class="raise notes">
+    <div id="news-body"></div>
+    <a id="news-link" href="https://github.com/inspectsoftware/RoALT/releases">Full changelog →</a>
   </div>
 </section>
 
@@ -170,7 +197,10 @@
 <footer class="foot">
   <div class="wrap foot-row">
     <span>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</span>
-    <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+    <span class="foot-links">
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+    </span>
   </div>
 </footer>
 
