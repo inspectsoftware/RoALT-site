@@ -1,6 +1,6 @@
 // Set theme before paint so there is no flash. A file, not inline, so the CSP needs no 'unsafe-inline'.
-try {
-  var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  document.documentElement.dataset.theme = t;
-  document.documentElement.dataset.accent = localStorage.getItem('accent') || 'lime';
-} catch (e) {}
+// Storage can throw (site data blocked), so it is read on its own and the defaults still apply.
+var saved = {};
+try { saved = { theme: localStorage.getItem('theme'), accent: localStorage.getItem('accent') }; } catch (e) {}
+document.documentElement.dataset.theme = saved.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+document.documentElement.dataset.accent = saved.accent || 'lime';
