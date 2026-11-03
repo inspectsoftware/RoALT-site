@@ -188,6 +188,7 @@ p { margin: 0; }
 .nf-tag { flex: none; font-family: "Geist Mono", monospace; font-size: 12px; padding: 6px 10px; border-radius: 999px; background: var(--hover); color: #ffa05c; }
 [data-theme="light"] .nf-tag { color: #984304; }
 .nf .lede { max-width: 520px; }
+.nf-soon { font-size: clamp(64px, 12vw, 140px); letter-spacing: -0.05em; }
 .caret { animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
