@@ -33,7 +33,12 @@
 
 <header class="nav">
   <div class="wrap nav-row">
-    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="34" height="34">RoALT</a>
+    <div class="brand-row">
+      <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="34" height="34">RoALT</a>
+      <span class="visitors well" id="stat-site" title="People on this page right now" hidden>
+        <span class="live" aria-hidden="true"></span><b data-count="visitors">0</b><span class="vl">on site now</span>
+      </span>
+    </div>
     <nav class="links" aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
@@ -82,12 +87,7 @@
     <a class="stat raise" id="stat-dc" href="https://discord.gg/qcj68tHKCX" hidden>
       <span class="live" aria-hidden="true"></span>
       <b data-count="online">0</b> online · <b data-count="members">0</b> members
-    </a>
-    <span class="stat raise" id="stat-site" hidden>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-      <b data-count="visitors">0</b> on this page now
-    </span>
-  </div>
+    </a>  </div>
   <p class="fine">Windows may warn on first run: choose <b>More info → Run anyway</b>. No admin rights needed. <a href="https://github.com/inspectsoftware/RoALT/releases/latest">Check the SHA-256</a></p>
   <div class="raise shot">
     <img src="assets/home.png" alt="RoALT's Home page: account tabs, running clients with live previews, and dials for what the clients use" width="1600" height="900">

@@ -167,6 +167,11 @@ p { margin: 0; }
 #news-body ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 #news-body strong { color: var(--text); }
 
+/* Live visitors, beside the logo */
+.brand-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.visitors { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--dim); white-space: nowrap; }
+.visitors b { color: var(--text); font-family: "Geist Mono", monospace; font-weight: 500; font-variant-numeric: tabular-nums; }
+
 .foot-links { display: flex; gap: 20px; }
 .foot { border-top: 1px solid var(--line); }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 13px; color: var(--dim); }
@@ -180,7 +185,16 @@ p { margin: 0; }
   .hero { padding-top: 64px; }
   .cta { flex-direction: column; align-self: stretch; }
   .btn { justify-content: center; }
-  .swatches { gap: 8px; padding: 8px 10px; }
+  .swatches { gap: 6px; padding: 7px 8px; }
+  .sw { width: 18px; height: 18px; }
+  .nav-row { gap: 10px; }
+  .brand { gap: 8px; font-size: 18px; }
+  .brand img { width: 30px; height: 30px; }
+  .brand-row { flex-shrink: 0; }
+  .visitors { padding: 5px 9px; }
+  .vl { display: none; }
+  .brand-row { gap: 10px; }
+  .tools { gap: 10px; }
   .final { padding: 40px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
