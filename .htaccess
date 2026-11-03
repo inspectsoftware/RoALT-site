@@ -1,6 +1,7 @@
 # Hostinger (LiteSpeed) rules for roalt.dev.
 
 Options -Indexes
+ErrorDocument 404 /404.html
 
 # Only the site itself is public: block dotfiles (.git, .claude, .gitignore; .well-known stays open) and the Worker source.
 RewriteEngine On
