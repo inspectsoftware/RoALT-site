@@ -91,7 +91,7 @@ function loadDiscord() {
 
 // Visitors on this page right now, from the Cloudflare Worker in worker/.
 // A random id per tab, never stored, so a reload counts as a new visitor for up to 60 s.
-const VISITORS_URL = ''; // VISITORS_URL: the deployed Worker address (cd worker && npx wrangler deploy); empty hides the count
+const VISITORS_URL = 'https://roalt-visitors.iusethisemailforkrunker.workers.dev'; // deployed from worker/ with npx wrangler deploy; empty hides the count
 const tabId = crypto.randomUUID();
 function pingVisitors() {
   if (!VISITORS_URL) return;
