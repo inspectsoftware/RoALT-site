@@ -269,6 +269,9 @@ button { font: inherit; }
 .fine { margin-top: 30px; color: var(--dim); font: 400 13px/1.6 "Geist Mono", monospace; }
 .fine b { color: var(--text); font-weight: 500; }
 
+.trailer { padding: 14px; border-radius: 28px; }
+.trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 15px; }
+
 /* ---------- Sections ---------- */
 .section { padding-top: 150px; }
 .head { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 56px; }
@@ -468,6 +471,8 @@ textarea.input { min-height: 180px; resize: vertical; }
   .stage { margin-top: 48px; }
   .monitor { padding: 8px 8px 0; border-radius: 18px; }
   .monitor img { border-radius: 10px; }
+  .trailer { padding: 8px; border-radius: 18px; }
+  .trailer iframe { border-radius: 10px; }
   .chin { height: 32px; font-size: 9.5px; }
   .ftag { display: none; }
   .section { padding-top: 96px; }

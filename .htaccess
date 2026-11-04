@@ -8,7 +8,7 @@ RewriteEngine On
 RewriteRule ^(\.(?!well-known/)|worker/) - [F,L]
 
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://tr.rbxcdn.com; connect-src 'self' https://api.github.com https://discord.com https://roalt-visitors.iusethisemailforkrunker.workers.dev; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://tr.rbxcdn.com; connect-src 'self' https://api.github.com https://discord.com https://roalt-visitors.iusethisemailforkrunker.workers.dev; frame-src https://www.youtube-nocookie.com;base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
