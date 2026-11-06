@@ -10,13 +10,15 @@ RewriteRule ^(\.(?!well-known/)|worker/) - [F,L]
 # MAINTENANCE MODE: every address shows maintenance.html with a 503 (search engines keep the site).
 # To bring the site back, delete these three lines.
 ErrorDocument 503 /maintenance.html
-RewriteCond %{REQUEST_URI} !^/(maintenance\.html|style\.css|theme\.js|assets/)
+RewriteCond %{REQUEST_URI} !^/(maintenance\.html|style\.css|assets/)
 RewriteRule ^ - [R=503,L]
 
+# try/ is the RoALT app's demo build, shown in a frame on the home page: hence frame 'self',
+# and data:/blob: images (its sample avatars and client previews).
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://tr.rbxcdn.com; connect-src 'self' https://api.github.com https://discord.com https://roalt-visitors.iusethisemailforkrunker.workers.dev; frame-src https://www.youtube-nocookie.com;base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://discord.com https://roalt-visitors.iusethisemailforkrunker.workers.dev; frame-src 'self' https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests"
   Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "DENY"
+  Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoALT · Roblox account manager for Windows</title>
-<meta name="description" content="Every Roblox account you own, signed in, checked and one click from any game. A fast, local-only account manager and multi-client launcher for Windows.">
+<meta name="description" content="Every Roblox account you own, signed in, checked and one click from any game. A free, local-only account manager and multi-client launcher for Windows. Try the real app right in your browser.">
 <link rel="canonical" href="https://roalt.dev/">
 <!-- Link previews (Discord, X, Slack). Bump ?v= on og.png when it changes: Discord caches by URL. -->
 <meta property="og:type" content="website">
@@ -23,270 +23,273 @@
 <meta name="theme-color" content="#c6f432">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
-<script src="theme.js?v=5"></script>
-<script src="main.js?v=5" defer></script>
+<link rel="preload" href="assets/ui/home.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=7">
+<script src="main.js?v=7" defer></script>
 </head>
 <body>
 
-<!-- Background: trending Roblox games as floating client windows. Built by main.js. -->
-<div class="field" id="field" aria-hidden="true"><div class="sun"></div><div class="pglow"></div><div class="grain"></div></div>
+<svg class="sprite" aria-hidden="true">
+  <!-- RoALT's own island icons (src/ui/Icon.tsx in the app): 16px, 1.5px round strokes. -->
+  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.2 8 2.6l5.5 4.6M4 6v6.4A1.1 1.1 0 0 0 5.1 13.5h5.8a1.1 1.1 0 0 0 1.1-1.1V6M6.6 13.5V10h2.8v3.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.5-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></symbol>
+  <symbol id="i-accounts" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.7"/><path d="M2.9 14c.3-2.7 2.4-4.4 5.1-4.4s4.8 1.7 5.1 4.4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 16 16"><path d="M2.7 10.65a5.3 5.3 0 1 1 10.6 0"/><path d="M8 10.65l2.6-3.4"/></symbol>
+  <symbol id="i-servers" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1.3"/><rect x="2.5" y="9" width="11" height="4.5" rx="1.3"/><path d="M5 4.75h.01M5 11.25h.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 16 16"><path d="M1.5 8.6h2.6L5.8 4l3 8 1.7-3.4h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.9"/><circle cx="8" cy="8" r="5.6" stroke-width="1.9" stroke-linecap="butt" stroke-dasharray="2.15 2.25" stroke-dashoffset="1.1"/><circle cx="8" cy="8" r="1.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 7.6 8.4M12 9.6v2.6a1.3 1.3 0 0 1-1.3 1.3H3.8a1.3 1.3 0 0 1-1.3-1.3V5.3A1.3 1.3 0 0 1 3.8 4h2.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 16 16"><path d="M2.5 8h3M5.5 8c2 0 2-4.5 4.5-4.5M5.5 8c2 0 2 4.5 4.5 4.5M5.5 8H10"/><circle cx="12" cy="3.5" r="1.4"/><circle cx="12" cy="8" r="1.4"/><circle cx="12" cy="12.5" r="1.4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.3"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.3"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.3"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.3"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path class="fill" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></symbol>
+</svg>
 
-<header class="nav">
-  <div class="nav-in glass">
-    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="32" height="32">RoALT</a>
-    <span class="readout glass visitors" id="stat-site" title="People on this page right now" hidden>
-      <span class="live" aria-hidden="true"></span><b data-count="visitors">0</b><span class="vl">on site now</span>
-    </span>
-    <nav class="links" aria-label="Sections">
-      <a href="#trailer">Trailer</a>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#faq">FAQ</a>
-      <a class="keep" href="contact.html">Contact</a>
-    </nav>
-    <span class="sep"></span>
-    <div class="dial well" role="group" aria-label="Accent colour and theme">
-      <button class="sw" data-set-accent="lime" aria-label="Lime accent"><i></i></button>
-      <button class="sw" data-set-accent="blue" aria-label="Blue accent"><i></i></button>
-      <button class="sw" data-set-accent="orange" aria-label="Orange accent"><i></i></button>
-      <button class="sw" data-set-accent="pink" aria-label="Pink accent"><i></i></button>
-      <button class="knob" id="theme-toggle" aria-label="Toggle light and dark theme. Turn with arrow keys for the accent colour." title="Press for light or dark. Turn for colour.">
-        <span class="notch"></span>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </div>
+<header class="bar">
+  <nav class="bar-links" aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="#top" aria-label="RoALT, back to top"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="try/?scenario=busy" data-open="home">Try it</a>
+    <a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
   </div>
 </header>
 
-<main class="over">
-<section id="top" class="wrap hero">
-  <div class="hero-top">
-    <div>
-      <span class="readout glass"><span class="led"></span>Free · Windows 10 &amp; 11 · No telemetry</span>
-      <h1>Every Roblox account you own, <span class="key">one click</span> from any game.</h1>
-    </div>
-    <div class="hero-side">
-      <p class="lede">A fast, local-only account manager and multi-client launcher for Windows. Your cookies stay encrypted on your PC. Nothing is sent anywhere except Roblox.</p>
-      <div class="cta">
-        <a class="btn primary" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span>Download<small data-version>Latest release · Windows x64</small></span>
-        </a>
-        <a class="btn" href="https://discord.gg/qcj68tHKCX">
-          <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
-          Discord
-        </a>
-        <a class="btn" href="https://github.com/inspectsoftware/RoALT">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>
-          Source
-        </a>
-      </div>
-      <div class="stats">
-        <a class="stat glass" id="stat-dl" href="https://github.com/inspectsoftware/RoALT/releases" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <b data-count="downloads">0</b> downloads
-        </a>
-        <a class="stat glass" id="stat-dc" href="https://discord.gg/qcj68tHKCX" hidden>
-          <span class="live" aria-hidden="true"></span>
-          <b data-count="online">0</b> online · <b data-count="members">0</b> members
-        </a>
-      </div>
-    </div>
+<main>
+<section id="top" class="stage">
+  <h1>Every Roblox alt, one click from any game.</h1>
+  <div class="stage-row">
+    <p>A free account manager and multi-client launcher for Windows. Local only.</p>
+    <a class="btn ink" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download<small data-version>for Windows 10 &amp; 11</small></a>
   </div>
 
-  <div class="stage">
-    <span class="ftag t1 readout glass"><span class="led"></span>Auto-rejoin · <b>on</b></span>
-    <span class="ftag t2 readout glass"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>Vault · <b>locked</b></span>
-    <span class="ftag t3 readout glass"><span class="kbd">Ctrl</span><span class="kbd">Enter</span>to play</span>
-    <div class="monitor glass">
-      <img src="assets/home.webp" alt="RoALT's Home page: account tabs, running clients with live previews, and dials for what the clients use" width="1920" height="1200" fetchpriority="high">
-      <div class="chin"><span><span class="led"></span>RoALT · Home</span><span>Local only</span></div>
+  <!-- The deck: the real app, one window per place. assets/ui/*.webp are screenshots of try/ (the app's
+       demo build, `npm run build:demo` in the RoALT repo) taken at 1280×800 with the clients running. -->
+  <div class="deck-wrap">
+    <div class="deck" id="deck">
+      <button class="card" data-place="home" data-name="Home" data-tag="every client, live"><img src="assets/ui/home.webp" alt="RoALT's Home: four accounts playing, each client with its live picture, CPU and memory" width="1280" height="800" fetchpriority="high"></button>
+      <button class="card" data-place="play" data-name="Play" data-tag="who, where, go"><img src="assets/ui/play.webp" alt="Play: pick the accounts, paste where to, and a batch joining one account at a time" width="1280" height="800"></button>
+      <button class="card" data-place="accounts" data-name="Accounts" data-tag="every account, signed in"><img src="assets/ui/accounts.webp" alt="Accounts: nine accounts with their status, groups and a details panel" width="1280" height="800" loading="lazy"></button>
+      <button class="card" data-place="performance" data-name="Performance" data-tag="more clients, less PC"><img src="assets/ui/performance.webp" alt="Performance: Max alts, Balanced and Roblox defaults presets, and an FPS cap" width="1280" height="800" loading="lazy"></button>
+      <button class="card" data-place="servers" data-name="Servers" data-tag="pick the server"><img src="assets/ui/servers.webp" alt="Servers: public servers of a game with players, ping and FPS" width="1280" height="800" loading="lazy"></button>
+      <button class="card" data-place="monitor" data-name="Monitor" data-tag="what each client uses"><img src="assets/ui/monitor.webp" alt="Monitor: CPU, memory, GPU and disk for each running client" width="1280" height="800" loading="lazy"></button>
+      <button class="card" data-place="settings" data-name="Settings" data-tag="yours to set"><img src="assets/ui/settings.webp" alt="Settings, Appearance: theme, accent colour, density, layout, language and motion" width="1280" height="800" loading="lazy"></button>
     </div>
+    <span class="cursor-label" id="cursor-label" aria-hidden="true"><span class="pic"></span><span class="txt"><b></b><span></span></span></span>
   </div>
-  <p class="fine">Windows may warn on first run: choose <b>More info → Run anyway</b>. No admin rights needed. <a href="https://github.com/inspectsoftware/RoALT/releases/latest">Check the SHA-256</a></p>
+
+  <!-- The island, as in the app's title bar: it picks the window on the deck. -->
+  <div class="island" id="island" role="group" aria-label="Choose a window">
+    <span class="ghost" aria-hidden="true"></span>
+    <button class="tile" aria-label="Home" aria-pressed="true"><svg class="i"><use href="#i-home"/></svg><span class="lbl" aria-hidden="true">Home</span></button>
+    <button class="tile" aria-label="Play" aria-pressed="false"><svg class="i"><use href="#i-play"/></svg><span class="lbl" aria-hidden="true">Play</span></button>
+    <button class="tile" aria-label="Accounts" aria-pressed="false"><svg class="i"><use href="#i-accounts"/></svg><span class="lbl" aria-hidden="true">Accounts</span></button>
+    <button class="tile" aria-label="Performance" aria-pressed="false"><svg class="i"><use href="#i-gauge"/></svg><span class="lbl" aria-hidden="true">Performance</span></button>
+    <button class="tile" aria-label="Servers" aria-pressed="false"><svg class="i"><use href="#i-servers"/></svg><span class="lbl" aria-hidden="true">Servers</span></button>
+    <button class="tile" aria-label="Monitor" aria-pressed="false"><svg class="i"><use href="#i-monitor"/></svg><span class="lbl" aria-hidden="true">Monitor</span></button>
+    <button class="tile" aria-label="Settings" aria-pressed="false"><svg class="i"><use href="#i-settings"/></svg><span class="lbl" aria-hidden="true">Settings</span></button>
+    <span class="island-sep" aria-hidden="true"></span>
+    <a class="capsule" href="try/?scenario=busy" data-open="deck"><span class="dot" aria-hidden="true"></span>Open it live</a>
+  </div>
+
+  <div class="corners">
+    <p>Free · Windows 10 &amp; 11<span class="stat" id="stat-dl" hidden> · <b data-count="downloads">0</b> downloads</span></p>
+    <p><span class="stat" id="stat-site" hidden><b data-count="visitors">0</b> here now · </span><span class="stat" id="stat-dc" hidden><a href="https://discord.gg/qcj68tHKCX"><b data-count="online">0</b> on Discord now</a> · </span>No telemetry</p>
+  </div>
 </section>
 
-<section id="trailer" class="wrap section">
+<section id="features" class="sec catalog" data-view="grid" data-group="all">
   <div class="head">
-    <span class="eyebrow">Official trailer</span>
-    <h2>Watch the trailer.</h2>
+    <h2>Everything RoALT does</h2>
+    <p>Thirty-one features in six places. Pick a branch to follow it, or open any of them in the live app.</p>
   </div>
-  <div class="glass trailer">
+
+  <div class="tree-stage" id="tree-stage">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="branches" role="group" aria-label="Feature groups">
+      <button class="node root" data-group="all" aria-pressed="true">RoALT <span>31</span></button>
+      <button class="node" data-group="accounts" aria-pressed="false">Accounts <span>6</span></button>
+      <button class="node" data-group="play" aria-pressed="false">Play <span>5</span></button>
+      <button class="node" data-group="clients" aria-pressed="false">Clients <span>6</span></button>
+      <button class="node" data-group="performance" aria-pressed="false">Performance <span>5</span></button>
+      <button class="node" data-group="tools" aria-pressed="false">Tools <span>5</span></button>
+      <button class="node" data-group="look" aria-pressed="false">Look and feel <span>4</span></button>
+    </div>
+
+    <ul class="feats" id="feats">
+      <li class="feat" data-group="accounts" data-place="security" data-crop="38 32 1.9"><img src="assets/ui/security.webp" alt="" width="1280" height="800" loading="lazy"><h3>Encrypted vault</h3><p>Cookies encrypted with Windows DPAPI or your own master password (Argon2id, AES-256-GCM), with auto-lock and a recovery code.</p></li>
+      <li class="feat" data-group="accounts" data-place="accounts" data-crop="84 40 1.9"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"><h3>Every account at a glance</h3><p>Avatar, presence, Robux, friends and the server each one is in, in one table with a details panel.</p></li>
+      <li class="feat" data-group="accounts" data-place="accounts" data-crop="52 21 2.6"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"><h3>Groups and favourites</h3><p>Sort accounts into groups like farm or trade, give them aliases, notes and a colour, and star the ones you use most.</p></li>
+      <li class="feat" data-group="accounts" data-place="accounts" data-crop="86 12 2.6"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"><h3>Sign-ins that stay signed in</h3><p>Add accounts through Roblox's own sign-in, a pasted cookie, or many at once. Check all sign-ins finds the ones that need you.</p></li>
+      <li class="feat" data-group="accounts" data-place="accounts" data-crop="74 12 3"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"><h3>Cookie export</h3><p>Export the cookies of the accounts you pick, for a backup or another tool.</p></li>
+      <li class="feat" data-group="accounts" data-place="play" data-crop="20 42 2.4"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Main stays out of batches</h3><p>Your MAIN account is kept out of select-all, so a batch never takes it by accident.</p></li>
+
+      <li class="feat" data-group="play" data-place="play" data-crop="74 44 2.2"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Launch anything</h3><p>Paste a game link, place ID, job ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p></li>
+      <li class="feat" data-group="play" data-place="play" data-crop="72 78 1.9"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Batches</h3><p>Launch accounts one after another, a few seconds apart, and watch each one get its ticket, start and join.</p></li>
+      <li class="feat" data-group="play" data-place="play" data-crop="72 66 1.7"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>One server or spread out</h3><p>Send a whole batch into the same server, or over different ones: your own private servers, random, or the closest.</p></li>
+      <li class="feat" data-group="play" data-place="play" data-crop="68 30 2.4"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Favourites</h3><p>Save games, private servers and friends to follow. Each one is a click away on Play.</p></li>
+      <li class="feat" data-group="play" data-place="play" data-crop="86 19 3"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Join someone</h3><p>Follow any <code>@username</code> into the server they are playing in.</p></li>
+
+      <li class="feat" data-group="clients" data-place="home" data-crop="50 3 3.2"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>The island</h3><p>One pill holds every place. Launches and running clients grow out of it as capsules you can open.</p></li>
+      <li class="feat" data-group="clients" data-place="home" data-crop="25 50 1.6"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Multi-instance</h3><p>A client per account, side by side, each with its live picture, CPU and memory.</p></li>
+      <li class="feat" data-group="clients" data-place="home" data-crop="12 22 3"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Auto-rejoin</h3><p>A disconnected client rejoins the same game on its own, and a crashed or frozen one restarts if you allow it.</p></li>
+      <li class="feat" data-group="clients" data-place="home" data-crop="68 29 3"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Anti-AFK</h3><p>Keeps idle clients from being kicked for inactivity.</p></li>
+      <li class="feat" data-group="clients" data-place="home" data-crop="92 29 3"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Tile and minimise</h3><p>Tile every client on screen, minimise them all, or start each one tiny at 320 × 240.</p></li>
+      <li class="feat" data-group="clients" data-place="home" data-crop="62 3 3.2"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Hold to stop all</h3><p>One held click, or a panic hotkey, closes every client at once.</p></li>
+
+      <li class="feat" data-group="performance" data-place="performance" data-crop="50 28 1.6"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>Presets</h3><p>Max alts, Balanced or Roblox defaults. You see every change before it is applied.</p></li>
+      <li class="feat" data-group="performance" data-place="performance" data-crop="50 48 2"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>For this PC</h3><p>Watches the clients already running and says how many more this PC has room for.</p></li>
+      <li class="feat" data-group="performance" data-place="performance" data-crop="50 76 1.7"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>FPS cap and lowest graphics</h3><p>Cap frames per second and drop graphics for every client. Your own Roblox settings come back afterwards.</p></li>
+      <li class="feat" data-group="performance" data-place="performance" data-crop="30 92 2.2"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>CPU and memory limits</h3><p>Limit CPU in the background, trim memory on a timer, cap bandwidth, and restart a client that uses too much.</p></li>
+      <li class="feat" data-group="performance" data-place="performance" data-crop="14 12 2.6"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>Share your setup</h3><p>Copy a share code or save a file, and a friend gets the same performance profile.</p></li>
+
+      <li class="feat" data-group="tools" data-place="servers" data-crop="45 45 1.5"><img src="assets/ui/servers.webp" alt="" width="1280" height="800" loading="lazy"><h3>Server browser</h3><p>Public servers by players, ping and FPS, your private servers too, and the fastest one marked.</p></li>
+      <li class="feat" data-group="tools" data-place="monitor" data-crop="40 30 1.5"><img src="assets/ui/monitor.webp" alt="" width="1280" height="800" loading="lazy"><h3>Monitor</h3><p>CPU, memory, GPU and disk for each client, with totals, refreshed every two seconds.</p></li>
+      <li class="feat" data-group="tools" data-place="discord" data-crop="45 35 1.5"><img src="assets/ui/discord.webp" alt="" width="1280" height="800" loading="lazy"><h3>Discord alerts</h3><p>Crashes, disconnects, restarts and finished batches posted to your own webhook, with an optional @ping.</p></li>
+      <li class="feat" data-group="tools" data-place="news" data-crop="72 45 1.6"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"><h3>News</h3><p>RoALT releases, the DevForum, the Roblox Newsroom and client updates, in one tab.</p></li>
+      <li class="feat" data-group="tools" data-place="news" data-crop="76 86 2.4"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"><h3>Roblox updates</h3><p>Shows when Roblox is out of date and installs the update with Roblox's own installer, after checking its signature.</p></li>
+
+      <li class="feat" data-group="look" data-place="settings" data-crop="62 24 2"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"><h3>Dark, light, any accent</h3><p>Follow Windows or pick a theme, then any accent colour you like.</p></li>
+      <li class="feat" data-group="look" data-place="settings" data-crop="60 40 2.4"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"><h3>Background image</h3><p>Put your own picture behind the app, dimmed so everything stays readable.</p></li>
+      <li class="feat" data-group="look" data-place="settings" data-crop="64 66 2.4"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"><h3>18 languages</h3><p>English, Arabic (right to left), Chinese, Japanese, Korean, Russian, Spanish and 11 more.</p></li>
+      <li class="feat" data-group="look" data-place="settings" data-crop="70 84 2.2"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"><h3>Keyboard first</h3><p>Ctrl+1 to 9 for every place, Ctrl+Enter to play, and ? for the full list.</p></li>
+    </ul>
+  </div>
+
+  <div class="catalog-bar" role="group" aria-label="Catalog view">
+    <div class="filters" role="group" aria-label="Show">
+      <button class="chip" data-group="all" aria-pressed="true">All</button>
+      <button class="chip" data-group="accounts" aria-pressed="false">Accounts</button>
+      <button class="chip" data-group="play" aria-pressed="false">Play</button>
+      <button class="chip" data-group="clients" aria-pressed="false">Clients</button>
+      <button class="chip" data-group="performance" aria-pressed="false">Performance</button>
+      <button class="chip" data-group="tools" aria-pressed="false">Tools</button>
+      <button class="chip" data-group="look" aria-pressed="false">Look and feel</button>
+    </div>
+    <div class="views" role="group" aria-label="Layout">
+      <button class="icon-btn" data-view="tree" aria-pressed="false" aria-label="Tree"><svg class="i"><use href="#i-tree"/></svg></button>
+      <button class="icon-btn" data-view="grid" aria-pressed="true" aria-label="Grid"><svg class="i"><use href="#i-grid"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="trailer" class="sec trailer">
+  <div class="head">
+    <h2>Watch it work</h2>
+    <p>The official trailer: ten accounts, one PC, one click.</p>
+  </div>
+  <div class="film">
     <iframe src="https://www.youtube-nocookie.com/embed/fYh3BY5c_IA" title="RoALT official trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
 </section>
 
-<section id="news" class="wrap section" hidden>
-  <div class="head">
-    <span class="eyebrow"><i>00</i>What's new</span>
-    <h2 id="news-title">Latest release</h2>
+<section id="how" class="sec how">
+  <div class="how-text">
+    <h2>Three steps to ten clients</h2>
+    <ol class="steps" id="steps">
+      <li data-step="0"><h3>Add each account once</h3><p>Sign in through Roblox's own page, 2-step and passkeys included. RoALT keeps it signed in.</p></li>
+      <li data-step="1"><h3>Paste any game link</h3><p>A place ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p></li>
+      <li data-step="2"><h3>Press Play</h3><p>One account or a whole batch, into the same server if you like. <kbd>Ctrl</kbd> <kbd>Enter</kbd> does it too.</p></li>
+    </ol>
   </div>
-  <div class="glass notes">
-    <div id="news-body"></div>
-    <a id="news-link" href="https://github.com/inspectsoftware/RoALT/releases">Full changelog →</a>
+  <figure class="how-pic" id="how-pic">
+    <img class="on" src="assets/ui/accounts.webp" alt="Accounts, where each account is added once" width="1280" height="800" loading="lazy">
+    <img src="assets/ui/play.webp" alt="Play, with a game link pasted in the target field" width="1280" height="800" loading="lazy">
+    <img src="assets/ui/home.webp" alt="Home, with four accounts in the game" width="1280" height="800" loading="lazy">
+  </figure>
+</section>
+
+<section id="news" class="sec news" hidden>
+  <div class="head">
+    <h2>What's new</h2>
+    <p id="news-date">The latest release, straight from GitHub.</p>
+  </div>
+  <div class="news-row">
+    <p class="version" id="news-version" aria-hidden="true"></p>
+    <div class="notes">
+      <div id="news-body"></div>
+      <a id="news-link" class="more" href="https://github.com/inspectsoftware/RoALT/releases">Full changelog<svg class="i"><use href="#i-external"/></svg></a>
+    </div>
   </div>
 </section>
 
-<section id="features" class="wrap section">
-  <div class="head">
-    <span class="eyebrow"><i>01</i>Features</span>
-    <h2>No more sign out, sign in, find the game again.</h2>
-  </div>
-  <div class="bento">
-    <article class="glass card b3 r2">
-      <span class="well ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-      <h3>Encrypted vault</h3>
-      <p>Cookies encrypted with Windows DPAPI or your own master password (Argon2id + AES-256-GCM), with auto-lock and an optional recovery code.</p>
-      <div class="vault" aria-hidden="true">
-        <div class="vault-ring well">
-          <svg id="vault-ticks" viewBox="0 0 236 236"></svg>
-          <div class="vault-knob raise"><svg viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-        </div>
-      </div>
-      <div class="tagline"><span class="pill">DPAPI</span><span class="pill">Argon2id</span><span class="pill">AES-256-GCM</span><span class="pill">SQLCipher</span></div>
-    </article>
-    <article class="glass card b3">
-      <h3>Accounts at a glance</h3>
-      <p>Avatars, live presence, Robux, friends and 2-step status. Groups, aliases, notes, favourites and search.</p>
-      <div class="rows well" aria-hidden="true">
-        <div class="row"><span class="tile-av"><svg viewBox="0 0 18 18"><rect x="4" y="1" width="10" height="9" rx="1.5"/><rect x="2" y="11" width="14" height="7" rx="1.5"/></svg></span><b>main</b><span class="on">In game</span></div>
-        <div class="row"><span class="tile-av idle"><svg viewBox="0 0 18 18"><rect x="4" y="1" width="10" height="9" rx="1.5"/><rect x="2" y="11" width="14" height="7" rx="1.5"/></svg></span><b>alt_02</b><span>Online</span></div>
-        <div class="row"><span class="tile-av off"><svg viewBox="0 0 18 18"><rect x="4" y="1" width="10" height="9" rx="1.5"/><rect x="2" y="11" width="14" height="7" rx="1.5"/></svg></span><b>alt_03</b><span>Offline</span></div>
-      </div>
-    </article>
-    <article class="glass card b3">
-      <h3>Launch anything</h3>
-      <p>Paste a game link, place ID, job ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p>
-      <div class="paste well" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>roblox.com/share?code=…&amp;type=Server<span class="caret"></span></div>
-      <div class="resolve" aria-hidden="true"><span>resolves to</span><span class="pill"><span class="led"></span>Private server</span></div>
-    </article>
-    <article class="glass card b3">
-      <h3>Monitor</h3>
-      <p>CPU, memory, disk, network and uptime per client, with sparklines and totals, refreshed every 2 seconds.</p>
-      <div class="spark well" aria-hidden="true">
-        <svg viewBox="0 0 300 60" preserveAspectRatio="none"><polyline class="b" points="0,40 30,38 60,42 90,36 120,39 150,34 180,37 210,33 240,36 270,31 300,34"/><polyline class="a" points="0,44 20,40 40,42 60,30 80,34 100,22 120,28 140,18 160,26 180,14 200,24 220,20 240,30 260,16 280,22 300,12"/></svg>
-      </div>
-      <div class="meters" aria-hidden="true"><span><b>CPU</b></span><span>MEM</span><span>DISK</span><span>NET</span><span>UPTIME</span></div>
-    </article>
-    <article class="glass card b3">
-      <h3>Performance tab</h3>
-      <p>FPS cap, lowest graphics and graphics flags, with presets and shareable profiles. Max alts runs clients tiny at 10 FPS.</p>
-      <div class="sliders well" aria-hidden="true">
-        <div class="sl"><span>FPS cap</span><span class="track fps"><i></i><u></u></span><output>10</output></div>
-        <div class="sl"><span>Graphics</span><span class="track gfx"><i></i><u></u></span><output>Low</output></div>
-        <div class="sl"><span>Max alts</span><span class="switch on"><i></i></span><output>On</output></div>
-      </div>
-    </article>
-    <article class="glass card b2"><span class="well ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v10H3zM9 10h12v10H9z"/></svg></span><h3>Multi-instance</h3><p>Run several clients side by side. Launch a batch one after another, all into the same server if you like.</p></article>
-    <article class="glass card b2"><span class="well ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></span><h3>Auto-rejoin</h3><p>A disconnected client rejoins the same game on its own. Opt-in restart for crashed, frozen or memory-hungry clients.</p></article>
-    <article class="glass card b2"><span class="well ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v6H3zM3 13h18v6H3zM7 8h.01M7 16h.01"/></svg></span><h3>Server browser</h3><p>Browse public servers by players or ping, see your private servers, and send any accounts into the one you pick.</p></article>
-    <article class="glass card b2"><span class="well ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><h3>Discord alerts</h3><p>Crashes, disconnects, restarts and finished batches posted to your own webhook, kept encrypted in the vault.</p></article>
-    <article class="glass card b2"><span class="well ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><h3>Roblox updates</h3><p>Shows when Roblox is out of date and installs the update with Roblox's own installer, after checking its signature.</p></article>
-    <article class="glass card b2"><span class="well ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><h3>Free resizing</h3><p>Drag a client's edges to any size, past the 800×600 minimum Roblox holds it to, or start every client tiny.</p></article>
-    <article class="glass card b6">
-      <div class="lang-head">
-        <h3>18 languages</h3>
-        <p>English, Arabic (fully right to left), Chinese, Japanese, Korean, Russian, Spanish and 11 more.</p>
-      </div>
-      <div class="langs" aria-hidden="true">
-        <div class="langs-run">
-          <span class="lang">English<small>en</small></span><span class="lang" dir="rtl">العربية<small>ar · rtl</small></span><span class="lang">中文<small>zh</small></span><span class="lang">日本語<small>ja</small></span><span class="lang">한국어<small>ko</small></span><span class="lang">Русский<small>ru</small></span><span class="lang">Español<small>es</small></span><span class="lang">+ 11 more</span>
-          <span class="lang">English<small>en</small></span><span class="lang" dir="rtl">العربية<small>ar · rtl</small></span><span class="lang">中文<small>zh</small></span><span class="lang">日本語<small>ja</small></span><span class="lang">한국어<small>ko</small></span><span class="lang">Русский<small>ru</small></span><span class="lang">Español<small>es</small></span><span class="lang">+ 11 more</span>
-        </div>
-      </div>
-    </article>
-  </div>
-  <div class="shots">
-    <figure class="glass"><img src="assets/accounts.webp" alt="Accounts: every account with its status, groups and a details panel" width="1920" height="1200" loading="lazy"><figcaption><span>Accounts</span><span>01</span></figcaption></figure>
-    <figure class="glass"><img src="assets/play.webp" alt="Play: pick who plays, then paste where to" width="1920" height="1200" loading="lazy"><figcaption><span>Play</span><span>02</span></figcaption></figure>
-    <figure class="glass"><img src="assets/performance.webp" alt="Performance: FPS cap, lowest graphics and graphics flags" width="1920" height="1200" loading="lazy"><figcaption><span>Performance</span><span>03</span></figcaption></figure>
-  </div>
-</section>
-
-<section id="how" class="wrap section">
-  <div class="head">
-    <span class="eyebrow"><i>02</i>How it works</span>
-    <h2>Three steps to ten clients.</h2>
-  </div>
-  <div class="rail well" aria-hidden="true"><span class="rail-fill"></span></div>
-  <div class="steps">
-    <div class="glass step s1"><span class="num">01</span><h3>Add each account once</h3><p>Sign in through Roblox's own page, 2-step and passkeys included. RoALT keeps it signed in.</p></div>
-    <div class="glass step s2"><span class="num">02</span><h3>Paste any game link</h3><p>Place ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p></div>
-    <div class="glass step s3"><span class="num">03</span><h3>Press Play</h3><p>Launch one account or a whole batch, all into the same server if you like. <code>Ctrl+Enter</code>.</p></div>
-  </div>
-</section>
-
-<section id="privacy" class="wrap section">
-  <div class="head">
-    <span class="eyebrow"><i>03</i>Safety &amp; privacy</span>
-    <h2>No RoALT account. No RoALT server. No tracking.</h2>
-  </div>
-  <div class="grid2">
-    <div class="glass list does">
-      <h3><span class="led"></span>What RoALT does</h3>
+<section id="privacy" class="sec privacy">
+  <h2>No RoALT account, server or tracking.</h2>
+  <div class="lists">
+    <div>
+      <h3>What RoALT does</h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Talks only to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code>, GitHub for its own updates, and your Discord webhook.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Encrypts every cookie with AES-256-GCM under a key protected by Windows DPAPI, plus your master password if you set one.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Encrypts the whole database (SQLCipher), so a copied <code>roalt.db</code> can't be read on another PC.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Signs you in through Roblox's own page, in a throw-away browser profile.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Updates itself only when you click Update now, with an installer that carries RoALT's release signature.</span></li>
+        <li>Talks only to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code>, GitHub for its own updates, and your Discord webhook.</li>
+        <li>Encrypts every cookie with AES-256-GCM under a key protected by Windows DPAPI, plus your master password if you set one.</li>
+        <li>Encrypts the whole database (SQLCipher), so a copied <code>roalt.db</code> can't be read on another PC.</li>
+        <li>Signs you in through Roblox's own page, in a throw-away browser profile.</li>
+        <li>Updates itself only when you click Update now, with an installer that carries RoALT's release signature.</li>
       </ul>
     </div>
-    <div class="well list never">
+    <div class="never">
       <h3>What RoALT never does</h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></svg><span>Never reads or writes the Roblox client's memory.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></svg><span>Never sends telemetry. There is no RoALT server and no RoALT account.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></svg><span>Never writes cookies, tickets or launch arguments to its logs.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></svg><span>Never changes Windows settings, except the opt-in bandwidth limit.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></svg><span>Never contacts Discord's servers unless you paste a webhook.</span></li>
+        <li>Never reads or writes the Roblox client's memory.</li>
+        <li>Never sends telemetry. There is no RoALT server and no RoALT account.</li>
+        <li>Never writes cookies, tickets or launch arguments to its logs.</li>
+        <li>Never changes Windows settings, except the opt-in bandwidth limit.</li>
+        <li>Never contacts Discord's servers unless you paste a webhook.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="faq" class="wrap section">
-  <div class="head">
-    <span class="eyebrow"><i>04</i>FAQ</span>
-    <h2>Questions</h2>
-  </div>
-  <div class="faq">
-    <details class="glass q" open><summary>Is RoALT safe to use with my account?<span class="switch" aria-hidden="true"><i></i></span></summary><p>RoALT signs in the same way the Roblox website does and never touches the Roblox client. Roblox doesn't officially support running several clients at once. Use RoALT only with accounts you own.</p></details>
-    <details class="glass q"><summary>Why does Windows warn me when I run the installer?<span class="switch" aria-hidden="true"><i></i></span></summary><p>The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Compare its SHA-256 with <code>SHA256SUMS.txt</code> on the release page, then choose More info, Run anyway.</p></details>
-    <details class="glass q"><summary>Multi-instance says Roblox is already running.<span class="switch" aria-hidden="true"><i></i></span></summary><p>Roblox's tray app or an open client already holds the lock RoALT needs. Click Close Roblox when RoALT offers it, or Take over to keep that client open.</p></details>
-    <details class="glass q"><summary>Does it work with Bloxstrap?<span class="switch" aria-hidden="true"><i></i></span></summary><p>Yes. RoALT launches through the registered bootstrapper and follows its clients.</p></details>
-    <details class="glass q"><summary>Where is my data?<span class="switch" aria-hidden="true"><i></i></span></summary><p>In <code>%LOCALAPPDATA%\RoALT</code>. Settings, Data opens it or moves it to another folder or drive. Uninstalling keeps it unless you tick "also delete my data".</p></details>
+<section id="faq" class="sec faq">
+  <h2>Questions</h2>
+  <div class="qs">
+    <details open><summary>Is RoALT safe to use with my account?</summary><p>RoALT signs in the same way the Roblox website does and never touches the Roblox client. Roblox doesn't officially support running several clients at once. Use RoALT only with accounts you own.</p></details>
+    <details><summary>Why does Windows warn me when I run the installer?</summary><p>The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Compare its SHA-256 with <code>SHA256SUMS.txt</code> on the release page, then choose More info, Run anyway.</p></details>
+    <details><summary>Multi-instance says Roblox is already running.</summary><p>Roblox's tray app or an open client already holds the lock RoALT needs. Click Close Roblox when RoALT offers it, or Take over to keep that client open.</p></details>
+    <details><summary>Does it work with Bloxstrap?</summary><p>Yes. RoALT launches through the registered bootstrapper and follows its clients.</p></details>
+    <details><summary>Where is my data?</summary><p>In <code>%LOCALAPPDATA%\RoALT</code>. Settings, Data opens it or moves it to another folder or drive. Uninstalling keeps it unless you tick "also delete my data".</p></details>
+    <details><summary>Is the app on this page the real one?</summary><p>Yes: it is RoALT's own interface, running in your browser on sample accounts and games. It can't sign in, launch Roblox or reach your PC. For that, download it.</p></details>
   </div>
 </section>
 
-<section class="wrap">
-  <div class="glass final">
-    <div class="emblem raise"><img src="assets/icon.svg" alt="" width="128" height="128"></div>
-    <div class="final-copy">
-      <h2>Made for people with too many alts.</h2>
-      <div class="cta">
-        <a class="btn primary" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest">Download for Windows</a>
-        <a class="btn" href="https://discord.gg/qcj68tHKCX">Join Discord</a>
-        <a class="btn" href="contact.html">Contact us</a>
-      </div>
+<section class="close" aria-labelledby="close-title">
+  <h2 id="close-title" class="giant">RoALT</h2>
+  <div class="close-row">
+    <p>Made for people with too many alts. Free, for Windows 10 and 11.</p>
+    <div class="close-cta">
+      <a class="btn ink" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+      <a class="btn" href="https://discord.gg/qcj68tHKCX"><svg class="i"><use href="#i-discord"/></svg>Discord</a>
+      <a class="btn" href="https://github.com/inspectsoftware/RoALT">Source</a>
     </div>
   </div>
-</section>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-row">
-    <span>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation. Background: Roblox's Top Trending games, live.</span>
-    <span class="foot-links">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
       <a href="contact.html">Contact</a>
       <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
       <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
-    </span>
+    </p>
+  </footer>
+</section>
+</main>
+
+<!-- The live demo: the real RoALT interface (try/, the app's demo build) on sample data. -->
+<div class="demo" id="demo" role="dialog" aria-modal="true" aria-label="RoALT, running in your browser" hidden>
+  <div class="bar demo-bar">
+    <button class="chip" id="demo-close" type="button"><svg class="i"><use href="#i-back"/></svg>Back to the site</button>
+    <span class="mark"><b>RoALT</b><span>running in your browser</span><span>on sample data</span></span>
+    <div class="bar-end"><a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a></div>
   </div>
-</footer>
+  <div class="demo-stage" id="demo-stage">
+    <div class="demo-win" id="demo-win"><img id="demo-shot" src="assets/ui/home.webp" alt="" width="1280" height="800"></div>
+  </div>
+  <p class="demo-foot"><span id="demo-status" aria-live="polite">Starting RoALT…</span><span>Nothing here signs in or launches Roblox.</span></p>
+</div>
 
 </body>
 </html>

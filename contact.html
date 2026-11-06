@@ -19,82 +19,55 @@
 <meta name="theme-color" content="#c6f432">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
-<script src="theme.js?v=5"></script>
-<script src="main.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="main.js?v=7" defer></script>
 </head>
 <body>
 
-<div class="field" id="field" aria-hidden="true"><div class="sun"></div><div class="pglow"></div><div class="grain"></div></div>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.9a1.4 1.4 0 0 0-1.4-1.4H3.9a1.4 1.4 0 0 0-1.4 1.4v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.6"/><path d="m2.2 4.2 5.8 4.4 5.8-4.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+</svg>
 
-<header class="nav">
-  <div class="nav-in glass">
-    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="32" height="32">RoALT</a>
-    <span class="readout glass visitors" id="stat-site" title="People on this page right now" hidden>
-      <span class="live" aria-hidden="true"></span><b data-count="visitors">0</b><span class="vl">on site now</span>
-    </span>
-    <nav class="links" aria-label="Pages">
-      <a href="./#features">Features</a>
-      <a href="./#how">How it works</a>
-      <a href="./#privacy">Privacy</a>
-      <a href="./#faq">FAQ</a>
-      <a class="keep" href="contact.html" aria-current="page">Contact</a>
-    </nav>
-    <span class="sep"></span>
-    <div class="dial well" role="group" aria-label="Accent colour and theme">
-      <button class="sw" data-set-accent="lime" aria-label="Lime accent"><i></i></button>
-      <button class="sw" data-set-accent="blue" aria-label="Blue accent"><i></i></button>
-      <button class="sw" data-set-accent="orange" aria-label="Orange accent"><i></i></button>
-      <button class="sw" data-set-accent="pink" aria-label="Pink accent"><i></i></button>
-      <button class="knob" id="theme-toggle" aria-label="Toggle light and dark theme. Turn with arrow keys for the accent colour." title="Press for light or dark. Turn for colour.">
-        <span class="notch"></span>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </div>
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="./#features">Features</a>
+    <a href="./#privacy">Privacy</a>
+    <a href="./#faq">FAQ</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  <a class="mark" href="./" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="./#try/home">Try it</a>
+    <a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
   </div>
 </header>
 
-<main class="over wrap">
+<main class="contact">
   <section class="c-hero">
-    <div>
-      <span class="readout glass"><span class="led"></span>Contact</span>
-      <h1>Write to the people who build RoALT.</h1>
-    </div>
-    <p class="lede">Business, press and partnerships go to one inbox, read by the team. For bugs and quick help, the issue tracker and Discord are faster.</p>
+    <h1>Write to the people who build RoALT.</h1>
+    <p>Business, press and partnerships go to one inbox, read by the team. For bugs and quick help, the issue tracker and Discord are faster.</p>
   </section>
 
   <section class="c-grid">
-    <div class="c-col">
-      <div class="raise plate">
-        <div class="plate-label"><span>Business inbox</span></div>
-        <a class="addr well" href="mailto:business@roalt.dev">business<em>@</em>roalt.dev</a>
-        <div class="plate-row">
-          <button class="btn" id="copy" type="button" aria-live="polite">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
-            <span>Copy address</span>
-          </button>
-          <a class="btn" href="mailto:business@roalt.dev">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Open mail app
-          </a>
-        </div>
+    <div class="c-inbox">
+      <h2>Business inbox</h2>
+      <a class="addr" href="mailto:business@roalt.dev">business@roalt.dev</a>
+      <div class="c-actions">
+        <button class="btn" id="copy" type="button" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy address</span></button>
+        <a class="btn" href="mailto:business@roalt.dev"><svg class="i"><use href="#i-mail"/></svg>Open mail app</a>
       </div>
-      <a class="glass side" href="https://github.com/inspectsoftware/RoALT/issues">
-        <span class="ln well"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
-        <span><b>Bug or crash</b><span>Open an issue on GitHub, with your RoALT version.</span></span>
-        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="glass side" href="https://discord.gg/qcj68tHKCX">
-        <span class="ln well"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></span>
-        <span><b>Quick question</b><span>Ask in the Discord. Other users often answer first.</span></span>
-        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+      <ul class="c-other">
+        <li><a href="https://github.com/inspectsoftware/RoALT/issues"><b>Bug or crash</b><span>Open an issue on GitHub, with your RoALT version.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://discord.gg/qcj68tHKCX"><b>Quick question</b><span>Ask in the Discord. Other users often answer first.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+      </ul>
     </div>
 
-    <div class="glass composer" id="composer">
+    <div class="composer" id="composer">
       <h2>Draft it here</h2>
-      <div class="lbl"><span id="topic-l">Topic</span>
+      <div class="f-lbl"><span id="topic-l">Topic</span>
         <div class="chips" role="group" aria-labelledby="topic-l">
           <button class="chip" type="button" data-topic="Business" aria-pressed="true">Business</button>
           <button class="chip" type="button" data-topic="Press" aria-pressed="false">Press</button>
@@ -103,32 +76,27 @@
         </div>
       </div>
       <div class="two">
-        <label class="lbl">Your name<input class="input" id="c-name" type="text" autocomplete="name" placeholder="Name or company"></label>
-        <label class="lbl">Reply to<input class="input" id="c-reply" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="f-lbl">Your name<input class="input" id="c-name" type="text" autocomplete="name" placeholder="Name or company"></label>
+        <label class="f-lbl">Reply to<input class="input" id="c-reply" type="email" autocomplete="email" placeholder="you@example.com"></label>
       </div>
-      <label class="lbl">Message<textarea class="input" id="c-msg" placeholder="What would you like to talk about?"></textarea></label>
-      <div class="envelope"><b>To</b>business@roalt.dev<br><b>Subject</b><span id="c-subject">[Business]</span></div>
+      <label class="f-lbl">Message<textarea class="input" id="c-msg" placeholder="What would you like to talk about?"></textarea></label>
+      <p class="envelope"><b>To</b> business@roalt.dev<br><b>Subject</b> <span id="c-subject">[Business]</span></p>
       <div class="send-row">
         <p>Nothing is sent from this page. Your mail app opens with this message ready to send.</p>
-        <a class="btn primary" id="c-send" href="mailto:business@roalt.dev">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-          Open in mail app
-        </a>
+        <a class="btn ink" id="c-send" href="mailto:business@roalt.dev"><svg class="i"><use href="#i-mail"/></svg>Open in mail app</a>
       </div>
     </div>
   </section>
-</main>
 
-<footer class="foot">
-  <div class="wrap foot-row">
-    <span>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</span>
-    <span class="foot-links">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
       <a href="./">Home</a>
       <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
       <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
-    </span>
-  </div>
-</footer>
+    </p>
+  </footer>
+</main>
 
 </body>
 </html>

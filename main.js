@@ -1,67 +1,14 @@
 const root = document.documentElement;
-const $ = (s) => document.querySelector(s);
-const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const getJSON = (url) => fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-
-// The dial: press the knob for light or dark; turn it (drag, wheel, arrow keys) or tap a dot for the accent.
-const ACCENTS = ['lime', 'blue', 'orange', 'pink'];
-const ANGLES = [-150, -110, -70, -30]; // where each accent's dot sits round the knob
-const swatches = document.querySelectorAll('[data-set-accent]');
-const markAccent = () => swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setAccent === root.dataset.accent)));
-function setAccent(a) {
-  root.dataset.accent = a;
-  save('accent', a);
-  markAccent();
-}
-const turn = (by) => setAccent(ACCENTS[(ACCENTS.indexOf(root.dataset.accent) + by + ACCENTS.length) % ACCENTS.length]);
-swatches.forEach((b) => b.addEventListener('click', () => setAccent(b.dataset.setAccent)));
-markAccent();
-
-const knob = document.getElementById('theme-toggle');
-let drag = null;
-knob.addEventListener('click', () => {
-  const dragged = drag && drag.moved;
-  drag = null;
-  if (dragged) return;
-  const t = root.dataset.theme === 'light' ? 'dark' : 'light';
-  root.dataset.theme = t;
-  save('theme', t);
-});
-knob.addEventListener('keydown', (e) => {
-  const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-  if (by) { e.preventDefault(); turn(by); }
-});
-// A trackpad sends dozens of small wheel events per swipe: add them up, one step per 50 px.
-let wheel = 0;
-knob.addEventListener('wheel', (e) => {
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-  e.preventDefault();
-  wheel += e.deltaMode ? e.deltaY * 40 : e.deltaY;
-  if (Math.abs(wheel) >= 50) { turn(wheel > 0 ? 1 : -1); wheel = 0; }
-}, { passive: false });
-// A touch drag ends without a click; clear it after the click a mouse drag would send.
-const endDrag = () => setTimeout(() => { drag = null; });
-knob.addEventListener('pointerup', endDrag);
-knob.addEventListener('pointercancel', endDrag);
-knob.addEventListener('pointerdown', (e) => {
-  const r = knob.getBoundingClientRect();
-  drag = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, x: e.clientX, y: e.clientY, moved: false };
-  knob.setPointerCapture(e.pointerId);
-});
-knob.addEventListener('pointermove', (e) => {
-  if (!drag || !e.buttons) return;
-  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
-  drag.moved = true;
-  const a = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx) * 180 / Math.PI;
-  const off = (g) => Math.abs(((a - g + 540) % 360) - 180);
-  const best = ANGLES.reduce((b, g, i) => (off(g) < off(ANGLES[b]) ? i : b), 0);
-  if (ACCENTS[best] !== root.dataset.accent) setAccent(ACCENTS[best]);
-});
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+root.classList.add('js');
 
 // Count a number up from what it shows now; jump straight there under reduced motion.
 function setCount(name, to) {
-  document.querySelectorAll(`[data-count="${name}"]`).forEach((el) => {
+  $$(`[data-count="${name}"]`).forEach((el) => {
     const from = Number(el.dataset.value || 0);
     el.dataset.value = to;
     if (reduced || from === to) { el.textContent = to.toLocaleString(); return; }
@@ -79,9 +26,16 @@ function setCount(name, to) {
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
 function renderNotes(md) {
-  let html = '', inList = false;
+  let html = '', inList = false, code = null;
   for (const raw of md.split(/\r?\n/)) {
     const line = raw.trim();
+    // Fenced blocks (the release's SHA-256 sums) stay as code, wrapped so they never widen the page.
+    if (/^(```|~~~)/.test(line)) {
+      if (code === null) { if (inList) { html += '</ul>'; inList = false; } code = []; }
+      else { html += `<pre><code>${esc(code.join('\n'))}</code></pre>`; code = null; }
+      continue;
+    }
+    if (code !== null) { code.push(raw); continue; }
     const li = line.match(/^[-*] (.*)/);
     if (inList && !li) { html += '</ul>'; inList = false; }
     if (li) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inline(li[1])}</li>`; }
@@ -115,32 +69,33 @@ function loadReleases() {
   return cachedJSON('releases', 'https://api.github.com/repos/inspectsoftware/RoALT/releases?per_page=100', 600_000).then((rels) => {
     const live = rels.filter((r) => !r.draft && !r.prerelease);
     setCount('downloads', rels.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0));
-    document.getElementById('stat-dl').hidden = false;
+    $('#stat-dl').hidden = false;
     const rel = live[0];
     if (!rel) return;
     const exe = rel.assets.find((a) => /setup.*\.exe$/i.test(a.name) && !/-dev-/i.test(a.name));
     if (exe) {
       const mb = (exe.size / 1048576).toFixed(1);
-      document.querySelectorAll('[data-download]').forEach((a) => { a.href = exe.browser_download_url; });
-      document.querySelectorAll('[data-version]').forEach((s) => { s.textContent = `${rel.tag_name} · ${mb} MB · Windows x64`; });
+      $$('[data-download]').forEach((a) => { a.href = exe.browser_download_url; });
+      $$('[data-version]').forEach((s) => { s.textContent = `${rel.tag_name} · ${mb} MB`; });
     }
-    if (!newsShown && rel.body) {
+    if (!newsShown && rel.body && $('#news')) {
       const date = new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
-      document.getElementById('news-title').innerHTML = `RoALT ${esc(rel.tag_name)}<small>Released ${esc(date)}</small>`;
-      document.getElementById('news-body').innerHTML = renderNotes(rel.body);
-      document.getElementById('news-link').href = rel.html_url;
-      document.getElementById('news').hidden = false;
+      $('#news-version').textContent = rel.tag_name.replace(/^v/, '');
+      $('#news-date').textContent = `RoALT ${rel.tag_name}, released ${date}.`;
+      $('#news-body').innerHTML = renderNotes(rel.body);
+      $('#news-link').href = rel.html_url;
+      $('#news').hidden = false;
       newsShown = true;
+      watch($('#news'));
     }
   }).catch(() => {});
 }
 
-// Discord: live online and member counts from the invite.
+// Discord: live online count from the invite.
 function loadDiscord() {
   return getJSON('https://discord.com/api/v9/invites/qcj68tHKCX?with_counts=true').then((d) => {
     setCount('online', d.approximate_presence_count);
-    setCount('members', d.approximate_member_count);
-    document.getElementById('stat-dc').hidden = false;
+    $('#stat-dc').hidden = false;
   }).catch(() => {});
 }
 
@@ -149,156 +104,429 @@ function loadDiscord() {
 const VISITORS_URL = 'https://roalt-visitors.iusethisemailforkrunker.workers.dev'; // deployed from worker/ with npx wrangler deploy; empty hides the count
 const tabId = crypto.randomUUID?.() || ''; // missing on Safari < 15.4 and plain http; the Worker then counts nothing
 function pingVisitors() {
-  if (!VISITORS_URL) return;
+  if (!VISITORS_URL || !$('#stat-site')) return;
   return getJSON(`${VISITORS_URL}/?id=${tabId}`).then((d) => {
     setCount('visitors', d.online);
-    document.getElementById('stat-site').hidden = false;
+    $('#stat-site').hidden = false;
   }).catch(() => {});
 }
 
-// Background field: Roblox's Top Trending games as client windows and tiles at three depths.
-// Drawn windows first; the Worker's /trending list swaps in real thumbnails when it arrives.
-// depth, left %, top %, width px, rotation, kind (w = window, t = tile)
-const FIELD = [
-  [0, 3, 1.2, 230, -5, 'w'], [1, 84, 11, 290, 4, 'w'], [2, 88, 8.5, 0, -3, 't'], [0, 58, 10.5, 200, 6, 'w'],
-  [1, -5, 14, 310, -3, 'w'], [2, 1, 24, 0, 4, 't'], [0, 82, 20, 220, -6, 'w'], [1, 72, 31, 270, 3, 'w'],
-  [0, 9, 36, 210, 5, 'w'], [2, 87, 42, 0, -4, 't'], [1, 0, 48, 280, -4, 'w'], [0, 63, 54, 230, 7, 'w'],
-  [2, 5, 61, 0, 3, 't'], [1, 79, 64, 300, -3, 'w'], [0, 27, 71, 200, -6, 'w'], [1, -3, 79, 260, 4, 'w'],
-  [2, 85, 83, 0, -2, 't'], [0, 60, 89, 220, 5, 'w'], [1, 9, 93, 250, -3, 'w'],
-];
-const SVGNS = 'http://www.w3.org/2000/svg';
-const SCENE = '<rect class="sky" width="160" height="90"/><circle class="orb" cx="112" cy="20" r="7"/><rect class="gnd" y="56" width="160" height="34"/><path class="floor" d="M0 56H160M80 56L20 90M80 56L60 90M80 56L100 90M80 56L140 90M80 56L-40 90M80 56L200 90M0 64H160M0 76H160"/><g class="av" transform="translate(52 30)"><rect x="3" width="10" height="9" rx="1"/><rect y="10" width="16" height="12" rx="1"/><rect x="2" y="23" width="5" height="9"/><rect x="9" y="23" width="5" height="9"/></g>';
-const AVATAR = '<rect x="4" y="1" width="10" height="9" rx="1.5"/><rect x="2" y="11" width="14" height="7" rx="1.5"/>';
-const el = (tag, cls, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.append(e); return e; };
-const svg = (cls, box, inner, parent) => { const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', box); s.innerHTML = inner; parent.append(s); return s; };
-const compact = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1)}K` : String(n));
+// ---------- Entrances: heading, then text, then picture, once per section ----------
 
-function buildField(games) {
-  const field = document.getElementById('field');
-  if (!field) return;
-  field.querySelectorAll('.layer').forEach((l) => l.remove());
-  const layers = ['l0', 'l1', 'l2'].map((c) => el('div', `layer ${c}`));
-  // Short pages (contact) get every other slot so the windows aren't crowded.
-  const slots = document.body.scrollHeight > 3600 ? FIELD : FIELD.filter((_, i) => i % 2 === 0);
-  slots.forEach(([d, l, t, w, r, k], i) => {
-    const g = games[i % (games.length || 1)];
-    const box = el('div', k === 'w' ? 'win' : 'tile', layers[d]);
-    Object.assign(box.style, { left: `${l}%`, top: `${t}%`, transform: `rotate(${r}deg)`, animationDelay: `-${(i * 1.7).toFixed(1)}s` });
-    if (k === 'w') {
-      box.style.width = `${w}px`;
-      const bar = el('div', 'win-bar', box);
-      el('span', 'win-ico', bar);
-      el('span', 'win-t', bar).textContent = g ? g.name : `Client ${String(i + 1).padStart(2, '0')}`;
-      const ctl = el('span', 'win-ctl', bar);
-      el('i', '', ctl); el('i', '', ctl); el('i', '', ctl);
-      if (g) {
-        const img = el('img', 'win-img', box);
-        Object.assign(img, { loading: 'lazy', decoding: 'async', alt: '', width: 768, height: 432, src: g.img }); // src last, or lazy is ignored
-      } else svg('scene', '0 0 160 90', SCENE, box);
-      const foot = el('div', 'win-foot', box);
-      const label = el('span', '', foot);
-      el('b', '', label).textContent = g ? compact(g.playing) : [60, 30, 10][i % 3];
-      label.append(g ? ' playing' : ' FPS');
-      const pts = Array.from({ length: 10 }, (_, j) => `${j * 6},${(6 + 4.5 * Math.sin(j * 1.3 + i * 2.1)).toFixed(1)}`).join(' ');
-      svg('', '0 0 54 12', `<polyline points="${pts}"/>`, foot);
-    } else {
-      const av = el('span', 'tile-av', box);
-      if (g) Object.assign(el('img', '', av), { loading: 'lazy', alt: '', width: 34, height: 34, src: g.img });
-      else svg('', '0 0 18 18', AVATAR, av);
-      const txt = el('span', '', box);
-      el('b', '', txt).textContent = g ? g.name : `alt_${String(i + 1).padStart(2, '0')}`;
-      el('span', '', txt).textContent = g ? `${compact(g.playing)} playing` : 'In game';
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    seen.unobserve(e.target);
+    $$('.rise', e.target).forEach((el, i) => { el.style.transitionDelay = `${Math.min(i, 8) * 75}ms`; el.classList.add('in'); });
+  }
+}, { rootMargin: '0px 0px -12% 0px' });
+function watch(sec) {
+  if (reduced || !sec) return;
+  $$(':scope > .head > *, :scope > h2, :scope > .giant, :scope > .film, .how-text > h2, .steps > li, .how-pic, .news-row > *, .lists > div, .qs > details, .close-row > *', sec)
+    .forEach((el) => el.classList.add('rise'));
+  seen.observe(sec);
+}
+$$('main > .sec, main > .close').forEach((s) => { if (!s.hidden && s.id !== 'features') watch(s); });
+
+// ---------- The deck: RoALT windows that change under the cursor, picked by the island ----------
+
+const deck = $('#deck');
+const label = $('#cursor-label');
+// A feature shows the part of its window that proves it: "x y zoom", the focus point in % and how far in.
+// Set through CSSOM: the CSP has no 'unsafe-inline', so no style attributes.
+function crop(img, spec) {
+  const [x, y, z] = spec.split(' ').map(Number);
+  img.style.transformOrigin = `${x}% ${y}%`;
+  img.style.transform = `scale(${z})`;
+}
+
+// The label that follows the cursor: a name and a few words, and for a feature the part of the window that shows it.
+let labelPic = null;
+function showLabel(x, y, name, tag, pic) {
+  $('b', label).textContent = name;
+  $('.txt span', label).textContent = tag;
+  if (pic !== labelPic) {
+    const copy = pic && Object.assign(document.createElement('span'), { className: 'crop' });
+    if (copy) {
+      const img = Object.assign(document.createElement('img'), { src: $('img', pic).src, alt: '' });
+      copy.append(img);
+      crop(img, pic.closest('.feat').dataset.crop);
     }
+    $('.pic', label).replaceChildren(...(copy ? [copy] : []));
+    label.classList.toggle('has-pic', !!pic);
+    labelPic = pic;
+  }
+  const w = label.offsetWidth, h = label.offsetHeight;
+  const top = y + 18 + h > innerHeight - 8 ? y - h - 14 : y + 18;
+  label.style.transform = `translate(${Math.min(x + 18, innerWidth - w - 12)}px, ${top}px)`;
+  label.classList.add('on');
+}
+const hideLabel = () => label.classList.remove('on');
+
+if (deck) {
+  const cards = $$('.card', deck);
+  const island = $('#island');
+  const tiles = $$('.tile', island);
+  const ghost = $('.ghost', island);
+  let cur = 0;
+
+  const glide = (el) => {
+    ghost.style.width = `${el.offsetWidth}px`;
+    ghost.style.transform = `translateX(${el.offsetLeft}px)`;
+    ghost.classList.add('on');
+  };
+  function pick(i) {
+    cur = (i + cards.length) % cards.length;
+    cards.forEach((c, k) => {
+      const d = (k - cur + cards.length) % cards.length;
+      c.dataset.depth = d < 3 ? d : 'x';
+      c.tabIndex = d ? -1 : 0;
+      c.setAttribute('aria-hidden', String(!!d));
+      c.setAttribute('aria-label', `Open ${c.dataset.name} in the live app`);
+    });
+    tiles.forEach((t, k) => { t.setAttribute('aria-pressed', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
+  }
+  pick(0);
+
+  // Until someone reaches for it, the deck turns over on its own every few seconds while it is on screen.
+  let onScreen = true;
+  let auto = reduced ? null : setInterval(() => { if (onScreen && document.visibilityState === 'visible') pick(cur + 1); }, 3600);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(deck);
+  const stopAuto = () => { clearInterval(auto); auto = null; };
+  ['pointerenter', 'focusin'].forEach((ev) => { deck.addEventListener(ev, stopAuto); island.addEventListener(ev, stopAuto); });
+
+  tiles.forEach((t, k) => {
+    t.addEventListener('click', () => pick(k));
+    t.addEventListener('pointerenter', () => glide(t));
+    t.addEventListener('focus', () => glide(t));
   });
-  field.querySelector('.grain').before(...layers);
-}
+  island.addEventListener('pointerleave', () => ghost.classList.remove('on'));
+  // The island is one stop for the keyboard's Tab, like the app's: the arrows move along it.
+  island.addEventListener('keydown', (e) => {
+    const k = tiles.indexOf(document.activeElement);
+    if (k < 0) return;
+    const to = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: tiles.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const n = (to + tiles.length) % tiles.length;
+    tiles[n].focus();
+    pick(n);
+  });
 
-// Only thumbnails from Roblox's image CDN, as the CSP allows; anything else is dropped.
-function loadTrending() {
-  if (!VISITORS_URL) return;
-  return getJSON(`${VISITORS_URL}/trending`).then((d) => {
-    const games = (d.games || []).filter((g) => typeof g.name === 'string' && typeof g.img === 'string'
-      && g.img.startsWith('https://tr.rbxcdn.com/') && Number.isFinite(g.playing));
-    if (games.length >= 6) buildField(games);
-  }).catch(() => {});
-}
-
-// Vault dial ticks in the Encrypted vault card.
-const ticks = document.getElementById('vault-ticks');
-if (ticks) {
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2, r2 = i % 4 ? 104 : 98;
-    const ln = document.createElementNS(SVGNS, 'line');
-    ln.setAttribute('class', i < 14 ? 'tick on' : 'tick');
-    [['x1', 118 + Math.cos(a) * 112], ['y1', 118 + Math.sin(a) * 112], ['x2', 118 + Math.cos(a) * r2], ['y2', 118 + Math.sin(a) * r2]]
-      .forEach(([k, v]) => ln.setAttribute(k, v.toFixed(1)));
-    ticks.append(ln);
-  }
-}
-
-// The light: one direction for every shadow, swinging from top left to top right down the page.
-// Also drives the field's parallax, the hero tilt and the How it works groove.
-const how = document.getElementById('how');
-let raf = 0, pointerY = -1;
-function frame() {
-  raf = 0;
-  const y = scrollY, vh = innerHeight;
-  const p = Math.min(1, y / Math.max(1, root.scrollHeight - vh));
-  const ang = (40 + 100 * p) * Math.PI / 180;
-  const lx = Math.cos(ang), ly = Math.sin(ang), s = root.style;
-  s.setProperty('--sy', y.toFixed(0));
-  s.setProperty('--lx', lx.toFixed(3));
-  s.setProperty('--ly', ly.toFixed(3));
-  s.setProperty('--la', `${(Math.atan2(-lx, ly) * 180 / Math.PI).toFixed(1)}deg`);
-  s.setProperty('--tilt', Math.min(1, y / 560).toFixed(3));
-  if (pointerY >= 0) s.setProperty('--py', (pointerY + y).toFixed(0));
-  if (how) {
-    const r = how.getBoundingClientRect();
-    s.setProperty('--how', Math.max(0, Math.min(1, (vh * 0.8 - r.top) / (r.height + vh * 0.2))).toFixed(3));
-  }
-}
-const schedule = () => { if (!raf) raf = requestAnimationFrame(frame); };
-if (reduced) { root.style.setProperty('--how', '1'); root.style.setProperty('--tilt', '1'); }
-else {
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-  // The cursor lights the glass from behind. Mouse only.
-  addEventListener('pointermove', (e) => {
+  // Moving the mouse across the deck brings the next window up, as in a pile you thumb through.
+  let travel = 0, last = null;
+  deck.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    pointerY = e.clientY;
-    root.style.setProperty('--px', e.clientX.toFixed(0));
-    schedule();
-  }, { passive: true });
-  frame();
+    if (last) travel += Math.hypot(e.clientX - last[0], e.clientY - last[1]);
+    last = [e.clientX, e.clientY];
+    if (travel > 110 && !reduced) { travel = 0; pick(cur + 1); }
+    const c = cards[cur];
+    showLabel(e.clientX, e.clientY, c.dataset.name, c.dataset.tag);
+  });
+  deck.addEventListener('pointerleave', () => { last = null; hideLabel(); });
+
+  // Touch: swipe to thumb through, tap to open.
+  let down = null;
+  deck.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') down = e.clientX; });
+  deck.addEventListener('pointerup', (e) => {
+    if (down === null) return;
+    const dx = e.clientX - down;
+    down = null;
+    if (Math.abs(dx) > 40) { e.preventDefault(); swiped = true; pick(cur + (dx < 0 ? 1 : -1)); }
+  });
+  let swiped = false;
+  cards.forEach((c) => c.addEventListener('click', (e) => {
+    if (swiped) { swiped = false; return; }
+    e.preventDefault();
+    openDemo(c.dataset.place, c);
+  }));
+  $$('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const c = a.dataset.open === 'deck' ? cards[cur] : cards[0];
+    openDemo(c.dataset.place, c);
+  }));
 }
 
-// Contact: copy the address, and draft a mailto from the composer. Nothing is sent from the page.
+// ---------- The live demo: RoALT's own interface (try/), zoomed out of what was clicked ----------
+
+const demo = $('#demo');
+const win = $('#demo-win');
+const shot = $('#demo-shot');
+const status = $('#demo-status');
+const W = 1280, H = 800;
+let frame = null, ready = null, from = null, openPlace = null;
+
+// How to reach each place inside the app: the island tiles and tabs to press, by their accessible names.
+// shortcut: pinned to the demo build in try/; after `npm run build:demo` check these names still match.
+const ROUTES = {
+  home: ['Home', 'Overview'], news: ['Home', 'News'], play: ['Play'], accounts: ['Accounts'], performance: ['Performance'],
+  servers: ['More tools', 'Servers', ['Game link or place ID', '1818'], 'Load'], monitor: ['More tools', 'Monitor'], discord: ['More tools', 'Discord'],
+  settings: ['Settings', 'Appearance'], security: ['Settings', 'Security'],
+};
+const SHOTS = { home: 'home', news: 'news', play: 'play', accounts: 'accounts', performance: 'performance', servers: 'servers', monitor: 'monitor', discord: 'discord', settings: 'settings', security: 'security' };
+
+// Presses the app's button or tab with this name, waiting up to 3 s for it to be drawn.
+async function pressIn(doc, name) {
+  for (let t = 0; t < 20; t++) {
+    const b = [...doc.querySelectorAll('button,[role=tab]')]
+      .find((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().startsWith(name));
+    if (b) { b.click(); return true; }
+    await sleep(150);
+  }
+  return false;
+}
+// Types into the app's field the way a person would, so React sees the change.
+function typeIn(doc, placeholder, text) {
+  const f = [...doc.querySelectorAll('input')].find((e) => (e.placeholder || '').startsWith(placeholder));
+  if (!f || f.value) return;
+  const w = doc.defaultView;
+  Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set.call(f, text);
+  f.dispatchEvent(new w.Event('input', { bubbles: true }));
+}
+
+// The app keeps a 1280×800 window, scaled to fit. On a phone it runs at its 960px minimum width
+// instead, as a tall window, so it is as large as the screen allows.
+function fit() {
+  const box = $('#demo-stage').getBoundingClientRect();
+  const room = [box.width - parseFloat(getComputedStyle($('#demo-stage')).paddingLeft) * 2, box.height - 12];
+  const narrow = room[0] < 700;
+  const s = narrow ? room[0] / 960 : Math.min(room[0] / W, room[1] / H);
+  const size = narrow ? [960, Math.max(600, room[1] / s)] : [W, H];
+  win.style.width = `${Math.round(size[0] * s)}px`;
+  win.style.height = `${Math.round(size[1] * s)}px`;
+  if (frame) Object.assign(frame.style, { width: `${size[0]}px`, height: `${Math.round(size[1])}px`, transform: `scale(${s})` });
+}
+
+function boot() {
+  // The app plays its splash once per tab; the visitor came to see the app, not the splash.
+  try { sessionStorage.setItem('roalt.splash', '1'); } catch (e) {}
+  frame = document.createElement('iframe');
+  frame.title = 'RoALT, running on sample data';
+  frame.src = 'try/?scenario=busy';
+  win.append(frame);
+  fit();
+  ready = new Promise((resolve) => {
+    frame.addEventListener('load', async () => {
+      // Wait for the app to draw its island, then for its first news load: with unread news,
+      // Home switches itself to the News tab, which would undo a click made before it.
+      for (let t = 0; t < 60; t++) {
+        const doc = frame.contentDocument;
+        if (doc && doc.querySelector('button[aria-label^="Home"]')) break;
+        await sleep(150);
+      }
+      await sleep(1000);
+      resolve(frame.contentDocument);
+    });
+  });
+}
+
+async function goTo(place) {
+  status.textContent = 'Starting RoALT…';
+  const doc = await ready;
+  if (openPlace !== place) return;
+  for (const step of ROUTES[place]) {
+    if (Array.isArray(step)) typeIn(doc, ...step); else await pressIn(doc, step);
+    await sleep(420);
+  }
+  win.classList.add('ready');
+  status.textContent = 'RoALT, on sample accounts and games.';
+}
+
+function zoom(el, out) {
+  const r = el?.getBoundingClientRect();
+  if (!r || reduced || !r.width || r.bottom < 0 || r.top > innerHeight) {
+    return win.animate([{ opacity: out ? 1 : 0 }, { opacity: out ? 0 : 1 }], { duration: 220, easing: 'ease-out' }).finished;
+  }
+  const a = r, b = win.getBoundingClientRect();
+  const t = `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`;
+  const frames = [{ transform: t, borderRadius: '24px' }, { transform: 'none', borderRadius: '12px' }];
+  if (out) frames.reverse();
+  return win.animate(frames, { duration: out ? 380 : 560, easing: 'cubic-bezier(.2, .8, .2, 1)' }).finished;
+}
+
+let gen = 0; // a close still animating must not hide a demo opened again meanwhile
+function show(place, src) {
+  place = ROUTES[place] ? place : 'home';
+  gen++;
+  openPlace = place;
+  from = src || from;
+  shot.src = `assets/ui/${SHOTS[place]}.webp`;
+  win.classList.remove('ready');
+  demo.hidden = false;
+  document.body.classList.add('demo-open');
+  hideLabel();
+  if (!frame) boot(); else fit();
+  [demo, win].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+  demo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+  zoom(from, false);
+  $('#demo-close').focus({ preventScroll: true });
+  goTo(place);
+}
+
+async function hide() {
+  if (demo.hidden) return;
+  const mine = ++gen;
+  openPlace = null;
+  // A page in the background may not run animations: give up waiting after half a second.
+  await Promise.race([
+    Promise.all([zoom(from, true), demo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' }).finished]),
+    sleep(500),
+  ]).catch(() => {});
+  if (mine !== gen) return;
+  demo.getAnimations().forEach((a) => a.cancel());
+  demo.hidden = true;
+  document.body.classList.remove('demo-open');
+  (from && from.getClientRects().length ? from : $('#deck .card'))?.focus({ preventScroll: true });
+}
+
+// The demo has its own address (#try/servers), so it can be linked and Back closes it.
+function openDemo(place, src) {
+  history.pushState({ demo: true }, '', `#try/${place}`);
+  show(place, src);
+}
+function closeDemo() {
+  if (history.state?.demo) history.back();
+  else { history.replaceState(null, '', location.pathname + location.search); hide(); }
+}
+const route = () => {
+  const m = location.hash.match(/^#try(?:\/(\w+))?/);
+  if (m) show(m[1] || 'home', from); else hide();
+};
+if (demo) {
+  addEventListener('popstate', route);
+  addEventListener('resize', () => { if (!demo.hidden) fit(); });
+  $('#demo-close').addEventListener('click', closeDemo);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !demo.hidden) closeDemo(); });
+  if (location.hash.startsWith('#try')) route();
+}
+
+// ---------- Features: one list, shown as a tree (wide screens) or a grid ----------
+
+const catalog = $('#features');
+if (catalog) {
+  const stage = $('#tree-stage');
+  const wires = $('#wires');
+  const feats = $$('.feat', catalog);
+  const nodes = $$('.node', catalog);
+  const chips = $$('.filters .chip', catalog);
+  const viewBtns = $$('.views .icon-btn', catalog);
+  const wide = matchMedia('(min-width: 1001px)');
+  let userView = null;
+
+  feats.forEach((f) => {
+    const img = $('img', f);
+    img.parentElement.insertBefore(Object.assign(document.createElement('span'), { className: 'crop' }), img).append(img);
+    crop(img, f.dataset.crop);
+    const a = Object.assign(document.createElement('a'), { className: 'see', href: 'try/?scenario=busy', textContent: 'See it in the app' });
+    a.setAttribute('aria-label', `See ${$('h3', f).textContent} in the app`);
+    a.addEventListener('click', (e) => { e.preventDefault(); openDemo(f.dataset.place, $('.crop', f)); });
+    f.append(a);
+    f.addEventListener('pointermove', (e) => {
+      if (catalog.dataset.view === 'tree' && e.pointerType === 'mouse') showLabel(e.clientX, e.clientY, $('h3', f).textContent, $('p', f).textContent, $('.crop', f));
+    });
+    f.addEventListener('pointerleave', hideLabel);
+  });
+
+  // The tree: the root, its six branches, and each branch's features in a row (or two) to its right.
+  const PILL = 34, ROW = 44, BLOCK = 22;
+  const at = (el, x, y) => { el.style.transform = `translate(${x}px, ${y}px)`; el.dataset.x = x; el.dataset.y = y; };
+  function layout() {
+    if (catalog.dataset.view !== 'tree') return;
+    const W = stage.clientWidth, x0 = Math.max(...nodes.slice(1).map((n) => n.offsetWidth)) + 260;
+    let y = 0;
+    nodes.slice(1).forEach((n) => {
+      const mine = feats.filter((f) => f.dataset.group === n.dataset.group);
+      let x = x0, top = y;
+      mine.forEach((f) => {
+        if (x + f.offsetWidth > W && x > x0) { x = x0; y += ROW; }
+        at(f, x, y);
+        x += f.offsetWidth + 10;
+      });
+      at(n, 150, (top + y) / 2);
+      y += ROW + BLOCK;
+    });
+    const h = y - BLOCK - ROW + PILL;
+    at(nodes[0], 0, h / 2 - PILL / 2);
+    stage.style.setProperty('--tree-h', `${h}px`);
+    drawWires();
+  }
+  const mid = (el) => [Number(el.dataset.x), Number(el.dataset.y) + PILL / 2];
+  const curve = ([x1, y1], [x2, y2], cls = '') => `<path class="${cls}" d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}"/>`;
+  function drawWires() {
+    if (catalog.dataset.view !== 'tree') return;
+    const g = catalog.dataset.group;
+    const out = (el) => { const [x, y] = mid(el); return [x + el.offsetWidth, y]; };
+    let d = nodes.slice(1).map((n) => curve(out(nodes[0]), mid(n))).join('');
+    feats.forEach((f) => {
+      const n = nodes.find((x) => x.dataset.group === f.dataset.group);
+      d += curve(out(n), mid(f), g === 'all' || g === f.dataset.group ? '' : 'off');
+    });
+    wires.innerHTML = d;
+  }
+  function setGroup(g) {
+    catalog.dataset.group = g;
+    nodes.concat(chips).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === g)));
+    feats.forEach((f) => f.classList.toggle('off', g !== 'all' && f.dataset.group !== g));
+    drawWires();
+  }
+  function setView(v) {
+    catalog.dataset.view = v;
+    viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    feats.forEach((f) => { if (v === 'grid') f.style.transform = ''; });
+    layout();
+  }
+  nodes.concat(chips).forEach((b) => b.addEventListener('click', () => setGroup(b.dataset.group)));
+  nodes.forEach((b) => b.addEventListener('pointerenter', () => { if (catalog.dataset.view === 'tree') setGroup(b.dataset.group); }));
+  viewBtns.forEach((b) => b.addEventListener('click', () => { userView = b.dataset.view; setView(userView); }));
+  const auto = () => setView(userView && wide.matches ? userView : wide.matches ? 'tree' : 'grid');
+  wide.addEventListener('change', auto);
+  addEventListener('resize', () => { layout(); });
+  auto();
+  watch(catalog);
+}
+
+// ---------- How it works: the window follows the step you are reading ----------
+
+const steps = $$('#steps li');
+if (steps.length) {
+  const pics = $$('#how-pic img');
+  const set = (k) => {
+    steps.forEach((s, i) => s.classList.toggle('on', i === k));
+    pics.forEach((p, i) => p.classList.toggle('on', i === k));
+  };
+  set(0);
+  steps.forEach((s, i) => s.addEventListener('pointerenter', () => set(i)));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(steps.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
+}
+
+// ---------- Contact: copy the address, and draft a mailto from the composer. Nothing is sent from the page. ----------
+
 const EMAIL = 'business@roalt.dev';
-const copyBtn = document.getElementById('copy');
+const copyBtn = $('#copy');
 if (copyBtn) {
   let timer;
   copyBtn.addEventListener('click', () => {
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(EMAIL).then(() => {
-      copyBtn.classList.add('is-pressed');
       copyBtn.querySelector('span').textContent = 'Copied';
       clearTimeout(timer);
-      timer = setTimeout(() => { copyBtn.classList.remove('is-pressed'); copyBtn.querySelector('span').textContent = 'Copy address'; }, 1800);
+      timer = setTimeout(() => { copyBtn.querySelector('span').textContent = 'Copy address'; }, 1800);
     }, () => {});
   });
 }
-const composer = document.getElementById('composer');
+const composer = $('#composer');
 if (composer) {
-  const chips = composer.querySelectorAll('[data-topic]');
+  const chips = $$('[data-topic]', composer);
   let topic = 'Business';
   const draft = () => {
-    const name = composer.querySelector('#c-name').value.trim();
-    const reply = composer.querySelector('#c-reply').value.trim();
-    const msg = composer.querySelector('#c-msg').value;
+    const name = $('#c-name', composer).value.trim();
+    const reply = $('#c-reply', composer).value.trim();
+    const msg = $('#c-msg', composer).value;
     const subject = `[${topic}]${name ? ` from ${name}` : ''}`;
     const body = msg + (reply ? `\n\nReply to: ${reply}` : '');
-    composer.querySelector('#c-subject').textContent = subject;
-    composer.querySelector('#c-send').href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    $('#c-subject', composer).textContent = subject;
+    $('#c-send', composer).href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
   chips.forEach((c) => c.addEventListener('click', () => {
     topic = c.dataset.topic;
@@ -309,13 +537,11 @@ if (composer) {
   draft();
 }
 
-buildField([]);
-loadTrending();
 pingVisitors();
 // Refresh only while the tab is visible. GitHub allows 60 unauthenticated requests an hour per IP.
 const every = (ms, fn) => setInterval(() => { if (document.visibilityState === 'visible') fn(); }, ms);
 every(60_000, pingVisitors);
-if (document.getElementById('stat-dl')) {
+if ($('#stat-dl')) {
   loadReleases();
   loadDiscord();
   every(60_000, loadDiscord);
