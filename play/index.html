@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in RoALT</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/style.css?v=7">
+<script src="/play/play.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="bar bar-solo">
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+</header>
+
+<!-- A shared game or server: RoALT opens on Play with it filled in. play.js fills this in. -->
+<main class="nf" id="ok" hidden>
+  <h1>Opening RoALT…</h1>
+  <p class="nf-path" id="what"></p>
+  <p>Your browser may ask to open RoALT first. RoALT then shows this on its Play page: pick your accounts and press Play.</p>
+  <div class="nf-cta">
+    <a class="btn ink" id="open" href="/">Open in RoALT</a>
+    <a class="btn" href="https://github.com/inspectsoftware/RoALT/releases/latest">Download RoALT</a>
+    <a class="btn" id="roblox" href="https://www.roblox.com/" rel="noopener">Open on Roblox</a>
+  </div>
+</main>
+
+<main class="nf" id="bad" hidden>
+  <h1>This link is broken.</h1>
+  <p>A RoALT link names a game, and maybe one of its servers. This one doesn't, or it was cut off when it was copied.</p>
+  <div class="nf-cta">
+    <a class="btn ink" href="/">Back to the home page</a>
+  </div>
+</main>
+
+<noscript><main class="nf"><p>Turn on JavaScript to open this link in RoALT.</p></main></noscript>
+
+<footer class="foot nf-foot">
+  <p>RoALT is not affiliated with Roblox Corporation.</p>
+</footer>
+
+</body>
+</html>
