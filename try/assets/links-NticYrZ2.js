@@ -1,0 +1,1 @@
+var e=`https://buymeacoffee.com/roaltdev`,t=`https://roalt.dev/go/sponsor`,n=`https://discord.gg/roaltdev`;export{n,t as r,e as t};

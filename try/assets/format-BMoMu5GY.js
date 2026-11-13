@@ -1,0 +1,1 @@
+import{G as e,X as t}from"./Toast-Caum91Gm.js";var n=t=>e(t,{minimumFractionDigits:1,maximumFractionDigits:1}),r=r=>r>=1024?t(`monitor.gb`,{n:n(r/1024)}):t(`monitor.mb`,{n:e(Math.round(r))}),i=r=>r===null?`—`:t(`settings.percent`,{n:r<10?n(r):e(Math.round(r))});export{n,i as r,r as t};

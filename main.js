@@ -259,11 +259,12 @@ let frame = null, ready = null, from = null, openPlace = null;
 // How to reach each place inside the app: the island tiles and tabs to press, by their accessible names.
 // shortcut: pinned to the demo build in try/; after `npm run build:demo` check these names still match.
 const ROUTES = {
-  home: ['Home', 'Overview'], news: ['Home', 'News'], play: ['Play'], accounts: ['Accounts'], performance: ['Performance'],
+  home: ['Home', 'Overview'], news: ['Home', 'News'], play: ['Play'], accounts: ['Accounts'], performance: ['Settings', 'Performance'],
   servers: ['More tools', 'Servers', ['Game link or place ID', '1818'], 'Load'], monitor: ['More tools', 'Monitor'], discord: ['More tools', 'Discord'],
-  settings: ['Settings', 'Appearance'], security: ['Settings', 'Security'],
+  settings: ['Settings', 'Appearance'], security: ['Settings', 'Security'], themes: ['Settings', 'Appearance', 'Midnight'],
+  browse: ['Browse', 'Popular'], mods: ['More tools', 'Modpacks'], clips: ['More tools', 'Clips'], outfits: ['More tools', 'Outfits'], trades: ['More tools', 'Trades'],
 };
-const SHOTS = { home: 'home', news: 'news', play: 'play', accounts: 'accounts', performance: 'performance', servers: 'servers', monitor: 'monitor', discord: 'discord', settings: 'settings', security: 'security' };
+const SHOTS = Object.fromEntries(Object.keys(ROUTES).map((p) => [p, p]));
 
 // Presses the app's button or tab with this name, waiting up to 3 s for it to be drawn.
 async function pressIn(doc, name) {
