@@ -2,6 +2,11 @@ name = "roalt-visitors"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
 
+# No Workers Logs: every visitor ping was an observability event. Turn on with a low
+# head_sampling_rate when debugging.
+[observability]
+enabled = false
+
 [[durable_objects.bindings]]
 name = "ROOM"
 class_name = "Room"

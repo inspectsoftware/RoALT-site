@@ -19,10 +19,10 @@ RewriteRule ^(\.(?!well-known/)|worker/) - [F,L]
   Header always set Cross-Origin-Opener-Policy "same-origin"
 </IfModule>
 
-# HTML, CSS and JS keep their names, so browsers must recheck them (a cheap 304 when unchanged);
-# Hostinger's CDN otherwise tells browsers to keep them for 7 days.
+# HTML, CSS, JS and app.json (the RoALT app reads it: sponsor, supporters) keep their names, so they
+# must be rechecked (a cheap 304 when unchanged); Hostinger's CDN otherwise says to keep them for 7 days.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|css|js)$">
+  <FilesMatch "\.(html|css|js|json)$">
     Header always set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
