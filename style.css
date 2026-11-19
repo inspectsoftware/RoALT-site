@@ -413,6 +413,8 @@ h3 { font-size: var(--t-body); font-weight: 600; line-height: 1.35; }
 .c-other b { font-weight: 600; }
 .c-other span { grid-column: 1; }
 .c-other .i { grid-column: 2; grid-row: 1 / span 2; }
+.c-inbox .c-sub { margin-top: 40px; }
+.c-people { margin-top: 16px; }
 .f-lbl { display: grid; gap: 8px; margin-top: 20px; font-weight: 500; }
 .chips { display: flex; gap: 4px; flex-wrap: wrap; }
 .composer .chip { background: var(--ground); }
