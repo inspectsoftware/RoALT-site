@@ -1,1 +1,0 @@
-import{c as e}from"./event-xJNu2Rtk.js";async function t(t,n){await e(`plugin:opener|open_url`,{url:t,with:n})}export{t};

@@ -1,1 +1,0 @@
-import{Et as e,Ot as t}from"./Toast-Caum91Gm.js";var n=t(e(),1);function r(){let e=(0,n.useRef)(null),[t,r]=(0,n.useState)(!1);return(0,n.useEffect)(()=>{let n=e.current;if(!n||t)return;let i=new IntersectionObserver(([e])=>e?.isIntersecting&&r(!0),{rootMargin:`200px`});return i.observe(n),()=>i.disconnect()},[t]),[e,t]}export{r as t};

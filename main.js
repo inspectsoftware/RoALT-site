@@ -262,7 +262,7 @@ const ROUTES = {
   home: ['Home', 'Overview'], news: ['Home', 'News'], play: ['Play'], accounts: ['Accounts'], performance: ['Settings', 'Performance'],
   servers: ['More tools', 'Servers', ['Game link or place ID', '1818'], 'Load'], monitor: ['More tools', 'Monitor'], discord: ['More tools', 'Discord'],
   settings: ['Settings', 'Appearance'], security: ['Settings', 'Security'], themes: ['Settings', 'Appearance', 'Midnight'],
-  browse: ['Browse', 'Popular'], mods: ['More tools', 'Modpacks'], clips: ['More tools', 'Clips'], outfits: ['More tools', 'Outfits'], trades: ['More tools', 'Trades'],
+  browse: ['Browse', 'Popular'], mods: ['More tools', 'Modpacks'], remote: ['Settings', 'Remote'],
 };
 const SHOTS = Object.fromEntries(Object.keys(ROUTES).map((p) => [p, p]));
 

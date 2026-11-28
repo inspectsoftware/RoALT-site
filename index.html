@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoALT · Roblox account manager for Windows</title>
-<meta name="description" content="Every Roblox account you own, signed in, checked and one click from any game. A free, local-only account manager and multi-client launcher for Windows. Try the real app right in your browser.">
+<meta name="description" content="Every Roblox account you own, signed in, checked and one click from any game. A free, local-only account manager and multi-client launcher for Windows. Try the real app right in your browser, and watch your clients from your phone with RoALT Remote.">
 <link rel="canonical" href="https://roalt.dev/">
 <!-- Link previews (Discord, X, Slack). Bump ?v= on og.png when it changes: Discord caches by URL. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RoALT · free for Windows">
 <meta property="og:url" content="https://roalt.dev/">
 <meta property="og:title" content="Every Roblox alt, one click from any game">
-<meta property="og:description" content="Free, local-only account manager and multi-client launcher for Windows. Try the real app right in your browser. Encrypted vault, auto-rejoin, server browser. No RoALT account, no telemetry.">
+<meta property="og:description" content="Free, local-only account manager and multi-client launcher for Windows. Try the real app right in your browser. Encrypted vault, auto-rejoin, server browser, a remote for your phone. No RoALT account, no telemetry.">
 <!-- assets/og.png is rendered from assets/og-source.html (how: in that file). -->
 <meta property="og:image" content="https://roalt.dev/assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -25,8 +25,8 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/ui/home.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=8">
-<script src="main.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="main.js?v=8" defer></script>
 <script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
 </head>
 <body>
@@ -51,6 +51,7 @@
 
 <header class="bar">
   <nav class="bar-links" aria-label="Sections">
+    <a href="#remote">Remote</a>
     <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
     <a href="#faq">FAQ</a>
@@ -67,7 +68,7 @@
 <section id="top" class="stage">
   <h1>Every Roblox alt, one click from any game.</h1>
   <div class="stage-row">
-    <p>A free account manager and multi-client launcher for Windows. Local only.</p>
+    <p>A free account manager and multi-client launcher for Windows, with a remote for your phone.</p>
     <a class="btn ink" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download<small data-version>for Windows 10 &amp; 11</small></a>
   </div>
 
@@ -106,6 +107,20 @@
   </div>
 </section>
 
+<section id="remote" class="sec how remote">
+  <div class="how-text">
+    <h2>Your alts, from your phone.</h2>
+    <ul class="steps">
+      <li><h3>Pair with a QR code</h3><p>Turn on Remote in Settings, click Pair device and scan it, or type the code at <a href="https://remote.roalt.dev/">remote.roalt.dev</a>. You approve every device on the PC.</p></li>
+      <li><h3>Watch, or take control</h3><p>A new device only watches: your clients, their live previews, the monitor and crashes. Give your own phone Control and it launches, closes and plays too.</p></li>
+      <li><h3>End-to-end encrypted</h3><p>The relay only passes encrypted traffic on. Cookies and vault passwords never leave the PC, and Remote stays off until you turn it on.</p></li>
+    </ul>
+  </div>
+  <div class="film">
+    <iframe src="https://www.youtube-nocookie.com/embed/WUtclKnZ4TA" title="Control Roblox alts from anywhere with RoALT Remote" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+</section>
+
 <section id="features" class="sec catalog" data-view="grid" data-group="all">
   <div class="head">
     <h2>Everything RoALT does</h2>
@@ -118,9 +133,9 @@
       <button class="node root" data-group="all" aria-pressed="true">RoALT <span>42</span></button>
       <button class="node" data-group="accounts" aria-pressed="false">Accounts <span>7</span></button>
       <button class="node" data-group="play" aria-pressed="false">Play <span>7</span></button>
-      <button class="node" data-group="clients" aria-pressed="false">Clients <span>7</span></button>
-      <button class="node" data-group="performance" aria-pressed="false">Performance <span>6</span></button>
-      <button class="node" data-group="tools" aria-pressed="false">Tools <span>10</span></button>
+      <button class="node" data-group="clients" aria-pressed="false">Clients <span>9</span></button>
+      <button class="node" data-group="performance" aria-pressed="false">Performance <span>7</span></button>
+      <button class="node" data-group="tools" aria-pressed="false">Tools <span>7</span></button>
       <button class="node" data-group="look" aria-pressed="false">Look and feel <span>5</span></button>
     </div>
 
@@ -135,7 +150,7 @@
 
       <li class="feat" data-group="play" data-place="play" data-crop="74 44 2.2"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Launch anything</h3><p>Paste a game link, place ID, job ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p></li>
       <li class="feat" data-group="play" data-place="play" data-crop="72 78 1.9"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Batches</h3><p>Launch accounts one after another, a few seconds apart, and watch each one get its ticket, start and join.</p></li>
-      <li class="feat" data-group="play" data-place="play" data-crop="72 66 1.7"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>One server or spread out</h3><p>Send a whole batch into the same server, or over different ones: your own private servers, random, or the closest.</p></li>
+      <li class="feat" data-group="play" data-place="play" data-crop="72 66 1.7"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>One server or spread out</h3><p>Send a whole batch into the same server, or over different ones: random, or the closest.</p></li>
       <li class="feat" data-group="play" data-place="play" data-crop="68 30 2.4"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Favourites</h3><p>Save games, private servers and friends to follow, with their own launch options and an optional hotkey.</p></li>
       <li class="feat" data-group="play" data-place="play" data-crop="86 19 3"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><h3>Join someone</h3><p>Follow any <code>@username</code> into the server they are playing in.</p></li>
       <li class="feat" data-group="play" data-place="browse" data-crop="50 45 1.5"><img src="assets/ui/browse.webp" alt="" width="1280" height="800" loading="lazy"><h3>Browse games</h3><p>Look around roblox.com inside RoALT. Its Play and Join send the game or server to Play, for the accounts you picked.</p></li>
@@ -144,10 +159,12 @@
       <li class="feat" data-group="clients" data-place="home" data-crop="50 3 3.2"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>The island</h3><p>One pill holds every place. Launches and running clients grow out of it as capsules you can open.</p></li>
       <li class="feat" data-group="clients" data-place="home" data-crop="25 50 1.6"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Multi-instance</h3><p>A client per account, side by side, each with its live picture, CPU and memory.</p></li>
       <li class="feat" data-group="clients" data-place="home" data-crop="12 22 3"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Auto-rejoin</h3><p>A disconnected client rejoins the same game on its own, and a crashed or frozen one restarts if you allow it.</p></li>
-      <li class="feat" data-group="clients" data-place="home" data-crop="68 29 3"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Anti-AFK</h3><p>Keeps idle clients from being kicked for inactivity.</p></li>
+      <li class="feat" data-group="clients" data-place="home" data-crop="68 29 3"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Anti-AFK</h3><p>Keeps idle clients from being kicked for inactivity, minimised ones too.</p></li>
       <li class="feat" data-group="clients" data-place="home" data-crop="92 29 3"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Tile and minimise</h3><p>Tile every client on screen, minimise them all, or start each one tiny at 320 × 240.</p></li>
       <li class="feat" data-group="clients" data-place="home" data-crop="62 3 3.2"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Hold to stop all</h3><p>One held click, or a panic hotkey, closes every client at once.</p></li>
       <li class="feat" data-group="clients" data-place="home" data-crop="50 45 1.5"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Long sessions</h3><p>Timed restarts back into the same game, limits remembered per account, and a sign-in watch that tells you when a cookie dies.</p></li>
+      <li class="feat" data-group="clients" data-place="home" data-crop="90 68 2.4"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Take control</h3><p>Tick it on a client and RoALT leaves it alone until it closes: no rejoin, restarts, anti-AFK, limits or layout.</p></li>
+      <li class="feat" data-group="clients" data-place="remote" data-crop="50 45 1.5"><img src="assets/ui/remote.webp" alt="" width="1280" height="800" loading="lazy"><h3>Remote</h3><p>Watch your clients and their live previews from your phone, and let your own devices launch, close and play. End-to-end encrypted, off by default.</p></li>
 
       <li class="feat" data-group="performance" data-place="performance" data-crop="50 28 1.6"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>Presets</h3><p>Max alts, Balanced or Roblox defaults, each with about how many clients your PC fits. You see every change first.</p></li>
       <li class="feat" data-group="performance" data-place="performance" data-crop="50 48 2"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>For this PC</h3><p>Watches the clients already running and says how many more this PC has room for.</p></li>
@@ -155,16 +172,14 @@
       <li class="feat" data-group="performance" data-place="performance" data-crop="30 92 2.2"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>CPU and memory limits</h3><p>Limit CPU in the background, trim memory on a timer, cap bandwidth, and restart a client that uses too much.</p></li>
       <li class="feat" data-group="performance" data-place="performance" data-crop="14 12 2.6"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>Share your setup</h3><p>Copy a share code or save a file, and a friend gets the same performance profile.</p></li>
       <li class="feat" data-group="performance" data-place="performance" data-crop="50 28 1.6"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"><h3>A profile per account</h3><p>Your main on full quality, your alts on Max alts: each account can have its own performance profile.</p></li>
+      <li class="feat" data-group="performance" data-place="home" data-crop="15 40 2.2"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><h3>Lighter previews</h3><p>Home's live previews at 1 to 60 FPS, or off. All of them together are capped, and they slow down while RoALT isn't in front.</p></li>
 
       <li class="feat" data-group="tools" data-place="servers" data-crop="45 45 1.5"><img src="assets/ui/servers.webp" alt="" width="1280" height="800" loading="lazy"><h3>Server browser</h3><p>Public servers by players, ping and FPS, your private servers too, and the fastest one marked.</p></li>
       <li class="feat" data-group="tools" data-place="monitor" data-crop="40 30 1.5"><img src="assets/ui/monitor.webp" alt="" width="1280" height="800" loading="lazy"><h3>Monitor</h3><p>CPU, memory, GPU and disk for each client, with totals, refreshed every two seconds.</p></li>
-      <li class="feat" data-group="tools" data-place="discord" data-crop="45 35 1.5"><img src="assets/ui/discord.webp" alt="" width="1280" height="800" loading="lazy"><h3>Discord alerts</h3><p>Crashes, disconnects, dead cookies, idle kicks and new trades posted to your own webhook with the reason, and an optional @ping.</p></li>
+      <li class="feat" data-group="tools" data-place="discord" data-crop="45 35 1.5"><img src="assets/ui/discord.webp" alt="" width="1280" height="800" loading="lazy"><h3>Discord alerts</h3><p>Crashes, disconnects, dead cookies and idle kicks posted to your own webhook with the reason, an @ping for the urgent ones, and Rich Presence in your own words.</p></li>
       <li class="feat" data-group="tools" data-place="news" data-crop="72 45 1.6"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"><h3>News</h3><p>RoALT releases, the DevForum, the Roblox Newsroom and client updates, in one tab.</p></li>
       <li class="feat" data-group="tools" data-place="news" data-crop="76 86 2.4"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"><h3>Roblox updates</h3><p>Shows when Roblox is out of date and installs the update with Roblox's own installer, after checking its signature.</p></li>
       <li class="feat" data-group="tools" data-place="mods" data-crop="50 40 1.5"><img src="assets/ui/mods.webp" alt="" width="1280" height="800" loading="lazy"><h3>Modpacks</h3><p>Textures, sounds, sky, cursor and more from a zip. RoALT launches from its own copy, so Roblox's files are never changed.</p></li>
-      <li class="feat" data-group="tools" data-place="clips" data-crop="50 40 1.5"><img src="assets/ui/clips.webp" alt="" width="1280" height="800" loading="lazy"><h3>Clips</h3><p>Save the last 30 seconds of one account's game with a hotkey, and watch them back in RoALT.</p></li>
-      <li class="feat" data-group="tools" data-place="outfits" data-crop="50 40 1.5"><img src="assets/ui/outfits.webp" alt="" width="1280" height="800" loading="lazy"><h3>Outfits</h3><p>Wear, save and rename outfits, and copy one to your other accounts.</p></li>
-      <li class="feat" data-group="tools" data-place="trades" data-crop="50 40 1.5"><img src="assets/ui/trades.webp" alt="" width="1280" height="800" loading="lazy"><h3>Trades</h3><p>One inbox for every account's trades. Accept or decline, with item values if you turn on Rolimons.</p></li>
       <li class="feat" data-group="tools" data-place="browse" data-crop="50 40 1.5"><img src="assets/ui/browse.webp" alt="" width="1280" height="800" loading="lazy"><h3>Charts, playtime and limiteds</h3><p>Roblox's charts without the ads, your time in each game per account, and the Limiteds market with RAP and values.</p></li>
 
       <li class="feat" data-group="look" data-place="themes" data-crop="50 40 1.4"><img src="assets/ui/themes.webp" alt="" width="1280" height="800" loading="lazy"><h3>Custom themes</h3><p>Recolour the window, title bar, navigation bar, panels, tabs, buttons and text, or start from Midnight, Sakura, Terminal, Ocean or Paper. Text stays readable whatever you pick.</p></li>
@@ -233,12 +248,12 @@
 </section>
 
 <section id="privacy" class="sec privacy">
-  <h2>No RoALT account, server or tracking.</h2>
+  <h2>No RoALT account, no tracking.</h2>
   <div class="lists">
     <div>
       <h3>What RoALT does</h3>
       <ul>
-        <li>Talks only to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code>, GitHub for its own updates, RoALT's online counter and <code>roalt.dev</code> for the sponsor names (both can be turned off), Rolimons only if you turn on its values, and your Discord webhook.</li>
+        <li>Talks only to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code>, GitHub for its own updates, RoALT's online counter and <code>roalt.dev</code> for the sponsor names (both can be turned off), the Remote relay at <code>remote.roalt.dev</code> only while Remote is on, Rolimons only if you turn on its values, and your Discord webhook.</li>
         <li>Encrypts every cookie with AES-256-GCM under a key protected by Windows DPAPI, plus your master password if you set one.</li>
         <li>Encrypts the whole database (SQLCipher), so a copied <code>roalt.db</code> can't be read on another PC.</li>
         <li>Signs you in through Roblox's own page, in a throw-away browser profile.</li>
@@ -253,6 +268,7 @@
         <li>Never writes cookies, tickets or launch arguments to its logs.</li>
         <li>Never changes Windows settings, except the opt-in bandwidth limit.</li>
         <li>Never contacts Discord's servers unless you paste a webhook.</li>
+        <li>Never sends a cookie, vault password, recovery code, account note or launch argument to a Remote device, even one with Control.</li>
       </ul>
     </div>
   </div>
@@ -264,6 +280,7 @@
     <details open><summary>Is RoALT safe to use with my account?</summary><p>RoALT signs in the same way the Roblox website does and never touches the Roblox client. Roblox doesn't officially support running several clients at once. Use RoALT only with accounts you own.</p></details>
     <details><summary>Why does Windows warn me when I run the installer?</summary><p>The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Compare its SHA-256 with <code>SHA256SUMS.txt</code> on the release page, then choose More info, Run anyway.</p></details>
     <details><summary>Multi-instance says Roblox is already running.</summary><p>Roblox's tray app or an open client already holds the lock RoALT needs. Click Close Roblox when RoALT offers it, or Take over to keep that client open.</p></details>
+    <details><summary>Can I check on my alts from my phone?</summary><p>Yes, with RoALT Remote. Turn it on in Settings, Remote, pair your phone with the QR code and open <a href="https://remote.roalt.dev/">remote.roalt.dev</a>. Pair only your own devices, and never show the code on a stream.</p></details>
     <details><summary>Does it work with Bloxstrap?</summary><p>Yes. Pick it as your default Roblox launcher in Settings, Launching, and RoALT launches through it and follows its clients.</p></details>
     <details><summary>Where is my data?</summary><p>In <code>%LOCALAPPDATA%\RoALT</code>. Settings, Data opens it or moves it to another folder or drive. Uninstalling keeps it unless you tick "also delete my data".</p></details>
     <details><summary>Is the app on this page the real one?</summary><p>Yes: it is RoALT's own interface, running in your browser on sample accounts and games. It can't sign in, launch Roblox or reach your PC. For that, download it.</p></details>
