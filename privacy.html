@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · RoALT</title>
+<meta name="description" content="What RoALT, roalt.dev, RoALT Remote and the QA sign-in collect, why, and how long it is kept.">
+<link rel="canonical" href="https://roalt.dev/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/privacy.html">
+<meta property="og:title" content="RoALT Privacy policy">
+<meta property="og:description" content="What RoALT, roalt.dev, RoALT Remote and the QA sign-in collect, why, and how long it is kept.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="main.js?v=7" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="./#features">Features</a>
+    <a href="./#privacy">Privacy</a>
+    <a href="./#faq">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="./" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="./#try/home">Try it</a>
+    <a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</header>
+
+<main class="legal">
+  <h1>Privacy policy</h1>
+  <p class="legal-date">Last updated 15 December 2026</p>
+
+  <p>This policy covers the RoALT desktop app, the website roalt.dev, RoALT Remote at remote.roalt.dev, and "Sign in with Roblox" for RoALT's QA testers. RoALT is made by Atoma Labs. Questions and requests go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
+  <p>Short version: RoALT has no RoALT account, sells nothing about you and shows no ads based on you. Your Roblox accounts stay on your PC.</p>
+
+  <h2>The RoALT app</h2>
+  <ul>
+    <li><b>Your accounts stay on your PC.</b> Sign-in cookies, account notes and settings are stored in an encrypted database in <code>%LOCALAPPDATA%\RoALT</code>. Cookies are also encrypted with AES-256-GCM under a key protected by Windows DPAPI, and your master password if you set one. They are never sent to us.</li>
+    <li><b>Roblox.</b> RoALT talks to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code> on your behalf, with your accounts' own sign-ins, to do what you ask: list friends and games, check sign-ins, launch and join. That traffic goes straight from your PC to Roblox.</li>
+    <li><b>Online counter</b> (on by default, can be turned off). Every few minutes RoALT sends a random ID made when it starts and how many Roblox clients it runs. Nothing else.</li>
+    <li><b>Updates and news.</b> RoALT asks GitHub for new versions and release notes, and, if News is on, the Roblox DevForum and Roblox newsroom. If the sponsor card is on, it asks roalt.dev who the sponsor is. None of these requests carries anything about you.</li>
+    <li><b>Optional services you turn on.</b> Rolimons' public item list (no user ID or cookie is sent), your own Discord webhook, and RoALT Remote (below).</li>
+    <li><b>AI agents (MCP).</b> Off by default. When on, only apps running as your Windows user on the same PC can connect, and they never get cookies, the vault or settings.</li>
+    <li><b>Logs</b> stay on your PC and never contain cookies, tickets or launch arguments.</li>
+  </ul>
+  <p>Like any internet request, each of these lets the server it reaches see your IP address.</p>
+
+  <h2>RoALT Remote</h2>
+  <p>Remote lets your own phone or browser see and control your RoALT PCs. Everything between your PC and your devices is end-to-end encrypted: the relay at remote.roalt.dev passes it along without being able to read it, and stores nothing on disk. To route messages the relay sees IP addresses, a random ID for each PC, the RoALT version, when PCs are online and how many devices are attached. The relay writes no per-connection log. The web server's access log for the dashboard page (IP address and browser) rolls over at 10 MiB, and old files are deleted within 72 hours of rolling over.</p>
+
+  <h2>Sign in with Roblox (QA testers only)</h2>
+  <p>Members of the RoALT Community group's QA team can sign in with Roblox to get test builds. RoALT uses Roblox's official sign-in (OAuth 2.0) and asks only for the <code>openid</code> and <code>profile</code> scopes. Your Roblox password and cookies never reach us.</p>
+  <p>From that sign-in we keep:</p>
+  <ul>
+    <li>your Roblox user ID and username, to know who a test build belongs to;</li>
+    <li>whether you hold the QA role in RoALT Community, checked with Roblox's Open Cloud API and refreshed at least every 10 minutes while you use QA;</li>
+    <li>a fingerprint (SHA-256) of each sign-in token, never the token itself, with when it was made and last used. At most two sign-ins are kept per person; one unused for 30 days is deleted, and signing out deletes it at once;</li>
+    <li>an install ID: a random value mixed with your PC's Windows machine ID and hashed, so a QA build only works on the PC that signed in. The machine ID itself is never sent;</li>
+    <li>which QA builds you downloaded and when, to trace a leaked build;</li>
+    <li>the IP address of each sign-in attempt, for 10 minutes, to stop abuse.</li>
+  </ul>
+  <p>The download log and the last QA-role answer are kept until you ask us to delete them or the QA program ends. The service runs on Cloudflare (Workers, Durable Objects and R2), with request logging turned off.</p>
+
+  <h2>The website roalt.dev</h2>
+  <ul>
+    <li>We count visits with Umami, hosted by us. It sets no cookies and keeps no IP addresses: it records the page, referrer, browser, operating system, device type and country.</li>
+    <li>The web server may keep a short access log (IP address, browser and page) for security and troubleshooting.</li>
+    <li>The contact page sends nothing itself. It opens your own mail app.</li>
+    <li>The in-browser demo runs on sample data and can't reach your PC or Roblox accounts.</li>
+  </ul>
+
+  <h2>Sharing</h2>
+  <p>We don't sell or rent personal data and don't share it for advertising. It is processed only by the services named above (Roblox, Cloudflare, GitHub, and our own server) to make RoALT work, or disclosed if the law requires it.</p>
+
+  <h2>Your choices and rights</h2>
+  <ul>
+    <li>Turn off the online counter, News, the sponsor card, Rolimons and Remote in Settings.</li>
+    <li>Sign out of QA in Settings, About, Release channel, which deletes that sign-in on our side.</li>
+    <li>Ask for a copy of your QA data, or for it to be deleted, at <a href="mailto:business@roalt.dev">business@roalt.dev</a>. Include your Roblox user ID. You can also revoke RoALT's access in your Roblox account settings.</li>
+    <li>Uninstalling RoALT with "also delete my data" removes everything it stored on your PC.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>RoALT follows Roblox's own age rules and collects nothing beyond what is listed here, whatever your age. If you are a parent and want QA data about your child deleted, write to us.</p>
+
+  <h2>Changes</h2>
+  <p>When this policy changes, the date at the top changes too. Big changes are also announced in RoALT's Discord.</p>
+</main>
+
+<div class="legal-foot">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="./">Home</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>

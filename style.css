@@ -391,6 +391,18 @@ h3 { font-size: var(--t-body); font-weight: 600; line-height: 1.35; }
 .foot a { color: var(--ink); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
 
+/* ---------- Legal ---------- */
+
+.legal { max-width: 72ch; margin: 0 auto; padding: calc(var(--bar) + clamp(48px, 8vw, 120px)) var(--m) 0; line-height: 1.6; }
+.legal h1 { font-size: var(--t-display); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; }
+.legal-date { margin-top: 12px; color: var(--ink-2); font-size: var(--t-meta); }
+.legal h2 { margin-top: 48px; font-size: 1.35rem; font-weight: 600; letter-spacing: -.015em; }
+.legal p, .legal ul { margin-top: 14px; }
+.legal ul { padding-left: 1.2em; }
+.legal li + li { margin-top: 8px; }
+.legal a { color: var(--ink); }
+.legal-foot { padding: 0 var(--m); }
+
 /* ---------- Contact ---------- */
 
 .contact { padding: calc(var(--bar) + clamp(48px, 8vw, 120px)) var(--m) 0; }
