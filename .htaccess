@@ -7,10 +7,6 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteRule ^(\.(?!well-known/)|worker/) - [F,L]
 
-ErrorDocument 503 /maintenance.html
-RewriteCond %{REQUEST_URI} !^/(maintenance\.html|style\.css|main\.js|assets/|app\.json|play/|privacy\.html|terms\.html|api-terms\.html)
-RewriteRule ^ - [R=503,L]
-
 # try/ is the RoALT app's demo build, shown in a frame on the home page: hence frame 'self',
 # and data:/blob: images (its sample avatars and client previews).
 <IfModule mod_headers.c>
