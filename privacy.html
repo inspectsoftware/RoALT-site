@@ -44,7 +44,7 @@
   <h1>Privacy policy</h1>
   <p class="legal-date">Last updated 15 December 2026</p>
 
-  <p>This policy covers the RoALT desktop app, the website roalt.dev, RoALT Remote at remote.roalt.dev, and "Sign in with Roblox" for RoALT's QA testers. RoALT is made by Atoma Labs. Questions and requests go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
+  <p>This policy covers the RoALT desktop app, the website roalt.dev, RoALT Remote at remote.roalt.dev, "Sign in with Roblox" for RoALT's QA testers, and the Developer API at api.roalt.dev. RoALT is made by Atoma Labs. Questions and requests go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
   <p>Short version: RoALT has no RoALT account, sells nothing about you and shows no ads based on you. Your Roblox accounts stay on your PC.</p>
 
   <h2>The RoALT app</h2>
@@ -83,14 +83,33 @@
     <li>The in-browser demo runs on sample data and can't reach your PC or Roblox accounts.</li>
   </ul>
 
+  <h2>Benchmarks</h2>
+  <ul>
+    <li><b>Capacity test in RoALT</b> (only when you start it). RoALT shows what it will send and asks first. If you upload, the benchmark service at <code>roalt-bench.roalt-counterlive.workers.dev</code> gets your CPU, thread count, RAM, GPU and GPU memory, the preset, the result, RoALT's version and frame-time summaries from each test client. Results carry no Roblox user names or IDs and are public (in RoALT and through the RoALT Developer API) until you delete them from RoALT. Frame-time summaries are deleted after 90 days.</li>
+    <li><b>Rate limit.</b> To limit how many runs one network starts, the service keeps a salted hash of your IP address for one day. The address itself is not stored.</li>
+    <li><b>The test experiences on Roblox.</b> The capacity test experience sends only frame-time summaries tagged with the run's random ID. The public benchmark experience sends scores, the device class (input type and screen size) and the graphics level, with no user ID. Its own run history and leaderboards are kept by Roblox under your Roblox account, like any experience's data.</li>
+  </ul>
+
+  <h2 id="developer-api">Developer API (api.roalt.dev)</h2>
+  <p>Developers who use the API sign in with GitHub. RoALT asks GitHub only for the <code>user:email</code> scope and does not keep the GitHub access token. We keep:</p>
+  <ul>
+    <li>your GitHub user ID, login and primary verified email address, to run your account and reach you about it;</li>
+    <li>a fingerprint (SHA-256) of each portal sign-in, never the sign-in itself, deleted after 30 days or when you sign out;</li>
+    <li>a fingerprint of each API key, its first 14 characters, its name and when it was made and revoked;</li>
+    <li>how many calls your account made each day;</li>
+    <li>your plan and, if you pay, your Paddle customer ID and subscription status.</li>
+  </ul>
+  <p>We keep no log of individual API requests. Payments are handled by Paddle.com as merchant of record; Paddle collects your billing details under its own <a href="https://www.paddle.com/legal/privacy">privacy policy</a> and we never see your card. Deleting your account in the portal erases everything above at once, except what Paddle must keep for tax and accounting. The service runs on Cloudflare (Workers, D1 and Durable Objects) with request logging turned off.</p>
+
   <h2>Sharing</h2>
-  <p>We don't sell or rent personal data and don't share it for advertising. It is processed only by the services named above (Roblox, Cloudflare, GitHub, and our own server) to make RoALT work, or disclosed if the law requires it.</p>
+  <p>We don't sell or rent personal data and don't share it for advertising. It is processed only by the services named above (Roblox, Cloudflare, GitHub, Paddle, and our own server) to make RoALT work, or disclosed if the law requires it.</p>
 
   <h2>Your choices and rights</h2>
   <ul>
     <li>Turn off the online counter, News, the sponsor card, Rolimons and Remote in Settings.</li>
     <li>Sign out of QA in Settings, About, Release channel, which deletes that sign-in on our side.</li>
     <li>Ask for a copy of your QA data, or for it to be deleted, at <a href="mailto:business@roalt.dev">business@roalt.dev</a>. Include your Roblox user ID. You can also revoke RoALT's access in your Roblox account settings.</li>
+    <li>Delete your developer account in the API portal at api.roalt.dev, or ask us to.</li>
     <li>Uninstalling RoALT with "also delete my data" removes everything it stored on your PC.</li>
   </ul>
 
