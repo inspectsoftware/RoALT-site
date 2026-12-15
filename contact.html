@@ -3,31 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Back soon · RoALT</title>
-<meta name="robots" content="noindex">
+<title>Contact · RoALT</title>
+<meta name="description" content="Business, press and partnerships: business@roalt.dev. Bugs go to GitHub issues, quick questions to Discord.">
+<link rel="canonical" href="https://roalt.dev/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/contact.html">
+<meta property="og:title" content="Contact RoALT">
+<meta property="og:description" content="Business, press and partnerships: business@roalt.dev. Bugs go to GitHub issues, quick questions to Discord.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window with four accounts playing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=2">
 <meta name="theme-color" content="#c6f432">
-<link rel="icon" href="/assets/favicon.png">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="main.js?v=7" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
 </head>
 <body>
 
-<header class="bar bar-solo">
-  <span class="mark"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></span>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.9a1.4 1.4 0 0 0-1.4-1.4H3.9a1.4 1.4 0 0 0-1.4 1.4v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.6"/><path d="m2.2 4.2 5.8 4.4 5.8-4.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="./#features">Features</a>
+    <a href="./#privacy">Privacy</a>
+    <a href="./#faq">FAQ</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  <a class="mark" href="./" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="./#try/home">Try it</a>
+    <a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
 </header>
 
-<main class="nf">
-  <p class="nf-code" aria-hidden="true">Soon</p>
-  <h1>The RoALT website is offline for now.</h1>
-  <p>Updates and help are on Discord, and the app's source is on GitHub.</p>
-  <div class="nf-cta">
-    <a class="btn ink" href="https://discord.gg/qcj68tHKCX">Join Discord</a>
-    <a class="btn" href="https://github.com/inspectsoftware/RoALT">Source</a>
-  </div>
-</main>
+<main class="contact">
+  <section class="c-hero">
+    <h1>Write to the people who build RoALT.</h1>
+    <p>Business, press and partnerships go to one inbox, read by the team. For bugs and quick help, the issue tracker and Discord are faster.</p>
+  </section>
 
-<footer class="foot nf-foot">
-  <p>RoALT is not affiliated with Roblox Corporation.</p>
-</footer>
+  <section class="c-grid">
+    <div class="c-inbox">
+      <h2>Business inbox</h2>
+      <a class="addr" href="mailto:business@roalt.dev">business@roalt.dev</a>
+      <div class="c-actions">
+        <button class="btn" id="copy" type="button" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy address</span></button>
+        <a class="btn" href="mailto:business@roalt.dev"><svg class="i"><use href="#i-mail"/></svg>Open mail app</a>
+      </div>
+      <ul class="c-other">
+        <li><a href="https://github.com/inspectsoftware/RoALT/issues"><b>Bug or crash</b><span>Open an issue on GitHub, with your RoALT version.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://discord.gg/qcj68tHKCX"><b>Quick question</b><span>Ask in the Discord. Other users often answer first.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+      <h2 class="c-sub">Who makes it</h2>
+      <ul class="c-other c-people">
+        <li><a href="https://atomalabs.org" target="_blank" rel="noopener"><b>Made by</b><span>Atoma Labs · atomalabs.org</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://x.com/AtomaLabs" target="_blank" rel="noopener"><b>On X</b><span>@AtomaLabs</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://x.com/1nspectsoftware" target="_blank" rel="noopener"><b>The author on X</b><span>@1nspectsoftware</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+
+    <div class="composer" id="composer">
+      <h2>Draft it here</h2>
+      <div class="f-lbl"><span id="topic-l">Topic</span>
+        <div class="chips" role="group" aria-labelledby="topic-l">
+          <button class="chip" type="button" data-topic="Business" aria-pressed="true">Business</button>
+          <button class="chip" type="button" data-topic="Press" aria-pressed="false">Press</button>
+          <button class="chip" type="button" data-topic="Partnership" aria-pressed="false">Partnership</button>
+          <button class="chip" type="button" data-topic="Other" aria-pressed="false">Other</button>
+        </div>
+      </div>
+      <div class="two">
+        <label class="f-lbl">Your name<input class="input" id="c-name" type="text" autocomplete="name" placeholder="Name or company"></label>
+        <label class="f-lbl">Reply to<input class="input" id="c-reply" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      </div>
+      <label class="f-lbl">Message<textarea class="input" id="c-msg" placeholder="What would you like to talk about?"></textarea></label>
+      <p class="envelope"><b>To</b> business@roalt.dev<br><b>Subject</b> <span id="c-subject">[Business]</span></p>
+      <div class="send-row">
+        <p>Nothing is sent from this page. Your mail app opens with this message ready to send.</p>
+        <a class="btn ink" id="c-send" href="mailto:business@roalt.dev"><svg class="i"><use href="#i-mail"/></svg>Open in mail app</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="./">Home</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </p>
+  </footer>
+</main>
 
 </body>
 </html>
