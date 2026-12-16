@@ -108,6 +108,8 @@ function loadReleases() {
       $$('[data-download]').forEach((a) => { a.href = exe.browser_download_url; });
       $$('[data-version]').forEach((s) => { s.textContent = `${rel.tag_name} · ${mb} MB`; });
     }
+    const ships = (end) => rel.assets.some((a) => a.name.endsWith(end));
+    $$('[data-beta]').forEach((el) => { el.hidden = !(ships('.AppImage') && ships('.dmg')); });
     if (!newsShown && rel.body && $('#news')) {
       const date = new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
       $('#news-version').textContent = rel.tag_name.replace(/^v/, '');
