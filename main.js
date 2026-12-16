@@ -24,25 +24,54 @@ function setCount(name, to) {
 
 // Release notes are markdown. Escape first, then turn a small subset into HTML.
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>')
+  .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
 function renderNotes(md) {
-  let html = '', inList = false, code = null;
+  let html = '', inList = false, code = null, text = null;
+  const flush = () => {
+    if (text) html += text.item ? `<li>${inline(text.words)}</li>` : `<p>${inline(text.words)}</p>`;
+    text = null;
+  };
+  const closeList = () => { flush(); if (inList) html += '</ul>'; inList = false; };
   for (const raw of md.split(/\r?\n/)) {
     const line = raw.trim();
     // Fenced blocks (the release's SHA-256 sums) stay as code, wrapped so they never widen the page.
     if (/^(```|~~~)/.test(line)) {
-      if (code === null) { if (inList) { html += '</ul>'; inList = false; } code = []; }
+      if (code === null) { closeList(); code = []; }
       else { html += `<pre><code>${esc(code.join('\n'))}</code></pre>`; code = null; }
       continue;
     }
     if (code !== null) { code.push(raw); continue; }
     const li = line.match(/^[-*] (.*)/);
-    if (inList && !li) { html += '</ul>'; inList = false; }
-    if (li) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inline(li[1])}</li>`; }
-    else if (/^#{1,6} /.test(line)) html += `<h3>${inline(line.replace(/^#+ /, ''))}</h3>`;
-    else if (line) html += `<p>${inline(line)}</p>`;
+    if (li) {
+      flush();
+      if (!inList) { html += '<ul>'; inList = true; }
+      text = { item: true, words: li[1] };
+    } else if (!line || line === '---') flush();
+    else if (/^#{1,6} /.test(line)) { closeList(); html += `<h3>${inline(line.replace(/^#+ /, ''))}</h3>`; }
+    else if (text) text.words += ` ${line}`;
+    else { closeList(); text = { item: false, words: line }; }
   }
-  return html + (inList ? '</ul>' : '');
+  closeList();
+  return html;
+}
+
+// Every release ends with the same install and checksum lines: the changelog leaves them out.
+const changesOnly = (body) => (body || '').split(/^(?:No Authenticode signature|Unsigned build|Code signed\.)/m)[0].trim();
+
+function showLog(releases) {
+  $('#log-nav').innerHTML = releases.map((r) => `<li><a href="#${esc(r.tag_name)}">${esc(r.tag_name.replace(/^v/, ''))}</a></li>`).join('');
+  $('#log-list').innerHTML = releases.map((r) => {
+    const date = new Date(r.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    const notes = changesOnly(r.body);
+    return `<article class="log-entry" id="${esc(r.tag_name)}">
+      <header><h2>${esc(r.tag_name.replace(/^v/, ''))}</h2><time datetime="${esc(r.published_at)}">${date}</time></header>
+      <div class="notes">${notes ? renderNotes(notes) : '<p>No notes were written for this release.</p>'}</div>
+    </article>`;
+  }).join('');
+  $('#log-status').hidden = true;
+  $('#log').hidden = false;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 // The release list is ~150 KB and GitHub allows 60 requests an hour per IP,
@@ -72,6 +101,7 @@ function loadReleases() {
     $$('[data-stat="dl"]').forEach((el) => { el.hidden = false; });
     const rel = live[0];
     if (!rel) return;
+    if ($('#log')?.hidden) showLog(live);
     const exe = rel.assets.find((a) => /setup.*\.exe$/i.test(a.name) && !/-dev-/i.test(a.name));
     if (exe) {
       const mb = (exe.size / 1048576).toFixed(1);
@@ -83,12 +113,13 @@ function loadReleases() {
       $('#news-version').textContent = rel.tag_name.replace(/^v/, '');
       $('#news-date').textContent = `RoALT ${rel.tag_name}, released ${date}.`;
       $('#news-body').innerHTML = renderNotes(rel.body);
-      $('#news-link').href = rel.html_url;
       $('#news').hidden = false;
       newsShown = true;
       watch($('#news'));
     }
-  }).catch(() => {});
+  }).catch(() => {
+    if ($('#log')?.hidden) $('#log-status').textContent = "The notes couldn't be loaded. Try again later, or read them on GitHub below.";
+  });
 }
 
 // Discord: live online count from the invite.
@@ -568,6 +599,7 @@ pingVisitors();
 // Refresh only while the tab is visible. GitHub allows 60 unauthenticated requests an hour per IP.
 const every = (ms, fn) => setInterval(() => { if (document.visibilityState === 'visible') fn(); }, ms);
 every(60_000, pingVisitors);
+if ($('#log')) loadReleases();
 if ($('[data-stat="dl"]')) {
   loadReleases();
   loadDiscord();
