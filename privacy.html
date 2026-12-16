@@ -42,9 +42,9 @@
 
 <main class="legal">
   <h1>Privacy policy</h1>
-  <p class="legal-date">Last updated 15 December 2026</p>
+  <p class="legal-date">Last updated 16 December 2026</p>
 
-  <p>This policy covers the RoALT desktop app, the website roalt.dev, RoALT Remote at remote.roalt.dev, "Sign in with Roblox" for RoALT's QA testers, and the Developer API at api.roalt.dev. RoALT is made by Atoma Labs. Questions and requests go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
+  <p>This policy covers the RoALT desktop app, the website roalt.dev, RoALT Remote at remote.roalt.dev, the sign-in for RoALT's QA testers, and the Developer API at api.roalt.dev. RoALT is made by Atoma Labs. Questions and requests go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
   <p>Short version: RoALT has no RoALT account, sells nothing about you and shows no ads based on you. Your Roblox accounts stay on your PC.</p>
 
   <h2>The RoALT app</h2>
@@ -62,15 +62,20 @@
   <h2>RoALT Remote</h2>
   <p>Remote lets your own phone or browser see and control your RoALT PCs. Everything between your PC and your devices is end-to-end encrypted: the relay at remote.roalt.dev passes it along without being able to read it, and stores nothing on disk. To route messages the relay sees IP addresses, a random ID for each PC, the RoALT version, when PCs are online and how many devices are attached. The relay writes no per-connection log. The web server's access log for the dashboard page (IP address and browser) rolls over at 10 MiB, and old files are deleted within 72 hours of rolling over.</p>
 
-  <h2>Sign in with Roblox (QA testers only)</h2>
-  <p>Members of the RoALT Community group's QA team can sign in with Roblox to get test builds. RoALT uses Roblox's official sign-in (OAuth 2.0) and asks only for the <code>openid</code> and <code>profile</code> scopes. Your Roblox password and cookies never reach us.</p>
-  <p>From that sign-in we keep:</p>
+  <h2>QA sign-in (QA testers only)</h2>
+  <p>Members of the RoALT Community group's QA team can sign in to get test builds, in one of two ways. Your Roblox password and cookies never reach us with either.</p>
+  <ul>
+    <li><b>Sign in with Roblox.</b> RoALT uses Roblox's official sign-in (OAuth 2.0) and asks only for the <code>openid</code> and <code>profile</code> scopes.</li>
+    <li><b>Profile code.</b> You type your Roblox username and put a five-word code in your profile's About text. Our server reads your username and About text through Roblox's Open Cloud API when you ask for a code and each time you ask it to check one. It only looks for the code and doesn't keep the text. You can remove the code once you are signed in.</li>
+  </ul>
+  <p>From either sign-in we keep:</p>
   <ul>
     <li>your Roblox user ID and username, to know who a test build belongs to;</li>
     <li>whether you hold the QA role in RoALT Community, checked with Roblox's Open Cloud API and refreshed at least every 10 minutes while you use QA;</li>
     <li>a fingerprint (SHA-256) of each sign-in token, never the token itself, with when it was made and last used. At most two sign-ins are kept per person; one unused for 30 days is deleted, and signing out deletes it at once;</li>
     <li>an install ID: a random value mixed with your PC's Windows machine ID and hashed, so a QA build only works on the PC that signed in. The machine ID itself is never sent;</li>
     <li>which QA builds you downloaded and when, to trace a leaked build;</li>
+    <li>for a profile code, the code with your user ID and install ID. It is deleted when you sign in with it. An unused code stops working after 15 minutes and is deleted the next time anyone's code is checked;</li>
     <li>the IP address of each sign-in attempt, for 10 minutes, to stop abuse.</li>
   </ul>
   <p>The download log and the last QA-role answer are kept until you ask us to delete them or the QA program ends. The service runs on Cloudflare (Workers, Durable Objects and R2), with request logging turned off.</p>
