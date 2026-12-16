@@ -69,7 +69,7 @@ function loadReleases() {
   return cachedJSON('releases', 'https://api.github.com/repos/inspectsoftware/RoALT/releases?per_page=100', 600_000).then((rels) => {
     const live = rels.filter((r) => !r.draft && !r.prerelease);
     setCount('downloads', rels.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0));
-    $('#stat-dl').hidden = false;
+    $$('[data-stat="dl"]').forEach((el) => { el.hidden = false; });
     const rel = live[0];
     if (!rel) return;
     const exe = rel.assets.find((a) => /setup.*\.exe$/i.test(a.name) && !/-dev-/i.test(a.name));
@@ -95,7 +95,7 @@ function loadReleases() {
 function loadDiscord() {
   return getJSON('https://discord.com/api/v9/invites/qcj68tHKCX?with_counts=true').then((d) => {
     setCount('online', d.approximate_presence_count);
-    $('#stat-dc').hidden = false;
+    $$('[data-stat="dc"]').forEach((el) => { el.hidden = false; });
   }).catch(() => {});
 }
 
@@ -104,10 +104,10 @@ function loadDiscord() {
 const VISITORS_URL = 'https://roalt-visitors.iusethisemailforkrunker.workers.dev'; // deployed from worker/ with npx wrangler deploy; empty hides the count
 const tabId = crypto.randomUUID?.() || ''; // missing on Safari < 15.4 and plain http; the Worker then counts nothing
 function pingVisitors() {
-  if (!VISITORS_URL || !$('#stat-site')) return;
+  if (!VISITORS_URL || !$('[data-stat="site"]')) return;
   return getJSON(`${VISITORS_URL}/?id=${tabId}`).then((d) => {
     setCount('visitors', d.online);
-    $('#stat-site').hidden = false;
+    $$('[data-stat="site"]').forEach((el) => { el.hidden = false; });
   }).catch(() => {});
 }
 
@@ -568,7 +568,7 @@ pingVisitors();
 // Refresh only while the tab is visible. GitHub allows 60 unauthenticated requests an hour per IP.
 const every = (ms, fn) => setInterval(() => { if (document.visibilityState === 'visible') fn(); }, ms);
 every(60_000, pingVisitors);
-if ($('#stat-dl')) {
+if ($('[data-stat="dl"]')) {
   loadReleases();
   loadDiscord();
   every(60_000, loadDiscord);
