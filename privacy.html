@@ -50,12 +50,13 @@
 
   <h2>The RoALT app</h2>
   <ul>
-    <li><b>Your accounts stay on your PC.</b> Sign-in cookies, account notes and settings are stored in an encrypted database in <code>%LOCALAPPDATA%\RoALT</code>. Cookies are also encrypted with AES-256-GCM under a key protected by Windows DPAPI, and your master password if you set one. They are never sent to us.</li>
+    <li><b>Your accounts stay on your PC.</b> Sign-in cookies, account notes and settings are stored in an encrypted database in <code>%LOCALAPPDATA%\RoALT</code> (Windows), <code>~/Library/Application Support/RoALT</code> (macOS) or <code>~/.local/share/roalt</code> (Linux). Cookies are also encrypted with AES-256-GCM under a key protected by Windows DPAPI, the macOS Keychain or your Linux keyring, and your master password if you set one. They are never sent to us.</li>
     <li><b>Roblox.</b> RoALT talks to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code> on your behalf, with your accounts' own sign-ins, to do what you ask: list friends and games, check sign-ins, launch and join. That traffic goes straight from your PC to Roblox.</li>
     <li><b>Online counter</b> (on by default, can be turned off). Every few minutes RoALT sends a random ID made when it starts and how many Roblox clients it runs. Nothing else.</li>
     <li><b>Updates and news.</b> RoALT asks GitHub for new versions and release notes, and, if News is on, the Roblox DevForum and Roblox newsroom. If the sponsor card is on, it asks roalt.dev who the sponsor is. None of these requests carries anything about you.</li>
+    <li><b>Server regions</b> (Windows, while launches go through Aerozine, our launcher). At most once a week RoALT downloads a table of Roblox's datacenters from our region service. For a datacenter that isn't in it yet, it sends the datacenter's number and the first three parts of the game server's IP address, once. It never sends your account. Pick Roblox's launcher under Launch through in Settings to turn it off.</li>
     <li><b>Optional services you turn on.</b> Rolimons' public item list (no user ID or cookie is sent), your own Discord webhook, and RoALT Remote (below).</li>
-    <li><b>AI agents (MCP).</b> Off by default. When on, only apps running as your Windows user on the same PC can connect, and they never get cookies, the vault or settings.</li>
+    <li><b>AI agents (MCP).</b> Off by default. When on, only apps running as your user on the same PC can connect, and they never get cookies, the vault or settings.</li>
     <li><b>Logs</b> stay on your PC and never contain cookies, tickets or launch arguments.</li>
   </ul>
   <p>Like any internet request, each of these lets the server it reaches see your IP address.</p>
@@ -97,7 +98,7 @@
     <li>Turn off the online counter, News, the sponsor card, Rolimons and Remote in Settings.</li>
     <li>Ask for a copy of the data we hold about you, or for it to be deleted, at <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</li>
     <li>Delete your developer account in the API portal at api.roalt.dev, or ask us to.</li>
-    <li>Uninstalling RoALT with "also delete my data" removes everything it stored on your PC.</li>
+    <li>Uninstalling RoALT on Windows with "also delete my data" removes everything it stored on your PC. On macOS and Linux, delete the folder named above.</li>
   </ul>
 
   <h2>Children</h2>
