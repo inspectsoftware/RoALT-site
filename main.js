@@ -117,46 +117,43 @@ const seen = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (!e.isIntersecting) continue;
     seen.unobserve(e.target);
-    $$('.rise', e.target).forEach((el, i) => { el.style.transitionDelay = `${Math.min(i, 8) * 75}ms`; el.classList.add('in'); });
+    $$('.rise', e.target).forEach((el, i) => {
+      el.style.transitionDelay = `${Math.min(i, 8) * 75}ms`;
+      el.classList.add('in');
+      el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+    });
   }
 }, { rootMargin: '0px 0px -12% 0px' });
 function watch(sec) {
   if (reduced || !sec) return;
-  $$(':scope > .head > *, :scope > h2, :scope > .giant, :scope > .film, .how-text > h2, .steps > li, .how-pic, .news-row > *, .lists > div, .qs > details, .close-row > *', sec)
+  $$(':scope > .head > *, :scope > h2, :scope > .giant, :scope > .film, .how-text > h2, .steps > li, .run, .tiles > li, .news-row > *, .lists > div, .qs > details, .close-row > *', sec)
     .forEach((el) => el.classList.add('rise'));
   seen.observe(sec);
 }
-$$('main > .sec, main > .close').forEach((s) => { if (!s.hidden && s.id !== 'features') watch(s); });
+$$('main > .sec, main > .close').forEach((s) => { if (!s.hidden) watch(s); });
 
 // ---------- The deck: RoALT windows that change under the cursor, picked by the island ----------
 
 const deck = $('#deck');
 const label = $('#cursor-label');
-// A feature shows the part of its window that proves it: "x y zoom", the focus point in % and how far in.
+// A frame shows the part of its window that proves it: "x y zoom", the focus point in % and how far in.
 // Set through CSSOM: the CSP has no 'unsafe-inline', so no style attributes.
 function crop(img, spec) {
   const [x, y, z] = spec.split(' ').map(Number);
+  img.style.objectPosition = `${x}% ${y}%`;
   img.style.transformOrigin = `${x}% ${y}%`;
-  img.style.transform = `scale(${z})`;
+  img.style.setProperty('--crop-t', `scale(${z})`);
 }
 
-// The label that follows the cursor: a name and a few words, and for a feature the part of the window that shows it.
-let labelPic = null;
-function showLabel(x, y, name, tag, pic) {
-  $('b', label).textContent = name;
-  $('.txt span', label).textContent = tag;
-  if (pic !== labelPic) {
-    const copy = pic && Object.assign(document.createElement('span'), { className: 'crop' });
-    if (copy) {
-      const img = Object.assign(document.createElement('img'), { src: $('img', pic).src, alt: '' });
-      copy.append(img);
-      crop(img, pic.closest('.feat').dataset.crop);
-    }
-    $('.pic', label).replaceChildren(...(copy ? [copy] : []));
-    label.classList.toggle('has-pic', !!pic);
-    labelPic = pic;
+let labelSize = null;
+function showLabel(x, y, name, tag) {
+  if ($('b', label).textContent !== name) {
+    $('b', label).textContent = name;
+    $('.txt span', label).textContent = tag;
+    labelSize = null;
   }
-  const w = label.offsetWidth, h = label.offsetHeight;
+  labelSize ??= [label.offsetWidth, label.offsetHeight];
+  const [w, h] = labelSize;
   const top = y + 18 + h > innerHeight - 8 ? y - h - 14 : y + 18;
   label.style.transform = `translate(${Math.min(x + 18, innerWidth - w - 12)}px, ${top}px)`;
   label.classList.add('on');
@@ -232,7 +229,7 @@ if (deck) {
     if (down === null) return;
     const dx = e.clientX - down;
     down = null;
-    if (Math.abs(dx) > 40) { e.preventDefault(); swiped = true; pick(cur + (dx < 0 ? 1 : -1)); }
+    if (Math.abs(dx) > 40) { e.preventDefault(); swiped = true; setTimeout(() => { swiped = false; }); pick(cur + (dx < 0 ? 1 : -1)); }
   });
   let swiped = false;
   cards.forEach((c) => c.addEventListener('click', (e) => {
@@ -308,6 +305,7 @@ function boot() {
   fit();
   ready = new Promise((resolve) => {
     frame.addEventListener('load', async () => {
+      frame.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !demo.hidden) closeDemo(); });
       // Wait for the app to draw its island, then for its first news load: with unread news,
       // Home switches itself to the News tab, which would undo a click made before it.
       for (let t = 0; t < 60; t++) {
@@ -355,6 +353,7 @@ function show(place, src) {
   win.classList.remove('ready');
   demo.hidden = false;
   document.body.classList.add('demo-open');
+  $$('main, header.bar').forEach((el) => { el.inert = true; });
   hideLabel();
   if (!frame) boot(); else fit();
   [demo, win].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
@@ -377,7 +376,8 @@ async function hide() {
   demo.getAnimations().forEach((a) => a.cancel());
   demo.hidden = true;
   document.body.classList.remove('demo-open');
-  (from && from.getClientRects().length ? from : $('#deck .card'))?.focus({ preventScroll: true });
+  $$('main, header.bar').forEach((el) => { el.inert = false; });
+  (from?.getClientRects().length && !from.closest('[aria-hidden="true"]') ? from : $('#deck .card[data-depth="0"]'))?.focus({ preventScroll: true });
 }
 
 // The demo has its own address (#try/servers), so it can be linked and Back closes it.
@@ -401,104 +401,130 @@ if (demo) {
   if (location.hash.startsWith('#try')) route();
 }
 
-// ---------- Features: one list, shown as a tree (wide screens) or a grid ----------
+// ---------- Videos: YouTube loads only when asked for, so its megabyte stays off the first load ----------
 
-const catalog = $('#features');
-if (catalog) {
-  const stage = $('#tree-stage');
-  const wires = $('#wires');
-  const feats = $$('.feat', catalog);
-  const nodes = $$('.node', catalog);
-  const chips = $$('.filters .chip', catalog);
-  const viewBtns = $$('.views .icon-btn', catalog);
-  const wide = matchMedia('(min-width: 1001px)');
-  let userView = null;
+$$('[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  const f = Object.assign(document.createElement('iframe'), {
+    src: `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1`,
+    title: a.dataset.title,
+    allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+    referrerPolicy: 'strict-origin-when-cross-origin',
+    allowFullscreen: true,
+  });
+  const box = Object.assign(document.createElement('div'), { className: 'film' });
+  box.append(f);
+  a.replaceWith(box);
+  f.focus();
+}));
 
-  feats.forEach((f) => {
-    const img = $('img', f);
-    img.parentElement.insertBefore(Object.assign(document.createElement('span'), { className: 'crop' }), img).append(img);
-    crop(img, f.dataset.crop);
-    const a = Object.assign(document.createElement('a'), { className: 'see', href: 'try/?scenario=busy', textContent: 'See it in the app' });
-    a.setAttribute('aria-label', `See ${$('h3', f).textContent} in the app`);
-    a.addEventListener('click', (e) => { e.preventDefault(); openDemo(f.dataset.place, $('.crop', f)); });
-    f.append(a);
-    f.addEventListener('pointermove', (e) => {
-      if (catalog.dataset.view === 'tree' && e.pointerType === 'mouse') showLabel(e.clientX, e.clientY, $('h3', f).textContent, $('p', f).textContent, $('.crop', f));
-    });
-    f.addEventListener('pointerleave', hideLabel);
+// ---------- The wall around the deck: each tile opens its place in the live demo ----------
+
+$$('.stage .win').forEach((w) => w.addEventListener('click', (e) => {
+  e.preventDefault();
+  openDemo(w.dataset.place, w);
+}));
+
+// ---------- Features: 42 frames, a readout beside them on wide screens, a loupe that shows a frame in its window ----------
+
+const frames = $$('.frame');
+if (frames.length) {
+  const total = frames.length;
+  const shotURL = (place) => `assets/ui/${place}.webp`;
+  const data = frames.map((f, i) => ({
+    el: f,
+    n: i + 1,
+    place: f.dataset.place,
+    spec: f.dataset.crop,
+    title: $('h4', f).textContent,
+    desc: $('p', f).innerHTML,
+    group: $('h3', f.closest('.run')).firstChild.textContent.trim(),
+    shot: $('.shot', f),
+  }));
+  data.forEach((d) => {
+    crop($('img', d.el), d.spec);
+    d.shot.setAttribute('aria-label', `Frame ${d.n}, ${d.title}: open it large`);
   });
 
-  // The tree: the root, its six branches, and each branch's features in a row (or two) to its right.
-  const PILL = 34, ROW = 44, BLOCK = 22;
-  const at = (el, x, y) => { el.style.transform = `translate(${x}px, ${y}px)`; el.dataset.x = x; el.dataset.y = y; };
-  function layout() {
-    if (catalog.dataset.view !== 'tree') return;
-    const W = stage.clientWidth, x0 = Math.max(...nodes.slice(1).map((n) => n.offsetWidth)) + 260;
-    let y = 0;
-    nodes.slice(1).forEach((n) => {
-      const mine = feats.filter((f) => f.dataset.group === n.dataset.group);
-      let x = x0, top = y;
-      mine.forEach((f) => {
-        if (x + f.offsetWidth > W && x > x0) { x = x0; y += ROW; }
-        at(f, x, y);
-        x += f.offsetWidth + 10;
-      });
-      at(n, 150, (top + y) / 2);
-      y += ROW + BLOCK;
-    });
-    const h = y - BLOCK - ROW + PILL;
-    at(nodes[0], 0, h / 2 - PILL / 2);
-    stage.style.setProperty('--tree-h', `${h}px`);
-    drawWires();
+  const readout = $('#readout');
+  const wideSheet = matchMedia('(min-width: 1100px)');
+  let current = 0;
+  function setCurrent(i) {
+    current = (i + total) % total;
+    const d = data[current];
+    frames.forEach((f, k) => f.classList.toggle('is-current', k === current && !readout.hidden));
+    if (readout.hidden) return;
+    const img = $('#readout-img');
+    img.src = shotURL(d.place);
+    crop(img, d.spec);
+    $('#readout-meta').textContent = `Frame ${d.n} of ${total} · ${d.group}`;
+    $('#readout-title').textContent = d.title;
+    $('#readout-desc').innerHTML = d.desc;
   }
-  const mid = (el) => [Number(el.dataset.x), Number(el.dataset.y) + PILL / 2];
-  const curve = ([x1, y1], [x2, y2], cls = '') => `<path class="${cls}" d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}"/>`;
-  function drawWires() {
-    if (catalog.dataset.view !== 'tree') return;
-    const g = catalog.dataset.group;
-    const out = (el) => { const [x, y] = mid(el); return [x + el.offsetWidth, y]; };
-    let d = nodes.slice(1).map((n) => curve(out(nodes[0]), mid(n))).join('');
-    feats.forEach((f) => {
-      const n = nodes.find((x) => x.dataset.group === f.dataset.group);
-      d += curve(out(n), mid(f), g === 'all' || g === f.dataset.group ? '' : 'off');
-    });
-    wires.innerHTML = d;
-  }
-  function setGroup(g) {
-    catalog.dataset.group = g;
-    nodes.concat(chips).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === g)));
-    feats.forEach((f) => f.classList.toggle('off', g !== 'all' && f.dataset.group !== g));
-    drawWires();
-  }
-  function setView(v) {
-    catalog.dataset.view = v;
-    viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-    feats.forEach((f) => { if (v === 'grid') f.style.transform = ''; });
-    layout();
-  }
-  nodes.concat(chips).forEach((b) => b.addEventListener('click', () => setGroup(b.dataset.group)));
-  nodes.forEach((b) => b.addEventListener('pointerenter', () => { if (catalog.dataset.view === 'tree') setGroup(b.dataset.group); }));
-  viewBtns.forEach((b) => b.addEventListener('click', () => { userView = b.dataset.view; setView(userView); }));
-  const auto = () => setView(userView && wide.matches ? userView : wide.matches ? 'tree' : 'grid');
-  wide.addEventListener('change', auto);
-  addEventListener('resize', () => { layout(); });
-  auto();
-  watch(catalog);
-}
-
-// ---------- How it works: the window follows the step you are reading ----------
-
-const steps = $$('#steps li');
-if (steps.length) {
-  const pics = $$('#how-pic img');
-  const set = (k) => {
-    steps.forEach((s, i) => s.classList.toggle('on', i === k));
-    pics.forEach((p, i) => p.classList.toggle('on', i === k));
+  const placeReadout = () => {
+    readout.hidden = !wideSheet.matches;
+    setCurrent(current);
   };
-  set(0);
-  steps.forEach((s, i) => s.addEventListener('pointerenter', () => set(i)));
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(steps.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach((s) => io.observe(s));
+  wideSheet.addEventListener('change', placeReadout);
+  placeReadout();
+
+  const loupe = $('#loupe');
+  const loupeImg = $('#loupe-img');
+  const mark = $('#loupe-mark');
+  let shown = 0;
+  function paint(i) {
+    shown = (i + total) % total;
+    const d = data[shown];
+    const [x, y, z] = d.spec.split(' ').map(Number);
+    const c = $('.crop', d.el);
+    const aspect = c.clientWidth / c.clientHeight || 1.6;
+    const w = Math.min(1, aspect / 1.6) / z, h = Math.min(1, 1.6 / aspect) / z;
+    loupeImg.src = shotURL(d.place);
+    loupeImg.alt = `RoALT's ${d.place} window, with the part that shows ${d.title.toLowerCase()} marked`;
+    Object.assign(mark.style, {
+      left: `${x * (1 - w)}%`,
+      top: `${y * (1 - h)}%`,
+      width: `${w * 100}%`,
+      height: `${h * 100}%`,
+    });
+    $('#loupe-count').textContent = `Frame ${d.n} of ${total} · ${d.group}`;
+    $('#loupe-title').textContent = d.title;
+    $('#loupe-desc').innerHTML = d.desc;
+    if (!readout.hidden) setCurrent(shown);
+  }
+  function openLoupe(i) {
+    paint(i);
+    if (!loupe.open) loupe.showModal();
+    $('#loupe-close').focus();
+  }
+
+  data.forEach((d, i) => {
+    d.shot.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setCurrent(i); });
+    d.shot.addEventListener('focus', () => setCurrent(i));
+    d.shot.addEventListener('click', (e) => { e.preventDefault(); openLoupe(i); });
+  });
+  $('#readout-open').addEventListener('click', () => openLoupe(current));
+  $('#readout-live').addEventListener('click', (e) => {
+    e.preventDefault();
+    openDemo(data[current].place, e.currentTarget);
+  });
+
+  loupe.addEventListener('close', () => { if (demo.hidden) data[shown].shot.focus({ preventScroll: true }); });
+  $('#loupe-close').addEventListener('click', () => loupe.close());
+  $('#loupe-prev').addEventListener('click', () => paint(shown - 1));
+  $('#loupe-next').addEventListener('click', () => paint(shown + 1));
+  loupe.addEventListener('keydown', (e) => {
+    if (e.target.closest('a')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); paint(shown - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); paint(shown + 1); }
+  });
+  loupe.addEventListener('click', (e) => { if (e.target === loupe) loupe.close(); });
+  $('#loupe-live').addEventListener('click', (e) => {
+    e.preventDefault();
+    const d = data[shown];
+    loupe.close();
+    openDemo(d.place, d.shot);
+  });
 }
 
 // ---------- Contact: copy the address, and draft a mailto from the composer. Nothing is sent from the page. ----------
