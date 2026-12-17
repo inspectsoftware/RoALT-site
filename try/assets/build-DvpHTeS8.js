@@ -1,0 +1,1 @@
+var e=`https://discord.com/channels/1558550454336495646/1566401945416241202`;export{e as t};

@@ -1,0 +1,1 @@
+import{H as e,q as t}from"./motion-DXJemSKP.js";var n=t=>e(t,{minimumFractionDigits:1,maximumFractionDigits:1}),r=t=>e(Math.round(t)),i=e=>e>=1024?t(`monitor.gb`,{n:n(e/1024)}):t(`monitor.mb`,{n:r(e)}),a=e=>e===null?`—`:t(`settings.percent`,{n:e<10?n(e):r(e)});export{r as i,n,a as r,i as t};

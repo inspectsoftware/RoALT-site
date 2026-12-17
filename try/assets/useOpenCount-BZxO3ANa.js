@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-WkwZ5CU-.js";import{f as t}from"./motion-vendor-DFPWexx0.js";var n=e(t(),1);function r(e){let[t,r]=(0,n.useState)({open:e,count:0});return t.open!==e&&r({open:e,count:t.count+ +!!e}),t.count}export{r as t};

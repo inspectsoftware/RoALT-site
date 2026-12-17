@@ -1,0 +1,1 @@
+import{d as e}from"./motion-vendor-DFPWexx0.js";import"./motion-DXJemSKP.js";import"./Toast-CIJouGUj.js";import{G as t,b as n}from"./data-CQTRz8ub.js";import"./dist-js-CW3y6Pi4.js";import"./Status-VP13oNEi.js";e();function r({k:e}){return t().data.showSponsor,n(!1).data?.stances?.[e],null}export{r as t};
