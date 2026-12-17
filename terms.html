@@ -11,41 +11,75 @@
 <meta property="og:url" content="https://roalt.dev/terms.html">
 <meta property="og:title" content="RoALT Terms of use">
 <meta property="og:description" content="The terms for using RoALT, roalt.dev and RoALT Remote.">
-<meta property="og:image" content="https://roalt.dev/assets/og.png?v=2">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RoALT Terms of use">
+<meta name="twitter:description" content="The terms for using RoALT, roalt.dev and RoALT Remote.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
 <meta name="theme-color" content="#c6f432">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
-<script src="main.js?v=11" defer></script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
 <script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
 </svg>
 
 <header class="bar">
   <nav class="bar-links" aria-label="Pages">
-    <a href="./#features">Features</a>
-    <a href="./#privacy">Privacy</a>
-    <a href="./#faq">FAQ</a>
-    <a href="changelog.html">Changelog</a>
-    <a href="contact.html">Contact</a>
+    <a href="/#features">Features</a>
+    <a href="/guides/">Guides</a>
+    <a href="/security.html">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
   </nav>
-  <a class="mark" href="./" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
   <div class="bar-end">
-    <a class="chip" href="./#try/home">Try it</a>
-    <a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<main class="legal">
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="legal">
   <h1>Terms of use</h1>
   <p class="legal-date">Last updated 16 December 2026</p>
 
-  <p>These terms cover the RoALT desktop app, the website roalt.dev and RoALT Remote. RoALT is made by Atoma Labs. By using any of them you agree to these terms. The Developer API at api.roalt.dev also has its own <a href="api-terms.html">API terms</a>. Questions go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
+  <p>These terms cover the RoALT desktop app, the website roalt.dev and RoALT Remote. RoALT is made by Atoma Labs. By using any of them you agree to these terms. The Developer API at api.roalt.dev also has its own <a href="/api-terms.html">API terms</a>. Questions go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
 
   <h2>RoALT and Roblox</h2>
   <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation. Roblox is a trademark of Roblox Corporation. You must follow <a href="https://en.help.roblox.com/hc/en-us/articles/115004647846">Roblox's Terms of Use</a> while using RoALT. Roblox doesn't officially support running several clients at once, and what Roblox allows can change. Using RoALT is your own choice and your own responsibility.</p>
@@ -70,7 +104,7 @@
   <p>To the fullest extent the law allows, Atoma Labs and RoALT's contributors are not liable for any loss or damage from using or being unable to use RoALT or its services, including lost data, lost items or Robux, or action taken against your Roblox accounts. Nothing here limits liability that the law does not allow to be limited.</p>
 
   <h2>Privacy</h2>
-  <p>How we handle data is described in the <a href="privacy.html">privacy policy</a>.</p>
+  <p>How we handle data is described in the <a href="/privacy.html">privacy policy</a>.</p>
 
   <h2>Changes</h2>
   <p>We may update these terms. When we do, the date at the top changes, and big changes are announced in RoALT's Discord. Using RoALT after a change means you accept the new terms.</p>
@@ -80,12 +114,15 @@
   <footer class="foot">
     <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
     <p class="foot-links">
-      <a href="./">Home</a>
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
       <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
       <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
     </p>
   </footer>
 </div>

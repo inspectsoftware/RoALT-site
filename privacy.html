@@ -11,39 +11,73 @@
 <meta property="og:url" content="https://roalt.dev/privacy.html">
 <meta property="og:title" content="RoALT Privacy policy">
 <meta property="og:description" content="What RoALT, roalt.dev and RoALT Remote collect, why, and how long it is kept.">
-<meta property="og:image" content="https://roalt.dev/assets/og.png?v=2">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RoALT Privacy policy">
+<meta name="twitter:description" content="What RoALT, roalt.dev and RoALT Remote collect, why, and how long it is kept.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
 <meta name="theme-color" content="#c6f432">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
-<script src="main.js?v=11" defer></script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
 <script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
 </svg>
 
 <header class="bar">
   <nav class="bar-links" aria-label="Pages">
-    <a href="./#features">Features</a>
-    <a href="./#privacy">Privacy</a>
-    <a href="./#faq">FAQ</a>
-    <a href="changelog.html">Changelog</a>
-    <a href="contact.html">Contact</a>
+    <a href="/#features">Features</a>
+    <a href="/guides/">Guides</a>
+    <a href="/security.html">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
   </nav>
-  <a class="mark" href="./" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
   <div class="bar-end">
-    <a class="chip" href="./#try/home">Try it</a>
-    <a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<main class="legal">
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="legal">
   <h1>Privacy policy</h1>
-  <p class="legal-date">Last updated 16 December 2026</p>
+  <p class="legal-date">Last updated 17 December 2026</p>
 
   <p>This policy covers the public version of the RoALT desktop app, the website roalt.dev, RoALT Remote at remote.roalt.dev and the Developer API at api.roalt.dev. RoALT is made by Atoma Labs. Questions and requests go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
   <p>Short version: RoALT has no RoALT account, sells nothing about you and shows no ads based on you. Your Roblox accounts stay on your PC.</p>
@@ -66,9 +100,12 @@
 
   <h2>The website roalt.dev</h2>
   <ul>
-    <li>We count visits with Umami, hosted by us. It sets no cookies and keeps no IP addresses: it records the page, referrer, browser, operating system, device type and country.</li>
+    <li>We count visits and button clicks (such as Download and Try it) with Umami, hosted by us. It sets no cookies and keeps no IP addresses: it records the page, referrer, browser, operating system, device type, country and anonymous event names.</li>
+    <li>To show the latest download link, release notes and live Discord online count, your browser may fetch public read-only JSON from <code>api.github.com</code> (when our own cached snapshot isn't available) and <code>discord.com</code>. Those servers see your IP address for that request under their own privacy policies.</li>
+    <li>Embedded videos are loaded from <code>youtube-nocookie.com</code> only after you click Play; nothing contacts YouTube on initial page load.</li>
+    <li>Your browser stores the public GitHub release list in <code>localStorage</code> (key <code>releases</code>) for 10 minutes so navigating between pages doesn't repeat the request. No personal data is stored there.</li>
     <li>The web server may keep a short access log (IP address, browser and page) for security and troubleshooting.</li>
-    <li>The contact page sends nothing itself. It opens your own mail app.</li>
+    <li>The contact page sends nothing itself. It opens your own mail app or copies your draft to your clipboard.</li>
     <li>The in-browser demo runs on sample data and can't reach your PC or Roblox accounts.</li>
   </ul>
 
@@ -112,12 +149,15 @@
   <footer class="foot">
     <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
     <p class="foot-links">
-      <a href="./">Home</a>
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
       <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
       <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
     </p>
   </footer>
 </div>

@@ -1,0 +1,6 @@
+Contact: mailto:business@roalt.dev
+Contact: https://roalt.dev/security.html
+Expires: 2027-12-17T00:00:00.000Z
+Canonical: https://roalt.dev/.well-known/security.txt
+Policy: https://roalt.dev/security.html
+Preferred-Languages: en

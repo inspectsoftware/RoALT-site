@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents (MCP) guide · RoALT</title>
+<meta name="description" content="How to connect Claude, Cursor, or another MCP client to RoALT over a local per-user pipe with Off, Read, Manage, or Play permissions.">
+<link rel="canonical" href="https://roalt.dev/guides/mcp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/guides/mcp.html">
+<meta property="og:title" content="AI agents (MCP) guide · RoALT">
+<meta property="og:description" content="Connect Claude or Cursor to RoALT locally via --mcp, with scoped permissions and zero cookie exposure.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI agents (MCP) guide · RoALT">
+<meta name="twitter:description" content="Connect Claude or Cursor to RoALT locally via --mcp, with scoped permissions and zero cookie exposure.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Connecting AI agents to RoALT with MCP",
+      "description": "How to enable RoALT's local MCP server in Settings › Developer and configure Claude or Cursor.",
+      "url": "https://roalt.dev/guides/mcp.html",
+      "author": { "@type": "Organization", "name": "Atoma Labs", "url": "https://atomalabs.org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "RoALT", "item": "https://roalt.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://roalt.dev/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "AI agents (MCP)", "item": "https://roalt.dev/guides/mcp.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.9a1.4 1.4 0 0 0-1.4-1.4H3.9a1.4 1.4 0 0 0-1.4 1.4v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="/#features">Features</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/security.html">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/" aria-current="page">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="doc doc-narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">RoALT</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>AI agents (MCP)</span></nav>
+  <h1>AI agents (MCP)</h1>
+  <p class="doc-lede">Let local AI tools such as Claude or Cursor inspect running clients or launch alts through RoALT's built-in Model Context Protocol bridge, off by default.</p>
+
+  <h2>Turn on MCP and choose a permission level</h2>
+  <p>Open <b>Settings › Developer</b> (enable Advanced Mode in the title bar if you don't see it) and pick an access level under <b>AI agents (MCP)</b>:</p>
+  <ul>
+    <li><b>Off (default):</b> the MCP bridge refuses all connections.</li>
+    <li><b>Read:</b> inspect running clients, account names, status, and monitor stats without changing anything.</li>
+    <li><b>Manage:</b> stop, focus, or organise running clients in addition to reading state.</li>
+    <li><b>Play:</b> launch accounts into games as well (requires a confirmation prompt before turning on).</li>
+  </ul>
+
+  <div class="doc-note">
+    <p><b>Local pipe only, zero secrets exposed.</b> RoALT's MCP bridge runs over a per-user pipe (<code>\\.\pipe\roalt-mcp-&lt;hash&gt;</code> on Windows) rather than an open localhost port. Only apps running as your OS user on the same machine can connect, and MCP tools never expose cookies, the vault, master passwords, or app settings.</p>
+  </div>
+
+  <h2>Connect your MCP client</h2>
+  <p>Once MCP is set to Read, Manage, or Play, RoALT shows <b>Copy JSON</b> and <b>Copy CLI</b> buttons right inside <b>Settings › Developer</b> with your exact installed path filled in. On a default Windows install, the configuration looks like this:</p>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>Claude Code CLI</span>
+      <button class="btn sm" type="button" data-copy-target="#mcp-cli" data-umami-event="copy-mcp" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="mcp-cli">claude mcp add roalt -- "%LOCALAPPDATA%\Programs\RoALT\RoALT.exe" --mcp</code></pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>MCP JSON config (Claude Desktop, Cursor, and other clients)</span>
+      <button class="btn sm" type="button" data-copy-target="#mcp-json" data-umami-event="copy-mcp" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy JSON</span></button>
+    </div>
+    <pre><code id="mcp-json">{
+  "mcpServers": {
+    "roalt": {
+      "command": "C:\\Users\\YOU\\AppData\\Local\\Programs\\RoALT\\RoALT.exe",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+  </div>
+
+  <p>RoALT must be open and unlocked while an agent talks to it. To inspect the allowlist of MCP tools directly, read <a href="https://github.com/inspectsoftware/RoALT/blob/main/src-tauri/src/mcp/tools.rs" target="_blank" rel="noopener">src-tauri/src/mcp/tools.rs</a> on GitHub.</p>
+</main>
+
+<div class="legal-foot">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>

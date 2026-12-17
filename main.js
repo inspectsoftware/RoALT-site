@@ -6,7 +6,6 @@ const getJSON = (url) => fetch(url).then((r) => (r.ok ? r.json() : Promise.rejec
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 root.classList.add('js');
 
-// Count a number up from what it shows now; jump straight there under reduced motion.
 function setCount(name, to) {
   $$(`[data-count="${name}"]`).forEach((el) => {
     const from = Number(el.dataset.value || 0);
@@ -22,10 +21,10 @@ function setCount(name, to) {
   });
 }
 
-// Release notes are markdown. Escape first, then turn a small subset into HTML.
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>')
   .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+
 function renderNotes(md) {
   let html = '', inList = false, code = null, text = null;
   const flush = () => {
@@ -35,7 +34,6 @@ function renderNotes(md) {
   const closeList = () => { flush(); if (inList) html += '</ul>'; inList = false; };
   for (const raw of md.split(/\r?\n/)) {
     const line = raw.trim();
-    // Fenced blocks (the release's SHA-256 sums) stay as code, wrapped so they never widen the page.
     if (/^(```|~~~)/.test(line)) {
       if (code === null) { closeList(); code = []; }
       else { html += `<pre><code>${esc(code.join('\n'))}</code></pre>`; code = null; }
@@ -56,7 +54,6 @@ function renderNotes(md) {
   return html;
 }
 
-// Every release ends with the same install and checksum lines: the changelog leaves them out.
 const changesOnly = (body) => (body || '').split(/^(?:No Authenticode signature|Unsigned build|Code signed\.)/m)[0].trim();
 
 function showLog(releases) {
@@ -74,28 +71,57 @@ function showLog(releases) {
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-// The release list is ~150 KB and GitHub allows 60 requests an hour per IP,
-// so reuse it across tabs and reloads for `ttl` ms. Only the fields used are kept.
-function cachedJSON(key, url, ttl) {
-  try {
-    const c = JSON.parse(localStorage.getItem(key));
-    if (c && Date.now() - c.at < ttl) return Promise.resolve(c.data);
-  } catch (e) {}
-  return getJSON(url).then((rels) => {
-    const data = rels.map((r) => ({
-      draft: r.draft, prerelease: r.prerelease, tag_name: r.tag_name, published_at: r.published_at, html_url: r.html_url, body: r.body,
-      assets: r.assets.map((a) => ({ name: a.name, size: a.size, download_count: a.download_count, browser_download_url: a.browser_download_url })),
-    }));
-    try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) {}
-    return data;
-  });
+const RELEASE_SOURCES = [
+  '/api/releases.json',
+  'https://api.github.com/repos/inspectsoftware/RoALT/releases?per_page=100',
+];
+
+function stripReleases(rels) {
+  return rels.map((r) => ({
+    draft: r.draft, prerelease: r.prerelease, tag_name: r.tag_name, published_at: r.published_at, html_url: r.html_url, body: r.body,
+    assets: (r.assets || []).map((a) => ({ name: a.name, size: a.size, download_count: a.download_count, browser_download_url: a.browser_download_url })),
+  }));
 }
 
-// GitHub: latest setup .exe for one-click Download, total downloads, and What's new.
-// Download buttons keep the releases-page href if this fails.
+async function cachedReleases(key, ttl) {
+  let stale = null;
+  try {
+    const c = JSON.parse(localStorage.getItem(key));
+    if (c && Array.isArray(c.data)) {
+      if (Date.now() - c.at < ttl) return c.data;
+      stale = c.data;
+    }
+  } catch (e) {}
+  for (const url of RELEASE_SOURCES) {
+    try {
+      const rels = await getJSON(url);
+      if (!Array.isArray(rels) || !rels.length) continue;
+      const data = stripReleases(rels);
+      try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) {}
+      return data;
+    } catch (e) {}
+  }
+  if (stale) return stale;
+  throw new Error('releases unavailable');
+}
+
+function hydrateVerify(rel, exe) {
+  const sums = rel.assets.find((a) => a.name === 'SHA256SUMS.txt');
+  const dmg = rel.assets.find((a) => /\.dmg$/i.test(a.name));
+  const appimage = rel.assets.find((a) => /\.AppImage$/i.test(a.name));
+  $$('[data-verify-tag]').forEach((el) => { el.textContent = rel.tag_name; });
+  if (sums) $$('[data-verify-sums]').forEach((a) => { a.href = sums.browser_download_url; });
+  if (exe) {
+    $$('[data-verify-win]').forEach((el) => { el.textContent = `Get-FileHash "$env:USERPROFILE\\Downloads\\${exe.name}" -Algorithm SHA256`; });
+    $$('[data-verify-attest]').forEach((el) => { el.textContent = `gh attestation verify "$env:USERPROFILE\\Downloads\\${exe.name}" --repo inspectsoftware/RoALT`; });
+  }
+  if (dmg) $$('[data-verify-mac]').forEach((el) => { el.textContent = `shasum -a 256 ~/Downloads/${dmg.name}`; });
+  if (appimage) $$('[data-verify-linux]').forEach((el) => { el.textContent = `sha256sum ~/Downloads/${appimage.name}`; });
+}
+
 let newsShown = false;
 function loadReleases() {
-  return cachedJSON('releases', 'https://api.github.com/repos/inspectsoftware/RoALT/releases?per_page=100', 600_000).then((rels) => {
+  return cachedReleases('releases', 600_000).then((rels) => {
     const live = rels.filter((r) => !r.draft && !r.prerelease);
     setCount('downloads', rels.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0));
     $$('[data-stat="dl"]').forEach((el) => { el.hidden = false; });
@@ -108,6 +134,7 @@ function loadReleases() {
       $$('[data-download]').forEach((a) => { a.href = exe.browser_download_url; });
       $$('[data-version]').forEach((s) => { s.textContent = `${rel.tag_name} · ${mb} MB`; });
     }
+    hydrateVerify(rel, exe);
     const ships = (end) => rel.assets.some((a) => a.name.endsWith(end));
     $$('[data-beta]').forEach((el) => { el.hidden = !(ships('.AppImage') && ships('.dmg')); });
     if (!newsShown && rel.body && $('#news')) {
@@ -124,7 +151,6 @@ function loadReleases() {
   });
 }
 
-// Discord: live online count from the invite.
 function loadDiscord() {
   return getJSON('https://discord.com/api/v9/invites/qcj68tHKCX?with_counts=true').then((d) => {
     setCount('online', d.approximate_presence_count);
@@ -132,19 +158,30 @@ function loadDiscord() {
   }).catch(() => {});
 }
 
-// Visitors on this page right now, from the Cloudflare Worker in worker/.
-// A random id per tab, never stored, so a reload counts as a new visitor for up to 150 s.
-const VISITORS_URL = 'https://roalt-visitors.iusethisemailforkrunker.workers.dev'; // deployed from worker/ with npx wrangler deploy; empty hides the count
-const tabId = crypto.randomUUID?.() || ''; // missing on Safari < 15.4 and plain http; the Worker then counts nothing
-function pingVisitors() {
-  if (!VISITORS_URL || !$('[data-stat="site"]')) return;
-  return getJSON(`${VISITORS_URL}/?id=${tabId}`).then((d) => {
-    setCount('visitors', d.online);
-    $$('[data-stat="site"]').forEach((el) => { el.hidden = false; });
-  }).catch(() => {});
+const navDrawer = $('#nav-drawer');
+const navOpen = $('[data-nav-open]');
+if (navDrawer && navOpen) {
+  let navToDemo = false;
+  const closeNav = () => { if (navDrawer.open) navDrawer.close(); };
+  navOpen.addEventListener('click', () => {
+    navToDemo = false;
+    if (!navDrawer.open) navDrawer.showModal();
+    navOpen.setAttribute('aria-expanded', 'true');
+    $('[data-nav-close]', navDrawer)?.focus();
+  });
+  $('[data-nav-close]', navDrawer)?.addEventListener('click', closeNav);
+  navDrawer.addEventListener('click', (e) => { if (e.target === navDrawer) closeNav(); });
+  navDrawer.addEventListener('close', () => {
+    navOpen.setAttribute('aria-expanded', 'false');
+    if (!navToDemo) navOpen.focus({ preventScroll: true });
+    navToDemo = false;
+  });
+  $$('a', navDrawer).forEach((a) => a.addEventListener('click', () => {
+    if (a.hasAttribute('data-open')) navToDemo = true;
+    closeNav();
+  }));
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) closeNav(); });
 }
-
-// ---------- Entrances: heading, then text, then picture, once per section ----------
 
 const seen = new IntersectionObserver((entries) => {
   for (const e of entries) {
@@ -157,6 +194,7 @@ const seen = new IntersectionObserver((entries) => {
     });
   }
 }, { rootMargin: '0px 0px -12% 0px' });
+
 function watch(sec) {
   if (reduced || !sec) return;
   $$(':scope > .head > *, :scope > h2, :scope > .giant, :scope > .film, .how-text > h2, .steps > li, .run, .tiles > li, .news-row > *, .lists > div, .qs > details, .close-row > *', sec)
@@ -165,12 +203,8 @@ function watch(sec) {
 }
 $$('main > .sec, main > .close').forEach((s) => { if (!s.hidden) watch(s); });
 
-// ---------- The deck: RoALT windows that change under the cursor, picked by the island ----------
-
 const deck = $('#deck');
 const label = $('#cursor-label');
-// A frame shows the part of its window that proves it: "x y zoom", the focus point in % and how far in.
-// Set through CSSOM: the CSP has no 'unsafe-inline', so no style attributes.
 function crop(img, spec) {
   const [x, y, z] = spec.split(' ').map(Number);
   img.style.objectPosition = `${x}% ${y}%`;
@@ -191,7 +225,7 @@ function showLabel(x, y, name, tag) {
   label.style.transform = `translate(${Math.min(x + 18, innerWidth - w - 12)}px, ${top}px)`;
   label.classList.add('on');
 }
-const hideLabel = () => label.classList.remove('on');
+const hideLabel = () => label?.classList.remove('on');
 
 if (deck) {
   const cards = $$('.card', deck);
@@ -218,7 +252,6 @@ if (deck) {
   }
   pick(0);
 
-  // Until someone reaches for it, the deck turns over on its own every few seconds while it is on screen.
   let onScreen = true;
   let auto = reduced ? null : setInterval(() => { if (onScreen && document.visibilityState === 'visible') pick(cur + 1); }, 3600);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(deck);
@@ -231,7 +264,6 @@ if (deck) {
     t.addEventListener('focus', () => glide(t));
   });
   island.addEventListener('pointerleave', () => ghost.classList.remove('on'));
-  // The island is one stop for the keyboard's Tab, like the app's: the arrows move along it.
   island.addEventListener('keydown', (e) => {
     const k = tiles.indexOf(document.activeElement);
     if (k < 0) return;
@@ -243,7 +275,6 @@ if (deck) {
     pick(n);
   });
 
-  // Moving the mouse across the deck brings the next window up, as in a pile you thumb through.
   let travel = 0, last = null;
   deck.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -255,7 +286,6 @@ if (deck) {
   });
   deck.addEventListener('pointerleave', () => { last = null; hideLabel(); });
 
-  // Touch: swipe to thumb through, tap to open.
   let down = null;
   deck.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') down = e.clientX; });
   deck.addEventListener('pointerup', (e) => {
@@ -277,8 +307,6 @@ if (deck) {
   }));
 }
 
-// ---------- The live demo: RoALT's own interface (try/), zoomed out of what was clicked ----------
-
 const demo = $('#demo');
 const win = $('#demo-win');
 const shot = $('#demo-shot');
@@ -286,17 +314,15 @@ const status = $('#demo-status');
 const W = 1280, H = 800;
 let frame = null, ready = null, from = null, openPlace = null;
 
-// How to reach each place inside the app: the island tiles and tabs to press, by their accessible names.
-// shortcut: pinned to the demo build in try/; after `npm run build:demo` check these names still match.
+// shortcut: pinned to the 1.8.0 demo build in try/; recheck accessible names after `npm run build:demo`.
 const ROUTES = {
   home: ['Home', 'Overview'], news: ['Home', 'News'], play: ['Play'], accounts: ['Accounts'], performance: ['Settings', 'Performance'],
   servers: ['More tools', 'Servers', ['Game link or place ID', '1818'], 'Load'], monitor: ['More tools', 'Monitor'], discord: ['More tools', 'Discord'],
   settings: ['Settings', 'Appearance'], security: ['Settings', 'Security'], themes: ['Settings', 'Appearance', 'Midnight'],
-  browse: ['Browse', 'Popular'], mods: ['More tools', 'Modpacks'], remote: ['Settings', 'Remote'],
+  browse: ['Browse', 'Popular'], mods: ['More tools', 'Modpacks'], remote: ['Settings', 'Remote'], developer: ['Settings', 'Developer'],
 };
 const SHOTS = Object.fromEntries(Object.keys(ROUTES).map((p) => [p, p]));
 
-// Presses the app's button or tab with this name, waiting up to 3 s for it to be drawn.
 async function pressIn(doc, name) {
   for (let t = 0; t < 20; t++) {
     const b = [...doc.querySelectorAll('button,[role=tab]')]
@@ -306,7 +332,7 @@ async function pressIn(doc, name) {
   }
   return false;
 }
-// Types into the app's field the way a person would, so React sees the change.
+
 function typeIn(doc, placeholder, text) {
   const f = [...doc.querySelectorAll('input')].find((e) => (e.placeholder || '').startsWith(placeholder));
   if (!f || f.value) return;
@@ -315,8 +341,6 @@ function typeIn(doc, placeholder, text) {
   f.dispatchEvent(new w.Event('input', { bubbles: true }));
 }
 
-// The app keeps a 1280×800 window, scaled to fit. On a phone it runs at its 960px minimum width
-// instead, as a tall window, so it is as large as the screen allows.
 function fit() {
   const box = $('#demo-stage').getBoundingClientRect();
   const room = [box.width - parseFloat(getComputedStyle($('#demo-stage')).paddingLeft) * 2, box.height - 12];
@@ -329,7 +353,6 @@ function fit() {
 }
 
 function boot() {
-  // The app plays its splash once per tab; the visitor came to see the app, not the splash.
   try { sessionStorage.setItem('roalt.splash', '1'); } catch (e) {}
   frame = document.createElement('iframe');
   frame.title = 'RoALT, running on sample data';
@@ -339,8 +362,6 @@ function boot() {
   ready = new Promise((resolve) => {
     frame.addEventListener('load', async () => {
       frame.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !demo.hidden) closeDemo(); });
-      // Wait for the app to draw its island, then for its first news load: with unread news,
-      // Home switches itself to the News tab, which would undo a click made before it.
       for (let t = 0; t < 60; t++) {
         const doc = frame.contentDocument;
         if (doc && doc.querySelector('button[aria-label^="Home"]')) break;
@@ -376,7 +397,7 @@ function zoom(el, out) {
   return win.animate(frames, { duration: out ? 380 : 560, easing: 'cubic-bezier(.2, .8, .2, 1)' }).finished;
 }
 
-let gen = 0; // a close still animating must not hide a demo opened again meanwhile
+let gen = 0;
 function show(place, src) {
   place = ROUTES[place] ? place : 'home';
   gen++;
@@ -400,7 +421,6 @@ async function hide() {
   if (demo.hidden) return;
   const mine = ++gen;
   openPlace = null;
-  // A page in the background may not run animations: give up waiting after half a second.
   await Promise.race([
     Promise.all([zoom(from, true), demo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' }).finished]),
     sleep(500),
@@ -413,7 +433,6 @@ async function hide() {
   (from?.getClientRects().length && !from.closest('[aria-hidden="true"]') ? from : $('#deck .card[data-depth="0"]'))?.focus({ preventScroll: true });
 }
 
-// The demo has its own address (#try/servers), so it can be linked and Back closes it.
 function openDemo(place, src) {
   history.pushState({ demo: true }, '', `#try/${place}`);
   show(place, src);
@@ -434,8 +453,6 @@ if (demo) {
   if (location.hash.startsWith('#try')) route();
 }
 
-// ---------- Videos: YouTube loads only when asked for, so its megabyte stays off the first load ----------
-
 $$('[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   const f = Object.assign(document.createElement('iframe'), {
@@ -451,14 +468,10 @@ $$('[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
   f.focus();
 }));
 
-// ---------- The wall around the deck: each tile opens its place in the live demo ----------
-
 $$('.stage .win').forEach((w) => w.addEventListener('click', (e) => {
   e.preventDefault();
   openDemo(w.dataset.place, w);
 }));
-
-// ---------- Features: 42 frames, a readout beside them on wide screens, a loupe that shows a frame in its window ----------
 
 const frames = $$('.frame');
 if (frames.length) {
@@ -560,31 +573,46 @@ if (frames.length) {
   });
 }
 
-// ---------- Contact: copy the address, and draft a mailto from the composer. Nothing is sent from the page. ----------
+function wireCopy(btn, getText) {
+  const labelEl = $('span', btn) || btn;
+  const orig = labelEl.textContent;
+  let timer;
+  btn.addEventListener('click', () => {
+    const setMsg = (msg) => {
+      labelEl.textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(() => { labelEl.textContent = orig; }, 1800);
+    };
+    if (!navigator.clipboard?.writeText) { setMsg('Select text to copy'); return; }
+    navigator.clipboard.writeText(getText()).then(() => setMsg('Copied'), () => setMsg('Select text to copy'));
+  });
+}
+
+$$('[data-copy], [data-copy-target]').forEach((btn) => {
+  wireCopy(btn, () => {
+    if (btn.dataset.copyTarget) return $(btn.dataset.copyTarget)?.textContent.trim() || '';
+    return btn.dataset.copy || '';
+  });
+});
 
 const EMAIL = 'business@roalt.dev';
 const copyBtn = $('#copy');
-if (copyBtn) {
-  let timer;
-  copyBtn.addEventListener('click', () => {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(EMAIL).then(() => {
-      copyBtn.querySelector('span').textContent = 'Copied';
-      clearTimeout(timer);
-      timer = setTimeout(() => { copyBtn.querySelector('span').textContent = 'Copy address'; }, 1800);
-    }, () => {});
-  });
-}
+if (copyBtn && !copyBtn.hasAttribute('data-copy')) wireCopy(copyBtn, () => EMAIL);
+
 const composer = $('#composer');
 if (composer) {
   const chips = $$('[data-topic]', composer);
   let topic = 'Business';
-  const draft = () => {
+  const buildDraft = () => {
     const name = $('#c-name', composer).value.trim();
     const reply = $('#c-reply', composer).value.trim();
-    const msg = $('#c-msg', composer).value;
+    const msg = $('#c-msg', composer).value.trim();
     const subject = `[${topic}]${name ? ` from ${name}` : ''}`;
-    const body = msg + (reply ? `\n\nReply to: ${reply}` : '');
+    const body = [msg, reply ? `Reply to: ${reply}` : ''].filter(Boolean).join('\n\n');
+    return { subject, body };
+  };
+  const draft = () => {
+    const { subject, body } = buildDraft();
     $('#c-subject', composer).textContent = subject;
     $('#c-send', composer).href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
@@ -595,15 +623,20 @@ if (composer) {
   }));
   composer.addEventListener('input', draft);
   draft();
+  const copyMsgBtn = $('#copy-msg', composer);
+  if (copyMsgBtn) {
+    wireCopy(copyMsgBtn, () => {
+      const { subject, body } = buildDraft();
+      return body ? `To: ${EMAIL}\nSubject: ${subject}\n\n${body}` : `To: ${EMAIL}\nSubject: ${subject}`;
+    });
+  }
 }
 
-pingVisitors();
-// Refresh only while the tab is visible. GitHub allows 60 unauthenticated requests an hour per IP.
 const every = (ms, fn) => setInterval(() => { if (document.visibilityState === 'visible') fn(); }, ms);
-every(60_000, pingVisitors);
-if ($('#log')) loadReleases();
-if ($('[data-stat="dl"]')) {
+if ($('[data-download]') || $('[data-stat="dl"]') || $('#log') || $('[data-verify-win]')) {
   loadReleases();
+}
+if ($('[data-stat="dl"]')) {
   loadDiscord();
   every(60_000, loadDiscord);
   every(900_000, loadReleases);

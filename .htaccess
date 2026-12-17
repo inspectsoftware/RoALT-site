@@ -5,12 +5,12 @@ ErrorDocument 404 /404.html
 
 # Only the site itself is public: block dotfiles (.git, .claude, .gitignore; .well-known stays open) and the Worker source.
 RewriteEngine On
-RewriteRule ^(\.(?!well-known/)|worker/) - [F,L]
+RewriteRule ^\.(?!well-known/) - [F,L]
 
 # try/ is the RoALT app's demo build, shown in a frame on the home page: hence frame 'self',
 # and data:/blob: images (its sample avatars and client previews).
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://discord.com https://roalt-visitors.iusethisemailforkrunker.workers.dev; frame-src 'self' https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://discord.com; frame-src 'self' https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"

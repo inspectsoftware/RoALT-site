@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartScreen &amp; Gatekeeper guide · RoALT</title>
+<meta name="description" content="Why Windows SmartScreen and macOS Gatekeeper warn on RoALT installers, how to verify the SHA-256 hash or GitHub provenance, and how to run the verified installer.">
+<link rel="canonical" href="https://roalt.dev/guides/smartscreen.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/guides/smartscreen.html">
+<meta property="og:title" content="SmartScreen &amp; Gatekeeper guide · RoALT">
+<meta property="og:description" content="Verify RoALT's installer with SHA-256 or GitHub attestations before clicking past SmartScreen or Gatekeeper.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SmartScreen &amp; Gatekeeper guide · RoALT">
+<meta name="twitter:description" content="Verify RoALT's installer with SHA-256 or GitHub attestations before clicking past SmartScreen or Gatekeeper.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Verifying RoALT past Windows SmartScreen and macOS Gatekeeper",
+      "description": "How to verify official RoALT installers with SHA-256 and GitHub provenance before running them.",
+      "url": "https://roalt.dev/guides/smartscreen.html",
+      "author": { "@type": "Organization", "name": "Atoma Labs", "url": "https://atomalabs.org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "RoALT", "item": "https://roalt.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://roalt.dev/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "SmartScreen & Gatekeeper", "item": "https://roalt.dev/guides/smartscreen.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.9a1.4 1.4 0 0 0-1.4-1.4H3.9a1.4 1.4 0 0 0-1.4 1.4v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="/#features">Features</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/security.html">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/" aria-current="page">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="doc doc-narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">RoALT</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>SmartScreen &amp; Gatekeeper</span></nav>
+  <h1>SmartScreen and Gatekeeper</h1>
+  <p class="doc-lede">Windows and macOS warn on any installer that does not carry a paid OS code-signing certificate yet. Verify the file first, then allow it to run.</p>
+
+  <h2>On Windows 10 and 11</h2>
+  <ol>
+    <li>Download <code>RoALT-Setup-*.exe</code> only from <a href="https://github.com/inspectsoftware/RoALT/releases/latest">GitHub releases</a> (or the Download button on this site, which links directly to GitHub).</li>
+    <li>Open PowerShell and run the hash check below. Compare the output with the matching line in <a data-verify-sums href="https://github.com/inspectsoftware/RoALT/releases/latest">SHA256SUMS.txt</a> for <span data-verify-tag>the latest release</span>.</li>
+    <li>Run the installer. When Microsoft Defender SmartScreen shows <b>Windows protected your PC</b>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+    <li>If Windows 10 is missing Microsoft Edge WebView2 Runtime, the installer detects it and offers Microsoft's official download.</li>
+  </ol>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>Check Windows installer SHA-256</span>
+      <button class="btn sm" type="button" data-copy-target="#g-cmd-win" data-umami-event="copy-verify" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="g-cmd-win" data-verify-win>Get-FileHash "$env:USERPROFILE\Downloads\RoALT-Setup-1.8.0.exe" -Algorithm SHA256</code></pre>
+  </div>
+
+  <h2>On macOS (Beta)</h2>
+  <ol>
+    <li>Download <code>RoALT-*-macos-universal.dmg</code> from GitHub releases and verify its hash in Terminal.</li>
+    <li>Open the disk image and drag <b>RoALT</b> into your <b>Applications</b> folder.</li>
+    <li>On first launch, macOS blocks unsigned apps. Open <b>System Settings › Privacy &amp; Security</b>, scroll to the RoALT notice, and click <b>Open Anyway</b>.</li>
+  </ol>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>Check macOS disk image SHA-256</span>
+      <button class="btn sm" type="button" data-copy-target="#g-cmd-mac" data-umami-event="copy-verify" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="g-cmd-mac" data-verify-mac>shasum -a 256 ~/Downloads/RoALT-1.8.0-macos-universal.dmg</code></pre>
+  </div>
+
+  <h2>After installing</h2>
+  <p>Inside RoALT, open <b>Settings › About › Verify this copy</b> at any time to re-hash the installed binary against official release checksums. For cryptographic provenance verification with <code>gh attestation verify</code> and links to the encryption source code, see <a href="/security.html">Security &amp; verification</a>.</p>
+</main>
+
+<div class="legal-foot">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>

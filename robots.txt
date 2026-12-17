@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /try/
+Disallow: /go/
+
+Sitemap: https://roalt.dev/sitemap.xml

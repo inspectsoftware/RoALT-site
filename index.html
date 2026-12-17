@@ -4,35 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoALT · Roblox account manager for Windows</title>
-<meta name="description" content="Every Roblox account you own, signed in, checked and one click from any game. A free, local-only account manager and multi-client launcher for Windows. Try the real app right in your browser, and watch your clients from your phone with RoALT Remote.">
+<meta name="description" content="Every Roblox account you own, signed in, checked and one click from any game. A free, local-only account manager and multi-client launcher for Windows, with Linux and macOS in Beta. Try the real app right in your browser, and watch your clients from your phone with RoALT Remote.">
 <link rel="canonical" href="https://roalt.dev/">
-<!-- Link previews (Discord, X, Slack). Bump ?v= on og.png when it changes: Discord caches by URL. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RoALT · free for Windows">
 <meta property="og:url" content="https://roalt.dev/">
 <meta property="og:title" content="Every Roblox alt, one click from any game">
-<meta property="og:description" content="Free, local-only account manager and multi-client launcher for Windows. Try the real app right in your browser. Encrypted vault, auto-rejoin, server browser, a remote for your phone. No RoALT account, no telemetry.">
-<!-- assets/og.png is rendered from assets/og-source.html (how: in that file). -->
-<meta property="og:image" content="https://roalt.dev/assets/og.png?v=2">
+<meta property="og:description" content="Free, local-only account manager and multi-client launcher for Windows, with Linux and macOS in Beta. Try the real app right in your browser. Encrypted vault, auto-rejoin, server browser, AI agents (MCP) and a remote for your phone.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window with four accounts playing">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window with live clients and Tuner">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Every Roblox alt, one click from any game">
-<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=2">
-<!-- Discord takes the embed's side colour from the first theme-color. -->
+<meta name="twitter:description" content="Free, local-only Roblox account manager and multi-client launcher. Try the real app in your browser.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
 <meta name="theme-color" content="#c6f432">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/ui/home.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=12">
-<script src="main.js?v=11" defer></script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/ui/home.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
 <script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "RoALT",
+      "description": "Free, local-only Roblox account manager and multi-client launcher with an encrypted vault, auto-rejoin, server browser, AI agents (MCP), and RoALT Remote.",
+      "url": "https://roalt.dev/",
+      "downloadUrl": "https://github.com/inspectsoftware/RoALT/releases/latest",
+      "softwareVersion": "1.8.0",
+      "operatingSystem": "Windows 10, Windows 11, Linux (Beta), macOS (Beta)",
+      "applicationCategory": "UtilitiesApplication",
+      "license": "https://github.com/inspectsoftware/RoALT/blob/main/LICENSE",
+      "image": "https://roalt.dev/assets/og.png?v=3",
+      "screenshot": "https://roalt.dev/assets/ui/home.webp",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Atoma Labs",
+        "url": "https://atomalabs.org"
+      },
+      "sameAs": [
+        "https://github.com/inspectsoftware/RoALT",
+        "https://discord.gg/qcj68tHKCX",
+        "https://x.com/AtomaLabs"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "name": "Atoma Labs",
+      "url": "https://atomalabs.org",
+      "sameAs": [
+        "https://x.com/AtomaLabs",
+        "https://x.com/1nspectsoftware",
+        "https://github.com/inspectsoftware/RoALT"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <svg class="sprite" aria-hidden="true">
-  <!-- RoALT's own island icons (src/ui/Icon.tsx in the app): 16px, 1.5px round strokes. -->
   <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.2 8 2.6l5.5 4.6M4 6v6.4A1.1 1.1 0 0 0 5.1 13.5h5.8a1.1 1.1 0 0 0 1.1-1.1V6M6.6 13.5V10h2.8v3.5"/></symbol>
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.5-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></symbol>
   <symbol id="i-accounts" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.7"/><path d="M2.9 14c.3-2.7 2.4-4.4 5.1-4.4s4.8 1.7 5.1 4.4"/></symbol>
@@ -42,6 +90,7 @@
   <symbol id="i-settings" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.9"/><circle cx="8" cy="8" r="5.6" stroke-width="1.9" stroke-linecap="butt" stroke-dasharray="2.15 2.25" stroke-dashoffset="1.1"/><circle cx="8" cy="8" r="1.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
   <symbol id="i-external" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 7.6 8.4M12 9.6v2.6a1.3 1.3 0 0 1-1.3 1.3H3.8a1.3 1.3 0 0 1-1.3-1.3V5.3A1.3 1.3 0 0 1 3.8 4h2.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
   <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
   <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4"/></symbol>
   <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></symbol>
@@ -54,22 +103,44 @@
     <nav class="bar-links" aria-label="Sections">
       <a href="#remote">Remote</a>
       <a href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#faq">FAQ</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="contact.html">Contact</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
     </nav>
     <p class="bar-stat"><span>Free</span><span>Windows&nbsp;10&nbsp;&amp;&nbsp;11</span><span class="stat" data-stat="dl" hidden><b data-count="downloads">0</b> downloads</span></p>
   </div>
   <a class="mark" href="#top" aria-label="RoALT, back to top"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
   <div class="bar-end">
-    <p class="bar-stat"><span class="stat" data-stat="site" hidden><b data-count="visitors">0</b> here now</span><span class="stat" data-stat="dc" hidden><a href="https://discord.gg/qcj68tHKCX"><b data-count="online">0</b> on Discord now</a></span><span>No telemetry</span></p>
-    <a class="chip" href="try/?scenario=busy" data-open="home">Try it</a>
-    <a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <p class="bar-stat"><span class="stat" data-stat="dc" hidden><a href="https://discord.gg/qcj68tHKCX" data-umami-event="discord"><b data-count="online">0</b> on Discord now</a></span><span>No telemetry</span></p>
+    <a class="chip" href="try/?scenario=busy" data-open="home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<main>
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="#remote">Remote</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="try/?scenario=busy" data-open="home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main">
 <section id="top" class="stage">
   <div class="lane lane-a" aria-hidden="true">
     <a class="win" href="try/?scenario=busy" data-place="home" tabindex="-1"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Home</span></a>
@@ -84,7 +155,7 @@
     <a class="win" href="try/?scenario=busy" data-place="play" tabindex="-1"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Play</span></a>
     <a class="win" href="try/?scenario=busy" data-place="monitor" tabindex="-1"><img src="assets/ui/monitor.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Monitor</span></a>
     <a class="win" href="try/?scenario=busy" data-place="browse" tabindex="-1"><img src="assets/ui/browse.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Browse</span></a>
-    <a class="win" href="try/?scenario=busy" data-place="news" tabindex="-1"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">News</span></a>
+    <a class="win" href="try/?scenario=busy" data-place="developer" tabindex="-1"><img src="assets/ui/developer.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Developer</span></a>
     <a class="win" href="try/?scenario=busy" data-place="security" tabindex="-1"><img src="assets/ui/security.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Security</span></a>
     <a class="win" href="try/?scenario=busy" data-place="mods" tabindex="-1"><img src="assets/ui/mods.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Modpacks</span></a>
     <a class="win" href="try/?scenario=busy" data-place="home" tabindex="-1"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Home</span></a>
@@ -92,18 +163,16 @@
   <div class="stage-mid">
     <h1>Every Roblox alt, one click from any game.</h1>
     <div class="stage-row">
-      <p>A free account manager and multi-client launcher for Windows, with a remote for your phone.<span data-beta hidden> Also for <a href="https://github.com/inspectsoftware/RoALT#linux-beta">Linux</a> and <a href="https://github.com/inspectsoftware/RoALT#macos-beta">macOS</a>, in Beta.</span></p>
-      <a class="btn ink" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download<small data-version>for Windows 10 &amp; 11</small></a>
+      <p>A free account manager and multi-client launcher for Windows, with a remote for your phone.<span data-beta hidden> Also for <a href="/guides/linux-macos.html">Linux and macOS</a>, in Beta.</span></p>
+      <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download<small data-version>for Windows 10 &amp; 11</small></a>
     </div>
 
-    <!-- The deck: the real app, one window per place. assets/ui/*.webp are screenshots of try/ (the app's
-         demo build, `npm run build:demo` in the RoALT repo) taken at 1280×800 with the clients running. -->
     <div class="deck-wrap">
       <div class="deck" id="deck">
-        <button class="card" data-place="home" data-name="Home" data-tag="every client, live"><img src="assets/ui/home.webp" alt="RoALT's Home: four accounts playing, each client with its live picture, CPU and memory" width="1280" height="800" fetchpriority="high"></button>
-        <button class="card" data-place="play" data-name="Play" data-tag="who, where, go"><img src="assets/ui/play.webp" alt="Play: pick the accounts, paste where to, and a batch joining one account at a time" width="1280" height="800"></button>
-        <button class="card" data-place="accounts" data-name="Accounts" data-tag="every account, signed in"><img src="assets/ui/accounts.webp" alt="Accounts: nine accounts with their status, groups and a details panel" width="1280" height="800" loading="lazy"></button>
-        <button class="card" data-place="performance" data-name="Performance" data-tag="more clients, less PC"><img src="assets/ui/performance.webp" alt="Settings, Performance: Max alts, Balanced and Roblox defaults presets, each with about how many clients this PC fits" width="1280" height="800" loading="lazy"></button>
+        <button class="card" data-place="home" data-name="Home" data-tag="every client, live"><img src="assets/ui/home.webp" alt="RoALT's Home: live client previews, frame-time chart and Tuner status" width="1280" height="800" fetchpriority="high"></button>
+        <button class="card" data-place="play" data-name="Play" data-tag="who, where, go"><img src="assets/ui/play.webp" alt="Play: pick accounts, paste where to, and launch a batch one account at a time" width="1280" height="800"></button>
+        <button class="card" data-place="accounts" data-name="Accounts" data-tag="every account, signed in"><img src="assets/ui/accounts.webp" alt="Accounts: nine accounts with status, groups and a details panel" width="1280" height="800" loading="lazy"></button>
+        <button class="card" data-place="performance" data-name="Performance" data-tag="more clients, less PC"><img src="assets/ui/performance.webp" alt="Settings, Performance: Max alts, Balanced and Roblox defaults presets with capacity estimates" width="1280" height="800" loading="lazy"></button>
         <button class="card" data-place="servers" data-name="Servers" data-tag="pick the server"><img src="assets/ui/servers.webp" alt="Servers: public servers of a game with players, ping and FPS" width="1280" height="800" loading="lazy"></button>
         <button class="card" data-place="monitor" data-name="Monitor" data-tag="what each client uses"><img src="assets/ui/monitor.webp" alt="Monitor: CPU, memory, GPU and disk for each running client" width="1280" height="800" loading="lazy"></button>
         <button class="card" data-place="settings" data-name="Settings" data-tag="yours to set"><img src="assets/ui/settings.webp" alt="Settings, Appearance: theme, built-in themes, accent colour, corners and background" width="1280" height="800" loading="lazy"></button>
@@ -111,7 +180,6 @@
       <span class="cursor-label" id="cursor-label" aria-hidden="true"><span class="pic"></span><span class="txt"><b></b><span></span></span></span>
     </div>
 
-    <!-- The island, as in the app's title bar: it picks the window on the deck. -->
     <div class="island" id="island" role="group" aria-label="Choose a window">
       <span class="ghost" aria-hidden="true"></span>
       <button class="tile" aria-label="Home" aria-pressed="true"><svg class="i"><use href="#i-home"/></svg><span class="lbl" aria-hidden="true">Home</span></button>
@@ -122,14 +190,14 @@
       <button class="tile" aria-label="Monitor" aria-pressed="false"><svg class="i"><use href="#i-monitor"/></svg><span class="lbl" aria-hidden="true">Monitor</span></button>
       <button class="tile" aria-label="Settings" aria-pressed="false"><svg class="i"><use href="#i-settings"/></svg><span class="lbl" aria-hidden="true">Settings</span></button>
       <span class="island-sep" aria-hidden="true"></span>
-      <a class="capsule" href="try/?scenario=busy" data-open="deck"><span class="dot" aria-hidden="true"></span>Open it live</a>
+      <a class="capsule" href="try/?scenario=busy" data-open="deck" data-umami-event="try-demo"><span class="dot" aria-hidden="true"></span>Open it live</a>
     </div>
 
     <div class="corners">
       <p><span>Free</span><span>Windows&nbsp;10&nbsp;&amp;&nbsp;11</span><span class="stat" data-stat="dl" hidden><b data-count="downloads">0</b> downloads</span></p>
-      <p><span class="stat" data-stat="site" hidden><b data-count="visitors">0</b> here now</span><span class="stat" data-stat="dc" hidden><a href="https://discord.gg/qcj68tHKCX"><b data-count="online">0</b> on Discord now</a></span><span>No telemetry</span></p>
+      <p><span class="stat" data-stat="dc" hidden><a href="https://discord.gg/qcj68tHKCX" data-umami-event="discord"><b data-count="online">0</b> on Discord now</a></span><span>No telemetry</span></p>
     </div>
-</div>
+  </div>
   <div class="lane lane-c" aria-hidden="true">
     <a class="win" href="try/?scenario=busy" data-place="settings" tabindex="-1"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Settings</span></a>
     <a class="win" href="try/?scenario=busy" data-place="discord" tabindex="-1"><img src="assets/ui/discord.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Discord</span></a>
@@ -146,7 +214,7 @@
     <a class="win" href="try/?scenario=busy" data-place="home" tabindex="-1"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Home</span></a>
     <a class="win" href="try/?scenario=busy" data-place="servers" tabindex="-1"><img src="assets/ui/servers.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Servers</span></a>
     <a class="win" href="try/?scenario=busy" data-place="remote" tabindex="-1"><img src="assets/ui/remote.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Remote</span></a>
-    <a class="win" href="try/?scenario=busy" data-place="settings" tabindex="-1"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Settings</span></a>
+    <a class="win" href="try/?scenario=busy" data-place="developer" tabindex="-1"><img src="assets/ui/developer.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Developer</span></a>
   </div>
 </section>
 
@@ -156,101 +224,102 @@
     <ul class="steps">
       <li><h3>Pair with a QR code</h3><p>Turn on Remote in Settings, click Pair device and scan it, or type the code at <a href="https://remote.roalt.dev/">remote.roalt.dev</a>. You approve every device on the PC.</p></li>
       <li><h3>Watch, or take control</h3><p>A new device only watches: your clients, their live previews, the monitor and crashes. Give your own phone Control and it launches, closes and plays too.</p></li>
-      <li><h3>End-to-end encrypted</h3><p>The relay only passes encrypted traffic on. Cookies and vault passwords never leave the PC, and Remote stays off until you turn it on.</p></li>
+      <li><h3>End-to-end encrypted</h3><p>The relay only passes encrypted traffic on. Cookies and vault passwords never leave the PC, and Remote stays off until you turn it on. <a href="/guides/remote.html">Read the Remote guide</a>.</p></li>
     </ul>
   </div>
-  <a class="film film-play" href="https://www.youtube.com/watch?v=WUtclKnZ4TA" data-yt="WUtclKnZ4TA" data-title="Control Roblox alts from anywhere with RoALT Remote"><img src="assets/ui/remote.webp" alt="" width="1280" height="800" loading="lazy"><span class="film-btn"><svg class="i"><use href="#i-play"/></svg>Play the video</span></a>
+  <a class="film film-play" href="https://www.youtube.com/watch?v=WUtclKnZ4TA" data-yt="WUtclKnZ4TA" data-title="Control Roblox alts from anywhere with RoALT Remote" data-umami-event="play-remote-video"><img src="assets/ui/remote.webp" alt="" width="1280" height="800" loading="lazy"><span class="film-btn"><svg class="i"><use href="#i-play"/></svg>Play the video</span></a>
 </section>
 
 <section id="features" class="sec sheet" aria-labelledby="features-title">
   <div class="head">
-    <h2 id="features-title">Everything RoALT does, in 42 frames</h2>
-    <p>Forty-two features in six places, each a crop of the real app. Pick any frame to see it large, then open that place in the live app.</p>
+    <h2 id="features-title">Everything RoALT does, in 43 frames</h2>
+    <p>Forty-three features in six places, each a crop of the real app. Pick any frame to see it large, then open that place in the live app.</p>
   </div>
   <div class="sheet-body">
     <div class="runs">
       <section class="run">
         <h3>Accounts <span>frames 1 to 7</span></h3>
         <ol class="frames" start="1">
-          <li class="frame" data-shape="w" data-place="security" data-crop="38 32 1.9"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/security.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">1</span><h4>Encrypted vault</h4></a><p>Cookies encrypted with Windows DPAPI or your own master password (Argon2id, AES-256-GCM), with auto-lock and a recovery code.</p></li>
-          <li class="frame" data-shape="n" data-place="accounts" data-crop="84 40 1.9"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">2</span><h4>Every account at a glance</h4></a><p>Avatar, presence, Robux, friends and the server each one is in, in one table with a details panel.</p></li>
-          <li class="frame" data-shape="s" data-place="accounts" data-crop="52 21 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">3</span><h4>Groups and favourites</h4></a><p>Sort accounts into groups like farm or trade, give them aliases, notes and a colour, and star the ones you use most.</p></li>
-          <li class="frame" data-shape="w" data-place="accounts" data-crop="86 12 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">4</span><h4>Sign-ins that stay signed in</h4></a><p>Add accounts through Roblox's own sign-in, a pasted cookie, or many at once. Check all sign-ins finds the ones that need you.</p></li>
-          <li class="frame" data-shape="n" data-place="accounts" data-crop="74 12 3"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">5</span><h4>Cookie export</h4></a><p>Export the cookies of the accounts you pick, for a backup or another tool.</p></li>
-          <li class="frame" data-shape="w" data-place="play" data-crop="20 42 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">6</span><h4>Main stays out of batches</h4></a><p>Your MAIN account is kept out of select-all, so a batch never takes it by accident.</p></li>
+          <li class="frame" data-shape="w" data-place="security" data-crop="45 32 1.8"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/security.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">1</span><h4>Encrypted vault</h4></a><p>Cookies encrypted with Windows DPAPI (or macOS Keychain and Linux keyring) plus your own master password (Argon2id, AES-256-GCM), auto-lock and a recovery code.</p></li>
+          <li class="frame" data-shape="n" data-place="accounts" data-crop="84 40 1.9"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">2</span><h4>Every account at a glance</h4></a><p>Avatar, presence, standing, Robux and the server each one is in, in one table with a details panel.</p></li>
+          <li class="frame" data-shape="s" data-place="accounts" data-crop="55 21 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">3</span><h4>Groups and favourites</h4></a><p>Sort accounts into colour-coded groups like farm or trade, give them aliases and notes, and star the ones you use most.</p></li>
+          <li class="frame" data-shape="w" data-place="accounts" data-crop="86 12 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">4</span><h4>Sign-ins that stay signed in</h4></a><p>Add accounts through Roblox's own sign-in, a pasted cookie, or many at once. Check all sign-ins finds the ones that need you.</p></li>
+          <li class="frame" data-shape="n" data-place="accounts" data-crop="76 12 2.8"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">5</span><h4>Cookie export</h4></a><p>Export the cookies of the accounts you pick, for a backup or another tool.</p></li>
+          <li class="frame" data-shape="w" data-place="play" data-crop="20 42 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">6</span><h4>Main stays out of batches</h4></a><p>Your MAIN account is kept out of select-all, so a batch never takes it by accident.</p></li>
           <li class="frame" data-shape="s" data-place="accounts" data-crop="40 25 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/accounts.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">7</span><h4>Group defaults and bulk edit</h4></a><p>Give a whole group its FPS cap, quality and launch arguments, or change many accounts at once.</p></li>
         </ol>
       </section>
       <section class="run">
         <h3>Play <span>frames 8 to 14</span></h3>
         <ol class="frames" start="8">
-          <li class="frame" data-shape="w" data-place="play" data-crop="74 44 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">8</span><h4>Launch anything</h4></a><p>Paste a game link, place ID, job ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p></li>
+          <li class="frame" data-shape="w" data-place="play" data-crop="74 52 2.1"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">8</span><h4>Launch anything</h4></a><p>Paste a game link, place ID, job ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p></li>
           <li class="frame" data-shape="w" data-place="play" data-crop="72 78 1.9"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">9</span><h4>Batches</h4></a><p>Launch accounts one after another, a few seconds apart, and watch each one get its ticket, start and join.</p></li>
           <li class="frame" data-shape="n" data-place="play" data-crop="72 66 1.7"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">10</span><h4>One server or spread out</h4></a><p>Send a whole batch into the same server, or over different ones: random, or the closest.</p></li>
           <li class="frame" data-shape="s" data-place="play" data-crop="68 30 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">11</span><h4>Favourites</h4></a><p>Save games, private servers and friends to follow, with their own launch options and an optional hotkey.</p></li>
-          <li class="frame" data-shape="n" data-place="play" data-crop="86 19 3"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">12</span><h4>Join someone</h4></a><p>Follow any <code>@username</code> into the server they are playing in.</p></li>
+          <li class="frame" data-shape="n" data-place="play" data-crop="70 19 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">12</span><h4>Join someone</h4></a><p>Follow any <code>@username</code> into the server they are playing in.</p></li>
           <li class="frame" data-shape="w" data-place="browse" data-crop="50 45 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/browse.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">13</span><h4>Browse games</h4></a><p>Look around roblox.com inside RoALT. Its Play and Join send the game or server to Play, for the accounts you picked.</p></li>
-          <li class="frame" data-shape="w" data-place="play" data-crop="72 44 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">14</span><h4>Last played and share links</h4></a><p>Jump back into the exact server your accounts were in, or send a friend a link that opens RoALT on that game.</p></li>
+          <li class="frame" data-shape="w" data-place="play" data-crop="72 44 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/play.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">14</span><h4>Last played and share links</h4></a><p>Jump back into the exact server your accounts were in, or send a friend a link that opens RoALT on that game.</p></li>
         </ol>
       </section>
       <section class="run">
         <h3>Clients <span>frames 15 to 23</span></h3>
         <ol class="frames" start="15">
-          <li class="frame" data-shape="s" data-place="home" data-crop="50 3 3.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">15</span><h4>The island</h4></a><p>One pill holds every place. Launches and running clients grow out of it as capsules you can open.</p></li>
-          <li class="frame" data-shape="w" data-place="home" data-crop="25 50 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">16</span><h4>Multi-instance</h4></a><p>A client per account, side by side, each with its live picture, CPU and memory.</p></li>
-          <li class="frame" data-shape="n" data-place="home" data-crop="12 22 3"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">17</span><h4>Auto-rejoin</h4></a><p>A disconnected client rejoins the same game on its own, and a crashed or frozen one restarts if you allow it.</p></li>
-          <li class="frame" data-shape="n" data-place="home" data-crop="68 29 3"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">18</span><h4>Anti-AFK</h4></a><p>Keeps idle clients from being kicked for inactivity, minimised ones too.</p></li>
-          <li class="frame" data-shape="w" data-place="home" data-crop="92 29 3"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">19</span><h4>Tile and minimise</h4></a><p>Tile every client on screen, minimise them all, or start each one tiny at 320 × 240.</p></li>
-          <li class="frame" data-shape="s" data-place="home" data-crop="62 3 3.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">20</span><h4>Hold to stop all</h4></a><p>One held click, or a panic hotkey, closes every client at once.</p></li>
-          <li class="frame" data-shape="w" data-place="home" data-crop="50 45 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">21</span><h4>Long sessions</h4></a><p>Timed restarts back into the same game, limits remembered per account, and a sign-in watch that tells you when a cookie dies.</p></li>
-          <li class="frame" data-shape="n" data-place="home" data-crop="90 68 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">22</span><h4>Take control</h4></a><p>Tick it on a client and RoALT leaves it alone until it closes: no rejoin, restarts, anti-AFK, limits or layout.</p></li>
-          <li class="frame" data-shape="w" data-place="remote" data-crop="50 45 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/remote.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">23</span><h4>Remote</h4></a><p>Watch your clients and their live previews from your phone, and let your own devices launch, close and play. End-to-end encrypted, off by default.</p></li>
+          <li class="frame" data-shape="s" data-place="home" data-crop="50 3 3"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">15</span><h4>The island</h4></a><p>One pill holds every place, with an Advanced Mode switch right beside it. Running clients appear as capsules you can open.</p></li>
+          <li class="frame" data-shape="w" data-place="home" data-crop="35 64 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">16</span><h4>Multi-instance</h4></a><p>A client per account, side by side, each with its live picture, FPS, frame time, CPU and memory.</p></li>
+          <li class="frame" data-shape="n" data-place="home" data-crop="30 22 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">17</span><h4>Auto-rejoin</h4></a><p>A disconnected client rejoins the same game on its own, and a crashed or frozen one restarts if you allow it.</p></li>
+          <li class="frame" data-shape="n" data-place="home" data-crop="85 60 2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">18</span><h4>Anti-AFK</h4></a><p>Keeps idle clients from being kicked for inactivity, minimised ones too.</p></li>
+          <li class="frame" data-shape="w" data-place="home" data-crop="62 46 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">19</span><h4>Tile and minimise</h4></a><p>Tile every client on screen, minimise them all, or start each one tiny at 320 × 240.</p></li>
+          <li class="frame" data-shape="s" data-place="home" data-crop="58 3 3.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">20</span><h4>Hold to stop all</h4></a><p>One held click, or a panic hotkey, closes every client at once.</p></li>
+          <li class="frame" data-shape="w" data-place="home" data-crop="84 65 1.8"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">21</span><h4>Long sessions</h4></a><p>Timed restarts back into the same game, Tuner auto-balancing, limits remembered per account, and a sign-in watch when a cookie dies.</p></li>
+          <li class="frame" data-shape="n" data-place="home" data-crop="55 68 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">22</span><h4>Take control</h4></a><p>Tick it on a client and RoALT leaves it alone until it closes: no rejoin, restarts, anti-AFK, limits or layout.</p></li>
+          <li class="frame" data-shape="w" data-place="remote" data-crop="52 34 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/remote.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">23</span><h4>Remote</h4></a><p>Watch your clients and their live previews from your phone, and let your own devices launch, close and play. End-to-end encrypted, off by default.</p></li>
         </ol>
       </section>
       <section class="run">
         <h3>Performance <span>frames 24 to 30</span></h3>
         <ol class="frames" start="24">
-          <li class="frame" data-shape="w" data-place="performance" data-crop="50 28 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">24</span><h4>Presets</h4></a><p>Max alts, Balanced or Roblox defaults, each with about how many clients your PC fits. You see every change first.</p></li>
-          <li class="frame" data-shape="n" data-place="performance" data-crop="50 48 2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">25</span><h4>For this PC</h4></a><p>Watches the clients already running and says how many more this PC has room for.</p></li>
-          <li class="frame" data-shape="w" data-place="performance" data-crop="50 76 1.7"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">26</span><h4>FPS cap and lowest graphics</h4></a><p>Cap frames per second and drop graphics for every client. Your own Roblox settings come back afterwards.</p></li>
-          <li class="frame" data-shape="s" data-place="performance" data-crop="30 92 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">27</span><h4>CPU and memory limits</h4></a><p>Limit CPU in the background, trim memory on a timer, cap bandwidth, and restart a client that uses too much.</p></li>
-          <li class="frame" data-shape="n" data-place="performance" data-crop="14 12 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">28</span><h4>Share your setup</h4></a><p>Copy a share code or save a file, and a friend gets the same performance profile.</p></li>
-          <li class="frame" data-shape="w" data-place="performance" data-crop="50 28 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">29</span><h4>A profile per account</h4></a><p>Your main on full quality, your alts on Max alts: each account can have its own performance profile.</p></li>
-          <li class="frame" data-shape="n" data-place="home" data-crop="15 40 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">30</span><h4>Lighter previews</h4></a><p>Home's live previews at 1 to 60 FPS, or off. All of them together are capped, and they slow down while RoALT isn't in front.</p></li>
+          <li class="frame" data-shape="w" data-place="performance" data-crop="56 36 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">24</span><h4>Presets</h4></a><p>Max alts, Balanced or Roblox defaults, each with about how many clients your PC fits. You see every change first.</p></li>
+          <li class="frame" data-shape="n" data-place="performance" data-crop="56 90 1.8"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">25</span><h4>For this PC</h4></a><p>Watches the clients already running and says how many more this PC has room for.</p></li>
+          <li class="frame" data-shape="w" data-place="performance" data-crop="56 72 1.7"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">26</span><h4>FPS cap and lowest graphics</h4></a><p>Cap frames per second and drop graphics for every client. Your own Roblox settings come back afterwards.</p></li>
+          <li class="frame" data-shape="s" data-place="performance" data-crop="14 42 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">27</span><h4>CPU and memory limits</h4></a><p>Limit CPU in the background, trim memory on a timer, cap bandwidth, and restart a client that uses too much.</p></li>
+          <li class="frame" data-shape="n" data-place="performance" data-crop="14 54 2.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">28</span><h4>Share your setup</h4></a><p>Copy a share code or save a file, and a friend gets the same performance profile.</p></li>
+          <li class="frame" data-shape="w" data-place="performance" data-crop="56 36 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/performance.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">29</span><h4>A profile per account</h4></a><p>Your main on full quality, your alts on Max alts: each account can have its own performance profile.</p></li>
+          <li class="frame" data-shape="n" data-place="home" data-crop="24 62 2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">30</span><h4>Lighter previews</h4></a><p>Home's live previews at 1 to 60 FPS, or off. All of them together are capped, and they slow down while RoALT isn't in front.</p></li>
         </ol>
       </section>
       <section class="run">
-        <h3>Tools <span>frames 31 to 37</span></h3>
+        <h3>Tools <span>frames 31 to 38</span></h3>
         <ol class="frames" start="31">
           <li class="frame" data-shape="w" data-place="servers" data-crop="45 45 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/servers.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">31</span><h4>Server browser</h4></a><p>Public servers by players, ping and FPS, your private servers too, and the fastest one marked.</p></li>
           <li class="frame" data-shape="w" data-place="monitor" data-crop="40 30 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/monitor.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">32</span><h4>Monitor</h4></a><p>CPU, memory, GPU and disk for each client, with totals, refreshed every two seconds.</p></li>
           <li class="frame" data-shape="n" data-place="discord" data-crop="45 35 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/discord.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">33</span><h4>Discord alerts</h4></a><p>Crashes, disconnects, dead cookies and idle kicks posted to your own webhook with the reason, an @ping for the urgent ones, and Rich Presence in your own words.</p></li>
-          <li class="frame" data-shape="w" data-place="news" data-crop="72 45 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">34</span><h4>News</h4></a><p>RoALT releases, the DevForum, the Roblox Newsroom and client updates, in one tab.</p></li>
-          <li class="frame" data-shape="s" data-place="news" data-crop="76 86 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">35</span><h4>Roblox updates</h4></a><p>Shows when Roblox is out of date and installs the update with Roblox's own installer, after checking its signature.</p></li>
+          <li class="frame" data-shape="w" data-place="news" data-crop="62 45 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">34</span><h4>News</h4></a><p>RoALT releases, the DevForum, the Roblox Newsroom and client updates, in one tab.</p></li>
+          <li class="frame" data-shape="s" data-place="news" data-crop="62 82 2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/news.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">35</span><h4>Roblox updates</h4></a><p>Shows when Roblox is out of date and installs the update with Roblox's own installer, after checking its signature.</p></li>
           <li class="frame" data-shape="w" data-place="mods" data-crop="50 40 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/mods.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">36</span><h4>Modpacks</h4></a><p>Textures, sounds, sky, cursor and more from a zip. RoALT launches from its own copy, so Roblox's files are never changed.</p></li>
           <li class="frame" data-shape="n" data-place="browse" data-crop="50 40 1.5"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/browse.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">37</span><h4>Charts, playtime and limiteds</h4></a><p>Roblox's charts without the ads, your time in each game per account, and the Limiteds market with RAP and values.</p></li>
+          <li class="frame" data-shape="w" data-place="developer" data-crop="58 24 1.6"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/developer.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">38</span><h4>AI agents (MCP)</h4></a><p>Connect Claude or Cursor over a local per-user pipe with Off, Read, Manage or Play permissions. Cookies and the vault stay off-limits. <a href="/guides/mcp.html">MCP setup guide</a>.</p></li>
         </ol>
       </section>
       <section class="run">
-        <h3>Look and feel <span>frames 38 to 42</span></h3>
-        <ol class="frames" start="38">
-          <li class="frame" data-shape="w" data-place="themes" data-crop="50 40 1.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/themes.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">38</span><h4>Custom themes</h4></a><p>Recolour the window, title bar, navigation bar, panels, tabs, buttons and text, or start from Midnight, Sakura, Terminal, Ocean or Paper. Text stays readable whatever you pick.</p></li>
-          <li class="frame" data-shape="n" data-place="settings" data-crop="62 24 2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">39</span><h4>Share your theme</h4></a><p>Copy your theme as a short code, paste anyone's, and set corners from square to extra round.</p></li>
-          <li class="frame" data-shape="s" data-place="settings" data-crop="60 40 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">40</span><h4>Animated backgrounds</h4></a><p>A picture or animated GIF behind the app. It holds still while you're in Roblox, so your clients don't pay for it.</p></li>
-          <li class="frame" data-shape="w" data-place="settings" data-crop="64 66 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">41</span><h4>18 languages</h4></a><p>English, Arabic (right to left), Chinese, Japanese, Korean, Russian, Spanish and 11 more.</p></li>
-          <li class="frame" data-shape="n" data-place="settings" data-crop="70 84 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">42</span><h4>Keyboard first</h4></a><p>Ctrl+1 to 9 for every place, Ctrl+Enter to play, and ? for the full list.</p></li>
+        <h3>Look and feel <span>frames 39 to 43</span></h3>
+        <ol class="frames" start="39">
+          <li class="frame" data-shape="w" data-place="themes" data-crop="50 40 1.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/themes.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">39</span><h4>Custom themes</h4></a><p>Recolour the window, title bar, navigation bar, panels, tabs, buttons and text, or start from Midnight, Frost, Sakura, Terminal, Ocean or Paper. Text stays readable whatever you pick.</p></li>
+          <li class="frame" data-shape="n" data-place="settings" data-crop="62 24 2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">40</span><h4>Share your theme</h4></a><p>Copy your theme as a short code, paste anyone's, and set corners from square to extra round.</p></li>
+          <li class="frame" data-shape="s" data-place="settings" data-crop="60 40 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">41</span><h4>Animated backgrounds</h4></a><p>A picture or animated GIF behind the app. It holds still while you're in Roblox, so your clients don't pay for it.</p></li>
+          <li class="frame" data-shape="w" data-place="settings" data-crop="64 66 2.4"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">42</span><h4>18 languages</h4></a><p>English, Arabic (right to left), Chinese, Japanese, Korean, Russian, Spanish and 11 more.</p></li>
+          <li class="frame" data-shape="n" data-place="settings" data-crop="70 84 2.2"><a class="shot" href="try/?scenario=busy"><span class="crop"><img src="assets/ui/settings.webp" alt="" width="1280" height="800" loading="lazy"></span><span class="no">43</span><h4>Keyboard first</h4></a><p>Ctrl+1 to 9 for every place, Ctrl+K command palette, Ctrl+Enter to play, and ? for the full list.</p></li>
         </ol>
       </section>
     </div>
 
     <aside class="readout" id="readout" aria-label="The frame under your pointer" hidden>
       <div class="readout-print"><span class="crop"><img id="readout-img" src="assets/ui/security.webp" alt="" width="1280" height="800" loading="lazy"></span></div>
-      <p class="readout-meta" id="readout-meta">Frame 1 of 42 · Accounts</p>
+      <p class="readout-meta" id="readout-meta">Frame 1 of 43 · Accounts</p>
       <p class="readout-title" id="readout-title">Encrypted vault</p>
-      <p class="readout-desc" id="readout-desc">Cookies encrypted with Windows DPAPI or your own master password (Argon2id, AES-256-GCM), with auto-lock and a recovery code.</p>
+      <p class="readout-desc" id="readout-desc">Cookies encrypted with Windows DPAPI (or macOS Keychain and Linux keyring) plus your own master password (Argon2id, AES-256-GCM), auto-lock and a recovery code.</p>
       <div class="acts">
         <button class="btn ink" type="button" id="readout-open">Open it large</button>
-        <a class="more" id="readout-live" href="try/?scenario=busy">See it in the live app</a>
+        <a class="more" id="readout-live" href="try/?scenario=busy" data-umami-event="try-demo">See it in the live app</a>
       </div>
     </aside>
   </div>
@@ -261,7 +330,7 @@
     <h2>Watch it work</h2>
     <p>The official trailer: ten accounts, one PC, one click.</p>
   </div>
-  <a class="film film-play" href="https://www.youtube.com/watch?v=fYh3BY5c_IA" data-yt="fYh3BY5c_IA" data-title="RoALT official trailer"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><span class="film-btn"><svg class="i"><use href="#i-play"/></svg>Play the video</span></a>
+  <a class="film film-play" href="https://www.youtube.com/watch?v=fYh3BY5c_IA" data-yt="fYh3BY5c_IA" data-title="RoALT official trailer" data-umami-event="play-trailer"><img src="assets/ui/home.webp" alt="" width="1280" height="800" loading="lazy"><span class="film-btn"><svg class="i"><use href="#i-play"/></svg>Play the video</span></a>
 </section>
 
 <section id="how" class="sec">
@@ -269,7 +338,7 @@
   <ol class="tiles">
     <li><img src="assets/ui/accounts.webp" alt="Accounts, where each account is added once" width="1280" height="800" loading="lazy"><div><h3>Add each account once</h3><p>Sign in through Roblox's own page, 2-step and passkeys included. RoALT keeps it signed in.</p></div></li>
     <li><img src="assets/ui/play.webp" alt="Play, with a game link pasted in the target field" width="1280" height="800" loading="lazy"><div><h3>Paste any game link</h3><p>A place ID, private server, share link or <code>@username</code>. RoALT works out what it is.</p></div></li>
-    <li><img src="assets/ui/home.webp" alt="Home, with four accounts in the game" width="1280" height="800" loading="lazy"><div><h3>Press Play</h3><p>One account or a whole batch, into the same server if you like. <kbd>Ctrl</kbd> <kbd>Enter</kbd> does it too.</p></div></li>
+    <li><img src="assets/ui/home.webp" alt="Home, with live accounts in the game" width="1280" height="800" loading="lazy"><div><h3>Press Play</h3><p>One account or a whole batch, into the same server if you like. <kbd>Ctrl</kbd> <kbd>Enter</kbd> does it too.</p></div></li>
   </ol>
 </section>
 
@@ -282,7 +351,7 @@
     <p class="version" id="news-version" aria-hidden="true"></p>
     <div class="notes">
       <div id="news-body"></div>
-      <a class="more" href="changelog.html">Full changelog</a>
+      <a class="more" href="/changelog.html">Full changelog</a>
     </div>
   </div>
 </section>
@@ -293,8 +362,8 @@
     <div>
       <h3>What RoALT does</h3>
       <ul>
-        <li>Talks only to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code>, GitHub for its own updates, RoALT's online counter and <code>roalt.dev</code> for the sponsor names (both can be turned off), the Remote relay at <code>remote.roalt.dev</code> only while Remote is on, Rolimons only if you turn on its values, and your Discord webhook.</li>
-        <li>Encrypts every cookie with AES-256-GCM under a key protected by Windows DPAPI, plus your master password if you set one.</li>
+        <li>Talks only to <code>*.roblox.com</code> and <code>*.rbxcdn.com</code>, GitHub for its own updates, RoALT's online counter and <code>roalt.dev</code> for sponsor names (both can be turned off), our server-region table while Aerozine is active, the Remote relay at <code>remote.roalt.dev</code> only while Remote is on, Rolimons only if you turn on its values, and your Discord webhook.</li>
+        <li>Encrypts every cookie with AES-256-GCM under a key protected by Windows DPAPI, macOS Keychain or your Linux keyring, plus your master password if you set one.</li>
         <li>Encrypts the whole database (SQLCipher), so a copied <code>roalt.db</code> can't be read on another PC.</li>
         <li>Signs you in through Roblox's own page, in a throw-away browser profile.</li>
         <li>Updates itself only when you click Update now, with an installer that carries RoALT's release signature.</li>
@@ -308,21 +377,22 @@
         <li>Never writes cookies, tickets or launch arguments to its logs.</li>
         <li>Never changes Windows settings, except the opt-in bandwidth limit.</li>
         <li>Never contacts Discord's servers unless you paste a webhook.</li>
-        <li>Never sends a cookie, vault password, recovery code, account note or launch argument to a Remote device, even one with Control.</li>
+        <li>Never sends a cookie, vault password, recovery code, account note or launch argument to a Remote device or MCP agent, even one with Control or Play.</li>
       </ul>
     </div>
   </div>
+  <p><a class="more" href="/security.html">Verify downloads and inspect the encryption code</a></p>
 </section>
 
 <section id="faq" class="sec faq">
   <h2>Questions</h2>
   <div class="qs">
     <details open><summary>Is RoALT safe to use with my account?</summary><p>RoALT signs in the same way the Roblox website does and never touches the Roblox client. Roblox doesn't officially support running several clients at once. Use RoALT only with accounts you own.</p></details>
-    <details><summary>Why does Windows warn me when I run the installer?</summary><p>The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Compare its SHA-256 with <code>SHA256SUMS.txt</code> on the release page, then choose More info, Run anyway.</p></details>
+    <details><summary>Why does Windows warn me when I run the installer?</summary><p>The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Verify its SHA-256 against <code>SHA256SUMS.txt</code> or run <code>gh attestation verify</code> using our <a href="/security.html">Security &amp; verification page</a>, then follow the <a href="/guides/smartscreen.html">SmartScreen guide</a>.</p></details>
     <details><summary>Multi-instance says Roblox is already running.</summary><p>Roblox's tray app or an open client already holds the lock RoALT needs. Click Close Roblox when RoALT offers it, or Take over to keep that client open.</p></details>
-    <details><summary>Can I check on my alts from my phone?</summary><p>Yes, with RoALT Remote. Turn it on in Settings, Remote, pair your phone with the QR code and open <a href="https://remote.roalt.dev/">remote.roalt.dev</a>. Pair only your own devices, and never show the code on a stream.</p></details>
-    <details><summary>Does it work with Bloxstrap?</summary><p>Yes. Pick it as your default Roblox launcher in Settings, Launching, and RoALT launches through it and follows its clients.</p></details>
-    <details><summary>Where is my data?</summary><p>In <code>%LOCALAPPDATA%\RoALT</code>. Settings, Data opens it or moves it to another folder or drive. Uninstalling keeps it unless you tick "also delete my data".</p></details>
+    <details><summary>Can I check on my alts from my phone?</summary><p>Yes, with RoALT Remote. Turn it on in Settings, Remote, pair your phone with the QR code and open <a href="https://remote.roalt.dev/">remote.roalt.dev</a>. Pair only your own devices, and never show the code on a stream. See the <a href="/guides/remote.html">Remote guide</a>.</p></details>
+    <details><summary>Does it work with Bloxstrap and other bootstrappers?</summary><p>Yes. RoALT uses Aerozine on Windows by default, and supports Bloxstrap, Fishstrap, Froststrap and Voidstrap under Settings, Launching. See the <a href="/guides/launchers.html">Launchers guide</a>.</p></details>
+    <details><summary>Where is my data?</summary><p>In <code>%LOCALAPPDATA%\RoALT</code> on Windows, <code>~/Library/Application Support/RoALT</code> on macOS, or <code>~/.local/share/roalt</code> on Linux. Settings, Data opens it or moves it to another folder or drive. Uninstalling on Windows keeps it unless you tick "also delete my data". See the <a href="/guides/linux-macos.html">Linux &amp; macOS guide</a>.</p></details>
     <details><summary>Is the app on this page the real one?</summary><p>Yes: it is RoALT's own interface, running in your browser on sample accounts and games. It can't sign in, launch Roblox or reach your PC. For that, download it.</p></details>
   </div>
 </section>
@@ -330,33 +400,34 @@
 <section class="close" aria-labelledby="close-title">
   <h2 id="close-title" class="giant">RoALT</h2>
   <div class="close-row">
-    <p>Made for people with too many alts. Free, for Windows 10 and 11.<span data-beta hidden> Also for <a href="https://github.com/inspectsoftware/RoALT#linux-beta">Linux</a> and <a href="https://github.com/inspectsoftware/RoALT#macos-beta">macOS</a>, in Beta.</span></p>
+    <p>Made for people with too many alts. Free, for Windows 10 and 11.<span data-beta hidden> Also for <a href="/guides/linux-macos.html">Linux and macOS</a>, in Beta.</span></p>
     <div class="close-cta">
-      <a class="btn ink" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
-      <a class="btn" href="https://discord.gg/qcj68tHKCX"><svg class="i"><use href="#i-discord"/></svg>Discord</a>
-      <a class="btn" href="https://github.com/inspectsoftware/RoALT">Source</a>
+      <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+      <a class="btn" href="https://discord.gg/qcj68tHKCX" data-umami-event="discord"><svg class="i"><use href="#i-discord"/></svg>Discord</a>
+      <a class="btn" href="https://github.com/inspectsoftware/RoALT" data-umami-event="source">Source</a>
     </div>
   </div>
   <footer class="foot">
     <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
     <p class="foot-links">
-      <a href="contact.html">Contact</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
       <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
       <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
     </p>
   </footer>
 </section>
 </main>
 
-<!-- The live demo: the real RoALT interface (try/, the app's demo build) on sample data. -->
 <div class="demo" id="demo" role="dialog" aria-modal="true" aria-label="RoALT, running in your browser" hidden>
   <div class="bar demo-bar">
     <button class="chip" id="demo-close" type="button"><svg class="i"><use href="#i-back"/></svg>Back to the site</button>
     <span class="mark"><b>RoALT</b><span>running in your browser</span><span>on sample data</span></span>
-    <div class="bar-end"><a class="btn ink sm" data-download href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a></div>
+    <div class="bar-end"><a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a></div>
   </div>
   <div class="demo-stage" id="demo-stage">
     <div class="demo-win" id="demo-win"><img id="demo-shot" src="assets/ui/home.webp" alt="" width="1280" height="800"></div>
@@ -366,7 +437,7 @@
 
 <dialog class="loupe" id="loupe" aria-labelledby="loupe-title" aria-describedby="loupe-desc">
   <div class="loupe-bar">
-    <p id="loupe-count">Frame 1 of 42</p>
+    <p id="loupe-count">Frame 1 of 43</p>
     <div class="loupe-nav">
       <button class="icon-btn" type="button" id="loupe-prev" aria-label="Previous frame"><svg class="i"><use href="#i-prev"/></svg></button>
       <button class="icon-btn" type="button" id="loupe-next" aria-label="Next frame"><svg class="i"><use href="#i-next"/></svg></button>
@@ -382,7 +453,7 @@
       <h2 id="loupe-title" aria-live="polite">Frame</h2>
       <p id="loupe-desc"></p>
       <p class="loupe-note">The green frame marks the crop on the sheet.</p>
-      <a class="btn ink" id="loupe-live" href="try/?scenario=busy"><svg class="i"><use href="#i-play"/></svg><span>Open this in the live app</span></a>
+      <a class="btn ink" id="loupe-live" href="try/?scenario=busy" data-umami-event="try-demo"><svg class="i"><use href="#i-play"/></svg><span>Open this in the live app</span></a>
     </div>
   </div>
 </dialog>

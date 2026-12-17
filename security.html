@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security &amp; verification · RoALT</title>
+<meta name="description" content="How RoALT protects your Roblox cookies locally, why Windows SmartScreen and macOS Gatekeeper warn, and how to verify every download with SHA-256 and GitHub attestations.">
+<link rel="canonical" href="https://roalt.dev/security.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/security.html">
+<meta property="og:title" content="Security &amp; verification · RoALT">
+<meta property="og:description" content="Verify RoALT downloads with SHA-256 and GitHub build attestations, inspect the encryption source code, and report security issues.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security &amp; verification · RoALT">
+<meta name="twitter:description" content="Verify RoALT downloads with SHA-256 and GitHub build attestations, and inspect the encryption source code.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "RoALT Security & Verification",
+      "description": "How RoALT encrypts Roblox cookies locally, why SmartScreen warns, and how to verify official downloads with SHA-256 and GitHub build provenance attestations.",
+      "url": "https://roalt.dev/security.html",
+      "author": { "@type": "Organization", "name": "Atoma Labs", "url": "https://atomalabs.org" },
+      "publisher": { "@type": "Organization", "name": "Atoma Labs", "url": "https://atomalabs.org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "RoALT", "item": "https://roalt.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Security", "item": "https://roalt.dev/security.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.9a1.4 1.4 0 0 0-1.4-1.4H3.9a1.4 1.4 0 0 0-1.4 1.4v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 7.6 8.4M12 9.6v2.6a1.3 1.3 0 0 1-1.3 1.3H3.8a1.3 1.3 0 0 1-1.3-1.3V5.3A1.3 1.3 0 0 1 3.8 4h2.6"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="/#features">Features</a>
+    <a href="/guides/">Guides</a>
+    <a href="/security.html" aria-current="page">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li><a href="/security.html" aria-current="page">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="doc doc-narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">RoALT</a><span>/</span><span>Security</span></nav>
+  <h1>Verify every build before you run it.</h1>
+  <p class="doc-lede">RoALT holds your Roblox sign-in cookies on your own machine, so you should never have to take our word for what a build does. Every release is MIT-licensed, built publicly on GitHub Actions, and published with SHA-256 sums and build provenance attestations.</p>
+
+  <h2>Why Windows SmartScreen and macOS Gatekeeper warn</h2>
+  <p>Official builds come only from <a href="https://github.com/inspectsoftware/RoALT/releases">RoALT's GitHub releases</a>. The Windows installer does not carry an Authenticode certificate yet (our open-source code-signing application with SignPath is pending), and the macOS beta is not notarised by Apple yet. Because of that, SmartScreen and Gatekeeper show an unknown-publisher warning even on clean builds. See the <a href="/guides/smartscreen.html">SmartScreen and Gatekeeper walkthrough</a> for step-by-step instructions.</p>
+
+  <h2>1. Check the SHA-256 checksum</h2>
+  <p>Compare your downloaded installer against <a data-verify-sums href="https://github.com/inspectsoftware/RoALT/releases/latest">SHA256SUMS.txt</a> on the <span data-verify-tag>latest</span> GitHub release. If a single byte differs, delete the file.</p>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>Windows PowerShell</span>
+      <button class="btn sm" type="button" data-copy-target="#cmd-win" data-umami-event="copy-verify" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="cmd-win" data-verify-win>Get-FileHash "$env:USERPROFILE\Downloads\RoALT-Setup-1.8.0.exe" -Algorithm SHA256</code></pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>macOS (Terminal)</span>
+      <button class="btn sm" type="button" data-copy-target="#cmd-mac" data-umami-event="copy-verify" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="cmd-mac" data-verify-mac>shasum -a 256 ~/Downloads/RoALT-1.8.0-macos-universal.dmg</code></pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>Linux (Terminal)</span>
+      <button class="btn sm" type="button" data-copy-target="#cmd-linux" data-umami-event="copy-verify" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="cmd-linux" data-verify-linux>sha256sum ~/Downloads/RoALT-1.8.0-linux-x86_64.AppImage</code></pre>
+  </div>
+
+  <h2>2. Verify GitHub build provenance</h2>
+  <p>RoALT's release workflow signs cryptographic build provenance attestations via <code>actions/attest-build-provenance</code>. With the GitHub CLI installed, you can prove that the exact installer on your disk was compiled by GitHub Actions directly from <code>inspectsoftware/RoALT</code>:</p>
+
+  <div class="code-block">
+    <div class="code-head">
+      <span>GitHub CLI attestation check</span>
+      <button class="btn sm" type="button" data-copy-target="#cmd-attest" data-umami-event="copy-verify" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="cmd-attest" data-verify-attest>gh attestation verify "$env:USERPROFILE\Downloads\RoALT-Setup-1.8.0.exe" --repo inspectsoftware/RoALT</code></pre>
+  </div>
+
+  <h2>3. Verify an installed copy inside RoALT</h2>
+  <p>Once installed, open <b>Settings › About › Verify this copy</b>. RoALT hashes its own running executable (<code>%LOCALAPPDATA%\Programs\RoALT\RoALT.exe</code> on Windows) and checks it against the release checksums. You can also inspect the built-in network ledger in RoALT to see every outside host the app contacts.</p>
+  <p>When RoALT updates itself, it verifies the release's detached <code>.sig</code> signature before running the new installer.</p>
+
+  <h2>Inspect the security-critical code</h2>
+  <p>Every part of RoALT that touches cookies, encryption, Roblox auth, Remote, MCP, or releases is open for inspection:</p>
+  <ul class="source-list">
+    <li><a href="https://github.com/inspectsoftware/RoALT/blob/main/src-tauri/src/vault/mod.rs" target="_blank" rel="noopener"><b>Vault &amp; cookie encryption</b><span>src-tauri/src/vault/mod.rs · AES-256-GCM per row</span><svg class="i"><use href="#i-external"/></svg></a></li>
+    <li><a href="https://github.com/inspectsoftware/RoALT/blob/main/src-tauri/src/vault/dpapi.rs" target="_blank" rel="noopener"><b>OS key protection</b><span>src-tauri/src/vault/dpapi.rs · Windows DPAPI, macOS Keychain, Linux keyring</span><svg class="i"><use href="#i-external"/></svg></a></li>
+    <li><a href="https://github.com/inspectsoftware/RoALT/blob/main/src-tauri/src/vault/master.rs" target="_blank" rel="noopener"><b>Master password derivation</b><span>src-tauri/src/vault/master.rs · Argon2id + AES-256-GCM + recovery code</span><svg class="i"><use href="#i-external"/></svg></a></li>
+    <li><a href="https://github.com/inspectsoftware/RoALT/blob/main/src-tauri/src/storage/cipher.rs" target="_blank" rel="noopener"><b>Encrypted SQLite database</b><span>src-tauri/src/storage/cipher.rs · SQLCipher whole-database encryption</span><svg class="i"><use href="#i-external"/></svg></a></li>
+    <li><a href="https://github.com/inspectsoftware/RoALT/blob/main/src-tauri/src/remote/crypto.rs" target="_blank" rel="noopener"><b>RoALT Remote end-to-end encryption</b><span>src-tauri/src/remote/crypto.rs · P-256 ECDH/ECDSA, HKDF-SHA256, AES-256-GCM</span><svg class="i"><use href="#i-external"/></svg></a></li>
+    <li><a href="https://github.com/inspectsoftware/RoALT/blob/main/src-tauri/src/mcp/mod.rs" target="_blank" rel="noopener"><b>AI agents (MCP) local pipe</b><span>src-tauri/src/mcp/mod.rs · Per-user pipe, no network port, no cookie access</span><svg class="i"><use href="#i-external"/></svg></a></li>
+    <li><a href="https://github.com/inspectsoftware/RoALT/blob/main/.github/workflows/release.yml" target="_blank" rel="noopener"><b>Public release &amp; attestation pipeline</b><span>.github/workflows/release.yml · Builds, .sig signing, SHA256SUMS, provenance</span><svg class="i"><use href="#i-external"/></svg></a></li>
+  </ul>
+
+  <h2>Report a security vulnerability</h2>
+  <p>If you find a vulnerability in RoALT, <code>roalt.dev</code>, or <code>remote.roalt.dev</code>, report it privately to <a href="mailto:business@roalt.dev">business@roalt.dev</a> rather than opening a public GitHub issue or Discord thread. Machine-readable disclosure metadata is published at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
+</main>
+
+<div class="legal-foot">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>

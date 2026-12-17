@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerozine, Bloxstrap &amp; bootstrappers · RoALT</title>
+<meta name="description" content="How RoALT launches Roblox on Windows with Aerozine, how to use Bloxstrap, Fishstrap, Froststrap or Voidstrap, and how Modpacks work without modifying Roblox's files.">
+<link rel="canonical" href="https://roalt.dev/guides/launchers.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/guides/launchers.html">
+<meta property="og:title" content="Aerozine, Bloxstrap &amp; bootstrappers · RoALT">
+<meta property="og:description" content="Use Aerozine's launch card or pair RoALT with Bloxstrap, Fishstrap, Froststrap, Voidstrap, and Modpacks on Windows.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aerozine, Bloxstrap &amp; bootstrappers · RoALT">
+<meta name="twitter:description" content="Use Aerozine's launch card or pair RoALT with Bloxstrap, Fishstrap, Froststrap, Voidstrap, and Modpacks on Windows.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Aerozine, Bloxstrap, and Roblox bootstrappers in RoALT",
+      "description": "How to configure Aerozine, Bloxstrap, Fishstrap, Froststrap, Voidstrap, and Modpacks in RoALT on Windows.",
+      "url": "https://roalt.dev/guides/launchers.html",
+      "author": { "@type": "Organization", "name": "Atoma Labs", "url": "https://atomalabs.org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "RoALT", "item": "https://roalt.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://roalt.dev/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Launchers", "item": "https://roalt.dev/guides/launchers.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="/#features">Features</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/security.html">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/" aria-current="page">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="doc doc-narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">RoALT</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Launchers</span></nav>
+  <h1>Aerozine, Bloxstrap and bootstrappers</h1>
+  <p class="doc-lede">On Windows, RoALT launches Roblox through Aerozine by default, and also works with Roblox's own launcher, Bloxstrap, Fishstrap, Froststrap and Voidstrap.</p>
+
+  <h2>Aerozine (default on Windows)</h2>
+  <p><a href="https://github.com/inspectsoftware/Aerozine" target="_blank" rel="noopener">Aerozine</a> is Atoma Labs' open-source launcher and log reader. While a client starts, Aerozine shows a compact launch card with the game and server progress, then hides once you are in. To go back to launching straight through Roblox's own launcher, open <b>Settings › Launching</b> and choose <b>Roblox's launcher</b> under <b>Launch through</b>.</p>
+
+  <h2>Bloxstrap, Fishstrap, Froststrap and Voidstrap</h2>
+  <ol>
+    <li>Install your preferred bootstrapper first and confirm it launches Roblox on its own.</li>
+    <li>In RoALT, open <b>Settings › Launching</b> and pick your bootstrapper under <b>Launch through</b>.</li>
+    <li>RoALT hands launches to that bootstrapper and continues tracking each client's process, logs, rejoin state, and limits.</li>
+  </ol>
+  <p>If your bootstrapper manages Roblox's graphics settings or FastFlags, RoALT respects that boundary so the two don't fight over settings files.</p>
+
+  <h2>Modpacks without touching Roblox's files</h2>
+  <p>Under <b>More tools › Modpacks</b> (Windows only), you can drop in a zip of custom textures, sounds, skyboxes, or cursors. Instead of overwriting Roblox's install directory, RoALT prepares a hard-linked copy of the client runtime and applies the modpack there, leaving your normal Roblox install untouched.</p>
+
+  <h2>Play links on roblox.com</h2>
+  <p>From RoALT 1.8.0 onward, clicking <b>Play</b> on <code>roblox.com</code> in your regular browser opens Roblox's own launcher again. To browse games and send them straight to your picked RoALT accounts, use the <b>Browse</b> tab inside RoALT or paste any game, private server, or <code>@username</code> link into <b>Play</b>.</p>
+</main>
+
+<div class="legal-foot">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>

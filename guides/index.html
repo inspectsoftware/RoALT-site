@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides · RoALT</title>
+<meta name="description" content="Setup guides for RoALT: verifying SmartScreen and Gatekeeper warnings, pairing RoALT Remote, using Aerozine or Bloxstrap, connecting AI agents with MCP, and running the Linux and macOS betas.">
+<link rel="canonical" href="https://roalt.dev/guides/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/guides/">
+<meta property="og:title" content="RoALT Guides">
+<meta property="og:description" content="Setup and troubleshooting guides for RoALT on Windows, Linux, macOS, Remote, launchers, and MCP.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RoALT Guides">
+<meta name="twitter:description" content="Setup and troubleshooting guides for RoALT on Windows, Linux, macOS, Remote, launchers, and MCP.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "RoALT", "item": "https://roalt.dev/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://roalt.dev/guides/" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="/#features">Features</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/security.html">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/" aria-current="page">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="doc">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">RoALT</a><span>/</span><span>Guides</span></nav>
+  <h1>Guides</h1>
+  <p class="doc-lede">Short walkthroughs for verifying installs, pairing your phone, choosing a launcher, connecting AI agents, and running the Linux and macOS betas.</p>
+
+  <ul class="doc-grid">
+    <li><a class="doc-card" href="/guides/smartscreen.html"><b>SmartScreen &amp; Gatekeeper</b><span>Verify your installer's SHA-256 hash or GitHub provenance and get past the unsigned-app warning safely.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="doc-card" href="/guides/remote.html"><b>RoALT Remote</b><span>Pair your phone with a QR code, choose Viewer or Control, and point RoALT at your own self-hosted relay.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="doc-card" href="/guides/launchers.html"><b>Aerozine, Bloxstrap &amp; bootstrappers</b><span>Use Aerozine's launch card, switch to Bloxstrap, Fishstrap, Froststrap or Voidstrap, and add Modpacks.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="doc-card" href="/guides/mcp.html"><b>AI agents (MCP)</b><span>Connect Claude or Cursor over a local per-user pipe with Off, Read, Manage or Play permissions.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="doc-card" href="/guides/linux-macos.html"><b>Linux &amp; macOS Beta</b><span>Set up Sober and passt on Linux, grant macOS permissions, and see what differs from Windows.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a class="doc-card" href="/security.html"><b>Security &amp; source verification</b><span>Inspect RoALT's vault encryption, SQLCipher storage, Remote cryptography, and disclosure policy.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+  </ul>
+</main>
+
+<div class="legal-foot">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>
