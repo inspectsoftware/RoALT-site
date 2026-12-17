@@ -1,0 +1,9 @@
+.github export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+.htaccess export-ignore
+assets/og-source.html export-ignore
+maintenance.html export-ignore
+scripts export-ignore
+SERVER-CHECKLIST.md export-ignore
+master-plans export-ignore

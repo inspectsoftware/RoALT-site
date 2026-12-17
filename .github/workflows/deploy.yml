@@ -1,9 +1,5 @@
 name: Deploy
 
-# Every push to main goes live on the VPS (141.136.44.100). The code is sent to it, built there
-# next to the live release, and the site switches to it only when that worked: a failed deploy
-# leaves the live site as it was, and shows here as a red run.
-# The key in VPS_DEPLOY_KEY can only run the VPS's deploy of this one site.
 on:
   push:
     branches: [main]
@@ -17,7 +13,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate static site
+        run: node scripts/check.mjs
+
   deploy:
+    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
