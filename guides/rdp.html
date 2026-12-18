@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoALT over Remote Desktop · RoALT</title>
+<meta name="description" content="Run RoALT on a VPS or another PC over Remote Desktop: use the graphics card, keep clients running after you disconnect, and stop anti-AFK pauses.">
+<link rel="canonical" href="https://roalt.dev/guides/rdp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoALT · free for Windows">
+<meta property="og:url" content="https://roalt.dev/guides/rdp.html">
+<meta property="og:title" content="RoALT over Remote Desktop · RoALT">
+<meta property="og:description" content="Use the graphics card, keep clients running after you disconnect, and avoid the minimized-window trap.">
+<meta property="og:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoALT: every Roblox alt, one click from any game, beside the app's Home window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RoALT over Remote Desktop · RoALT">
+<meta name="twitter:description" content="Use the graphics card, keep clients running after you disconnect, and avoid the minimized-window trap.">
+<meta name="twitter:image" content="https://roalt.dev/assets/og.png?v=3">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+<script src="/main.js?v=12" defer></script>
+<script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Running RoALT over Remote Desktop",
+      "description": "Run RoALT on a VPS or another PC over Remote Desktop: use the graphics card, keep clients running after you disconnect, and stop anti-AFK pauses.",
+      "url": "https://roalt.dev/guides/rdp.html",
+      "author": { "@type": "Organization", "name": "Atoma Labs", "url": "https://atomalabs.org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "RoALT", "item": "https://roalt.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://roalt.dev/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Remote Desktop", "item": "https://roalt.dev/guides/rdp.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.9a1.4 1.4 0 0 0-1.4-1.4H3.9a1.4 1.4 0 0 0-1.4 1.4v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav class="bar-links" aria-label="Pages">
+    <a href="/#features">Features</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/security.html">Security</a>
+    <a href="/changelog.html">Changelog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <a class="mark" href="/" aria-label="RoALT home"><b>RoALT</b><span>Roblox account manager</span><span>for Windows</span></a>
+  <div class="bar-end">
+    <a class="chip" href="/#try/home" data-umami-event="try-demo">Try it</a>
+    <a class="btn ink sm" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+    <button class="icon-btn nav-open" type="button" data-nav-open aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="nav-drawer" id="nav-drawer" aria-label="Navigation">
+  <div class="nav-drawer-bar">
+    <b>RoALT</b>
+    <button class="icon-btn" type="button" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="nav-drawer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#features">Features</a></li>
+    <li><a href="/guides/" aria-current="page">Guides</a></li>
+    <li><a href="/security.html">Security</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-drawer-cta">
+    <a class="btn" href="/#try/home" data-umami-event="try-demo">Try it live</a>
+    <a class="btn ink" data-download data-umami-event="download" href="https://github.com/inspectsoftware/RoALT/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download</a>
+  </div>
+</dialog>
+
+<main id="main" class="doc doc-narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">RoALT</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Remote Desktop</span></nav>
+  <h1>RoALT over Remote Desktop</h1>
+  <p class="doc-lede">RoALT runs on a VPS or a second PC you reach with Remote Desktop. Windows treats a remote session differently from a PC you sit at, so set these four things up once.</p>
+
+  <h2>1. Let Roblox use the graphics card</h2>
+  <p>By default Windows draws a Remote Desktop session without the graphics card, so every client renders on the CPU. The CPU fills up after a few clients, even on a strong machine.</p>
+  <p>When RoALT runs in a Remote Desktop session on a PC with a graphics card, it shows <b>Graphics card over Remote Desktop</b> in <b>Settings › Performance › Windows</b> (switch on Advanced Mode if needed). Click <b>Fix</b>, accept the admin prompt, then sign out of Remote Desktop and sign in again. <b>Undo</b> puts the old setting back.</p>
+  <p>To do it by hand: run <code>gpedit.msc</code> and open <b>Computer Configuration › Administrative Templates › Windows Components › Remote Desktop Services › Remote Desktop Session Host › Remote Session Environment</b>. Enable <b>Use hardware graphics adapters for all Remote Desktop Services sessions</b>.</p>
+  <div class="doc-note">
+    <p><b>Most cheap VPS plans have no graphics card.</b> RoALT doesn't show the check there, because there is nothing to switch on. Every client renders on the CPU, so run fewer clients and use low graphics settings in Roblox.</p>
+  </div>
+
+  <h2>2. Don't minimize the Remote Desktop window</h2>
+  <p>When you minimize the Remote Desktop window on your own PC, Windows stops drawing the remote screen. Anti-AFK can't press keys, live previews freeze, and clients can't be brought to the front. Leaving the window open behind other windows is fine.</p>
+  <p>If you want to minimize it anyway, run this once on <b>the PC you connect from</b>, not on the VPS, then reconnect:</p>
+  <div class="code-block">
+    <div class="code-head">
+      <span>Command Prompt or PowerShell, on your own PC</span>
+      <button class="btn sm" type="button" data-copy-target="#rdp-minimize" data-umami-event="copy-rdp" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="rdp-minimize">reg add "HKCU\Software\Microsoft\Terminal Server Client" /v RemoteDesktop_SuppressWhenMinimized /t REG_DWORD /d 2 /f</code></pre>
+  </div>
+
+  <h2>3. Leave without stopping anti-AFK</h2>
+  <p>When you close the Remote Desktop window, the session disconnects and Windows locks it. Clients keep running, but nothing can press keys in a locked session, so Roblox kicks idle clients after about 20 minutes. RoALT pauses anti-AFK, writes it to Activity, and sends a Discord alert if you set one up.</p>
+  <p>To leave and keep anti-AFK working, move the session to the machine's own screen instead of closing the window. Open PowerShell <b>as administrator inside the Remote Desktop session</b> and run:</p>
+  <div class="code-block">
+    <div class="code-head">
+      <span>PowerShell (admin), inside the Remote Desktop session</span>
+      <button class="btn sm" type="button" data-copy-target="#rdp-tscon" data-umami-event="copy-rdp" aria-live="polite"><svg class="i"><use href="#i-copy"/></svg><span>Copy command</span></button>
+    </div>
+    <pre><code id="rdp-tscon">tscon (Get-Process -Id $PID).SessionId /dest:console</code></pre>
+  </div>
+  <p>Remote Desktop disconnects at once, but the session stays unlocked and keeps running. Connect again any time as usual.</p>
+  <ul>
+    <li>The screen size can change, often to 1024×768 on a VPS with no monitor, and client windows may move. Arrange them again after you reconnect.</li>
+    <li>Try it with one client first on a new VPS, to make sure Roblox keeps drawing on that machine's screen.</li>
+    <li>Never <b>sign out</b> to leave. Signing out closes every client.</li>
+  </ul>
+
+  <h2>4. Playing by hand over Remote Desktop</h2>
+  <p>Remote Desktop sends the mouse as a position on the screen, not as movement. In Roblox, turning the camera with the right mouse button or Shift Lock can spin or jump. RoALT can't change that. Play by hand at the PC itself, or use a remote tool built for games, and use Remote Desktop only to manage RoALT.</p>
+
+  <h2>Watch from your phone instead</h2>
+  <p>To check on clients, you don't need to keep Remote Desktop open. <a href="/guides/remote.html">RoALT Remote</a> shows running clients, previews and crashes on your phone, and it keeps working after you leave the session as in step 3.</p>
+
+  <h2>Asking for help</h2>
+  <p>If something still goes wrong, copy a diagnostics report in RoALT and send it on <a href="https://discord.gg/roaltdev">Discord</a> or in a <a href="https://github.com/inspectsoftware/RoALT/issues">GitHub issue</a>. The report says whether RoALT ran in a Remote Desktop session and which graphics card it found, so say which VPS or host you use.</p>
+</main>
+
+<div class="legal-foot">
+  <footer class="foot">
+    <p>RoALT is an independent project, not affiliated with or endorsed by Roblox Corporation.</p>
+    <p class="foot-links">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/security.html">Security</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.roblox.com/games/102259086923102/Donation-Experience#!/store">Support RoALT</a>
+      <a href="https://github.com/inspectsoftware/RoALT/issues">Report an issue</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>
