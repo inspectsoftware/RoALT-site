@@ -4,6 +4,8 @@
 
 ## Completed on 2026-12-20
 
+- **www redirects to the apex** (`/etc/caddy/Caddyfile`, backup `/etc/caddy/Caddyfile.bak-20261220-www`): `www.roalt.dev` is its own block with `redir https://roalt.dev{uri} 301`; the site block is `roalt.dev` only.
+- **DNS (Cloudflare)**: DMARC `p=quarantine` with `rua=mailto:business@roalt.dev`; CAA `issue` for letsencrypt.org, sectigo.com, pki.goog and ssl.com plus `iodef` to the business inbox.
 - **Discord CDN allowed for images** (`/etc/caddy/Caddyfile` `@site` CSP, backup `/etc/caddy/Caddyfile.bak-20261220`): `img-src` now includes `https://cdn.discordapp.com` for the hero Discord pill's server icon and banner.
 
 ## Completed on 2026-12-17
