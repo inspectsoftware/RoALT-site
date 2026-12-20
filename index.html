@@ -27,8 +27,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/ui/home.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/style.css?v=13">
-<script src="/main.js?v=12" defer></script>
+<link rel="stylesheet" href="/style.css?v=14">
+<script src="/main.js?v=13" defer></script>
 <script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
 <script type="application/ld+json">
 {
@@ -81,13 +81,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <svg class="sprite" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.2 8 2.6l5.5 4.6M4 6v6.4A1.1 1.1 0 0 0 5.1 13.5h5.8a1.1 1.1 0 0 0 1.1-1.1V6M6.6 13.5V10h2.8v3.5"/></symbol>
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.5-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></symbol>
-  <symbol id="i-accounts" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.7"/><path d="M2.9 14c.3-2.7 2.4-4.4 5.1-4.4s4.8 1.7 5.1 4.4"/></symbol>
-  <symbol id="i-gauge" viewBox="0 0 16 16"><path d="M2.7 10.65a5.3 5.3 0 1 1 10.6 0"/><path d="M8 10.65l2.6-3.4"/></symbol>
-  <symbol id="i-servers" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1.3"/><rect x="2.5" y="9" width="11" height="4.5" rx="1.3"/><path d="M5 4.75h.01M5 11.25h.01"/></symbol>
-  <symbol id="i-monitor" viewBox="0 0 16 16"><path d="M1.5 8.6h2.6L5.8 4l3 8 1.7-3.4h4"/></symbol>
-  <symbol id="i-settings" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.9"/><circle cx="8" cy="8" r="5.6" stroke-width="1.9" stroke-linecap="butt" stroke-dasharray="2.15 2.25" stroke-dashoffset="1.1"/><circle cx="8" cy="8" r="1.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.3 8 10.5l3.2-3.2M2.5 13.5h11"/></symbol>
   <symbol id="i-external" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 7.6 8.4M12 9.6v2.6a1.3 1.3 0 0 1-1.3 1.3H3.8a1.3 1.3 0 0 1-1.3-1.3V5.3A1.3 1.3 0 0 1 3.8 4h2.6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
@@ -180,18 +174,12 @@
       <span class="cursor-label" id="cursor-label" aria-hidden="true"><span class="pic"></span><span class="txt"><b></b><span></span></span></span>
     </div>
 
-    <div class="island" id="island" role="group" aria-label="Choose a window">
-      <span class="ghost" aria-hidden="true"></span>
-      <button class="tile" aria-label="Home" aria-pressed="true"><svg class="i"><use href="#i-home"/></svg><span class="lbl" aria-hidden="true">Home</span></button>
-      <button class="tile" aria-label="Play" aria-pressed="false"><svg class="i"><use href="#i-play"/></svg><span class="lbl" aria-hidden="true">Play</span></button>
-      <button class="tile" aria-label="Accounts" aria-pressed="false"><svg class="i"><use href="#i-accounts"/></svg><span class="lbl" aria-hidden="true">Accounts</span></button>
-      <button class="tile" aria-label="Performance" aria-pressed="false"><svg class="i"><use href="#i-gauge"/></svg><span class="lbl" aria-hidden="true">Performance</span></button>
-      <button class="tile" aria-label="Servers" aria-pressed="false"><svg class="i"><use href="#i-servers"/></svg><span class="lbl" aria-hidden="true">Servers</span></button>
-      <button class="tile" aria-label="Monitor" aria-pressed="false"><svg class="i"><use href="#i-monitor"/></svg><span class="lbl" aria-hidden="true">Monitor</span></button>
-      <button class="tile" aria-label="Settings" aria-pressed="false"><svg class="i"><use href="#i-settings"/></svg><span class="lbl" aria-hidden="true">Settings</span></button>
-      <span class="island-sep" aria-hidden="true"></span>
-      <a class="capsule" href="try/?scenario=busy" data-open="deck" data-umami-event="try-demo"><span class="dot" aria-hidden="true"></span>Open it live</a>
-    </div>
+    <a class="discord" href="https://discord.gg/qcj68tHKCX" data-umami-event="discord">
+      <img class="discord-banner" data-dc="banner" alt="">
+      <img class="discord-icon" data-dc="icon" alt="" width="48" height="48">
+      <span class="discord-text"><b>RoALT on Discord</b><span class="discord-counts" data-stat="dc" hidden><span class="on"><b data-count="online">0</b> online</span><span><b data-count="members">0</b> members</span></span></span>
+      <span class="discord-join">Join</span>
+    </a>
 
     <div class="corners">
       <p><span>Free</span><span>Windows&nbsp;10&nbsp;&amp;&nbsp;11</span><span class="stat" data-stat="dl" hidden><b data-count="downloads">0</b> downloads</span></p>

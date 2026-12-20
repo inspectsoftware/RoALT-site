@@ -169,7 +169,7 @@ b[data-count], .version { font-variant-numeric: tabular-nums; }
 .nav-drawer-cta { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
 .nav-drawer-cta .btn { flex: 1 1 auto; justify-content: center; height: 42px; font-size: var(--t-meta); }
 
-/* ---------- The stage: deck of RoALT windows, the island, the title ---------- */
+/* ---------- The stage: deck of RoALT windows, the Discord pill, the title ---------- */
 
 .stage {
   --deck-h: clamp(210px, calc(100svh - 370px), 600px);
@@ -249,49 +249,34 @@ b[data-count], .version { font-variant-numeric: tabular-nums; }
 .cursor-label .txt { display: flex; gap: 8px; align-items: baseline; }
 .cursor-label .txt span { color: var(--ink-2); }
 
-/* The island, rebuilt from the app: a dark pill, the current tile chalk and wearing its label. */
-.island {
-  position: relative;
-  display: flex; align-items: center; gap: 2px;
-  height: 44px; padding: 4px; margin-top: 16px;
-  border-radius: 999px;
-  background: var(--island); color: var(--app-fg2);
+.discord {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; gap: 12px;
+  height: 60px; padding: 6px; margin-top: 16px;
+  border-radius: 999px; background: var(--island); color: var(--app-fg2);
+  font-size: var(--t-meta); line-height: 1.3; text-decoration: none; white-space: nowrap;
+  transition: scale .22s var(--spring);
 }
-.ghost {
-  position: absolute; left: 0; top: 4px; height: 36px; width: 36px;
-  border-radius: 999px; background: rgb(255 255 255 / .09);
-  opacity: 0; pointer-events: none;
-  transition: transform .22s var(--spring), width .22s var(--spring), opacity .15s;
+.discord:active { scale: .98; }
+.discord:focus-visible { outline-offset: 3px; }
+.discord-banner {
+  position: absolute; inset: 0 0 0 auto; z-index: -1; width: 30%; height: 100%;
+  object-fit: cover; object-position: right; opacity: .3; mask-image: linear-gradient(to right, transparent, #000 75%);
 }
-.island:hover .ghost.on { opacity: 1; }
-.tile {
-  position: relative; z-index: 1;
-  display: flex; align-items: center; height: 36px; padding: 0 10px;
-  border: 0; border-radius: 999px; background: transparent; color: inherit;
-  font-size: var(--t-meta); font-weight: 500; cursor: pointer;
-  transition: background-color .2s var(--ease), color .2s var(--ease), scale .22s var(--spring);
+.discord-icon { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--app); }
+.discord-text { display: grid; padding-right: 8px; text-align: left; }
+.discord-text > b { font-size: 15px; font-weight: 600; color: var(--chalk); }
+.discord-counts { display: flex; gap: 12px; }
+.discord-counts > span { display: inline-flex; align-items: center; gap: 6px; }
+.discord-counts > span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--app-fg2); }
+.discord-counts .on::before { background: var(--ok); }
+.discord-counts b { font-weight: 500; color: #ededed; }
+.discord-join {
+  display: flex; align-items: center; height: 48px; margin-left: auto; padding: 0 24px; border-radius: 999px;
+  background: var(--lime); color: var(--app); font-size: 15px; font-weight: 600;
+  transition: filter .2s;
 }
-.tile:active { scale: .94; }
-.tile:hover { color: #ededed; }
-.tile .lbl {
-  max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap;
-  transition: max-width .32s var(--spring), opacity .2s var(--ease), margin .32s var(--spring);
-}
-.tile[aria-pressed="true"] { background: var(--chalk); color: var(--app); }
-.tile[aria-pressed="true"] .lbl { max-width: 120px; opacity: 1; margin-left: 7px; }
-.tile:focus-visible, .capsule:focus-visible { outline-color: var(--chalk); outline-offset: 1px; }
-.island-sep { width: 1px; height: 20px; margin: 0 4px; background: rgb(255 255 255 / .12); }
-.capsule {
-  display: flex; align-items: center; gap: 8px;
-  height: 36px; padding: 0 14px 0 12px; border-radius: 999px;
-  background: #222; color: #ededed;
-  font-size: var(--t-meta); font-weight: 500; text-decoration: none; white-space: nowrap;
-  transition: background-color .2s var(--ease), scale .22s var(--spring);
-}
-.capsule:hover { background: #2c2c2c; }
-.capsule:active { scale: .96; }
-.capsule .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: pulse 2s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .35; } }
+.discord:hover .discord-join { filter: brightness(1.08); }
 
 .stage h1 {
   margin-top: 8px;
@@ -705,8 +690,6 @@ body.demo-open { overflow: hidden; }
   .mark { align-items: flex-start; text-align: left; }
   .head { grid-template-columns: 1fr; }
   .lists, .two { grid-template-columns: 1fr; }
-  .tile { padding: 0 9px; }
-  .tile[aria-pressed="true"] .lbl { max-width: 0; opacity: 0; margin-left: 0; }
 }
 @media (max-width: 640px) {
   :root { --bar: 56px; }
@@ -715,9 +698,9 @@ body.demo-open { overflow: hidden; }
   .stage { min-height: 0; }
   .stage-mid { --deck-w: 100%; padding-top: calc(var(--bar) + 8px); }
   .deck-wrap { margin-top: 12px; }
-  .island { gap: 0; padding: 3px; height: 42px; }
-  .tile { padding: 0 8px; }
-  .capsule { padding: 0 10px; }
+  .discord { height: 52px; padding: 5px; gap: 10px; }
+  .discord-icon { width: 42px; height: 42px; }
+  .discord-join { height: 42px; padding: 0 18px; }
   .stage h1 { font-size: 32px; }
   .corners { flex-direction: column; margin-top: 32px; }
   .corners p:last-child { text-align: left; }
@@ -729,12 +712,13 @@ body.demo-open { overflow: hidden; }
   .qs details p { padding: 0 18px 20px; }
   .demo-foot span:last-child { display: none; }
 }
+@media (max-width: 400px) {
+  .discord-counts > span:last-child { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
   .js .rise { opacity: 1; transform: none; }
   .card[data-depth="1"], .card[data-depth="2"] { transform: none; }
-  .tile .lbl { display: none; }
-  .tile[aria-pressed="true"] .lbl { display: inline; }
 }

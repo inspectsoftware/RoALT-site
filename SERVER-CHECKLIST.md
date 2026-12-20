@@ -2,6 +2,10 @@
 
 `roalt.dev` is served by Caddy on the VPS, which ignores `.htaccess`. Because `git archive HEAD` excludes internal tooling via `.gitattributes`, server-side settings live outside git.
 
+## Completed on 2026-12-20
+
+- **Discord CDN allowed for images** (`/etc/caddy/Caddyfile` `@site` CSP, backup `/etc/caddy/Caddyfile.bak-20261220`): `img-src` now includes `https://cdn.discordapp.com` for the hero Discord pill's server icon and banner.
+
 ## Completed on 2026-12-17
 
 - **Caddy CSP tightened** (`/etc/caddy/Caddyfile`, backup `/etc/caddy/Caddyfile.bak-20261217`): removed dead `roalt-visitors.iusethisemailforkrunker.workers.dev` from `connect-src`; kept `style-src 'self' 'unsafe-inline'` scoped to `/try` and `/try/*` only (`motion` runtime), with strict `style-src 'self'` everywhere else; `/.well-known/*` remains allowed via `(static)`.

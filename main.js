@@ -151,9 +151,21 @@ function loadReleases() {
   });
 }
 
+const discordImage = (dir, id, hash, size) =>
+  `https://cdn.discordapp.com/${dir}/${id}/${hash}.webp?size=${size}${hash.startsWith('a_') && !reduced ? '&animated=true' : ''}`;
+
+function showDiscordArt(guild) {
+  [['icon', 'icons', 96], ['banner', 'banners', 600]].forEach(([key, dir, size]) => {
+    const img = $(`[data-dc="${key}"]`);
+    if (img && guild[key] && !img.src) img.src = discordImage(dir, guild.id, guild[key], size);
+  });
+}
+
 function loadDiscord() {
   return getJSON('https://discord.com/api/v9/invites/qcj68tHKCX?with_counts=true').then((d) => {
     setCount('online', d.approximate_presence_count);
+    setCount('members', d.approximate_member_count);
+    showDiscordArt(d.guild);
     $$('[data-stat="dc"]').forEach((el) => { el.hidden = false; });
   }).catch(() => {});
 }
@@ -229,16 +241,8 @@ const hideLabel = () => label?.classList.remove('on');
 
 if (deck) {
   const cards = $$('.card', deck);
-  const island = $('#island');
-  const tiles = $$('.tile', island);
-  const ghost = $('.ghost', island);
   let cur = 0;
 
-  const glide = (el) => {
-    ghost.style.width = `${el.offsetWidth}px`;
-    ghost.style.transform = `translateX(${el.offsetLeft}px)`;
-    ghost.classList.add('on');
-  };
   function pick(i) {
     cur = (i + cards.length) % cards.length;
     cards.forEach((c, k) => {
@@ -248,7 +252,6 @@ if (deck) {
       c.setAttribute('aria-hidden', String(!!d));
       c.setAttribute('aria-label', `Open ${c.dataset.name} in the live app`);
     });
-    tiles.forEach((t, k) => { t.setAttribute('aria-pressed', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
   }
   pick(0);
 
@@ -256,23 +259,13 @@ if (deck) {
   let auto = reduced ? null : setInterval(() => { if (onScreen && document.visibilityState === 'visible') pick(cur + 1); }, 3600);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(deck);
   const stopAuto = () => { clearInterval(auto); auto = null; };
-  ['pointerenter', 'focusin'].forEach((ev) => { deck.addEventListener(ev, stopAuto); island.addEventListener(ev, stopAuto); });
-
-  tiles.forEach((t, k) => {
-    t.addEventListener('click', () => pick(k));
-    t.addEventListener('pointerenter', () => glide(t));
-    t.addEventListener('focus', () => glide(t));
-  });
-  island.addEventListener('pointerleave', () => ghost.classList.remove('on'));
-  island.addEventListener('keydown', (e) => {
-    const k = tiles.indexOf(document.activeElement);
-    if (k < 0) return;
-    const to = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: tiles.length - 1 }[e.key];
-    if (to === undefined) return;
+  ['pointerenter', 'focusin'].forEach((ev) => deck.addEventListener(ev, stopAuto));
+  deck.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
     e.preventDefault();
-    const n = (to + tiles.length) % tiles.length;
-    tiles[n].focus();
-    pick(n);
+    pick(cur + step);
+    cards[cur].focus();
   });
 
   let travel = 0, last = null;
