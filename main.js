@@ -209,7 +209,7 @@ const seen = new IntersectionObserver((entries) => {
 
 function watch(sec) {
   if (reduced || !sec) return;
-  $$(':scope > .head > *, :scope > h2, :scope > .giant, :scope > .film, .how-text > h2, .steps > li, .run, .tiles > li, .news-row > *, .lists > div, .qs > details, .close-row > *', sec)
+  $$(':scope > .head > *, :scope > h2, :scope > .giant, :scope > .film, .how-text > h2, .steps > li, .run, .tiles > li, .news-row > *, .lists > div, .qs > details, .xmas-text > *, .close-row > *', sec)
     .forEach((el) => el.classList.add('rise'));
   seen.observe(sec);
 }
@@ -461,7 +461,7 @@ $$('[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
   f.focus();
 }));
 
-$$('.stage .win').forEach((w) => w.addEventListener('click', (e) => {
+$$('.stage .win[data-place]').forEach((w) => w.addEventListener('click', (e) => {
   e.preventDefault();
   openDemo(w.dataset.place, w);
 }));

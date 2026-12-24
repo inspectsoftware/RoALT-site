@@ -28,7 +28,10 @@
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/ui/home.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/style.css?v=14">
-<script src="/main.js?v=13" defer></script>
+<link rel="stylesheet" href="/winter.css?v=1">
+<script src="/winter.js?v=1"></script>
+<script src="/snow.js?v=1" defer></script>
+<script src="/main.js?v=14" defer></script>
 <script defer src="/u/script.js" data-website-id="0d243d40-32e5-4367-9f7e-3ff2f5114491"></script>
 <script type="application/ld+json">
 {
@@ -203,6 +206,7 @@
     <a class="win" href="try/?scenario=busy" data-place="servers" tabindex="-1"><img src="assets/ui/servers.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Servers</span></a>
     <a class="win" href="try/?scenario=busy" data-place="remote" tabindex="-1"><img src="assets/ui/remote.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Remote</span></a>
     <a class="win" href="try/?scenario=busy" data-place="developer" tabindex="-1"><img src="assets/ui/developer.webp" alt="" width="1280" height="800" loading="lazy"><span class="strip">Developer</span></a>
+    <a class="win win-card season" href="#christmas" tabindex="-1"><img src="assets/winter/card-480.webp" alt="" width="480" height="600" loading="lazy"><span class="strip">Christmas</span></a>
   </div>
 </section>
 
@@ -383,6 +387,15 @@
     <details><summary>Where is my data?</summary><p>In <code>%LOCALAPPDATA%\RoALT</code> on Windows, <code>~/Library/Application Support/RoALT</code> on macOS, or <code>~/.local/share/roalt</code> on Linux. Settings, Data opens it or moves it to another folder or drive. Uninstalling on Windows keeps it unless you tick "also delete my data". See the <a href="/guides/linux-macos.html">Linux &amp; macOS guide</a>.</p></details>
     <details><summary>Is the app on this page the real one?</summary><p>Yes: it is RoALT's own interface, running in your browser on sample accounts and games. It can't sign in, launch Roblox or reach your PC. For that, download it.</p></details>
   </div>
+</section>
+
+<section id="christmas" class="sec xmas season" aria-labelledby="christmas-title">
+  <div class="xmas-text">
+    <h2 id="christmas-title">Merry Christmas from RoALT</h2>
+    <p>Our card this year: seven alts stacked into a tree, every one of them playing. Send it to someone with too many.</p>
+    <a class="btn" href="/assets/winter/roalt-merry-christmas.jpg" download data-umami-event="christmas-card"><svg class="i"><use href="#i-download"/></svg>Save the card</a>
+  </div>
+  <a class="xmas-card" href="/assets/winter/roalt-merry-christmas.jpg"><img src="/assets/winter/card-960.webp" srcset="/assets/winter/card-480.webp 480w, /assets/winter/card-960.webp 960w, /assets/winter/card-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 56vh" alt="RoALT's Christmas card: snow-capped account pills stacked into a tree with a snowflake on top, above the words Merry Christmas" width="960" height="1200" loading="lazy"></a>
 </section>
 
 <section class="close" aria-labelledby="close-title">
