@@ -108,7 +108,7 @@ async function cachedReleases(key, ttl) {
 function hydrateVerify(rel, exe) {
   const sums = rel.assets.find((a) => a.name === 'SHA256SUMS.txt');
   const dmg = rel.assets.find((a) => /\.dmg$/i.test(a.name));
-  const appimage = rel.assets.find((a) => /\.AppImage$/i.test(a.name));
+  const appimage = rel.assets.find((a) => a.name.endsWith('-linux-x64.AppImage')) ?? rel.assets.find((a) => /\.AppImage$/i.test(a.name));
   $$('[data-verify-tag]').forEach((el) => { el.textContent = rel.tag_name; });
   if (sums) $$('[data-verify-sums]').forEach((a) => { a.href = sums.browser_download_url; });
   if (exe) {
