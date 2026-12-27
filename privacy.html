@@ -79,7 +79,7 @@
 
 <main id="main" class="legal">
   <h1>Privacy policy</h1>
-  <p class="legal-date">Last updated 17 December 2026</p>
+  <p class="legal-date">Last updated 27 December 2026</p>
 
   <p>This policy covers the public version of the RoALT desktop app, the website roalt.dev, RoALT Remote at remote.roalt.dev and the Developer API at api.roalt.dev. RoALT is made by Atoma Labs. Questions and requests go to <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</p>
   <p>Short version: RoALT has no RoALT account, sells nothing about you and shows no ads based on you. Your Roblox accounts stay on your PC.</p>
@@ -99,6 +99,9 @@
 
   <h2>RoALT Remote</h2>
   <p>Remote lets your own phone or browser see and control your RoALT PCs. Everything between your PC and your devices is end-to-end encrypted: the relay at remote.roalt.dev passes it along without being able to read it, and stores nothing on disk. To route messages the relay sees IP addresses, a random ID for each PC, the RoALT version, when PCs are online and how many devices are attached. The relay writes no per-connection log. The web server's access log for the dashboard page (IP address and browser) rolls over at 10 MiB, and old files are deleted within 72 hours of rolling over.</p>
+  <p><b>Alerts on your devices</b> are off until you turn them on, both in RoALT and on the device. The device then gives your PC a push address from its browser maker (Google, Mozilla, Apple or Microsoft). RoALT keeps it in its encrypted database and deletes it when you remove the device. Your PC sends each alert, encrypted, straight to that push service. The service can't read the alert, but it sees your PC's IP address and when alerts are sent.</p>
+  <p><b>Offline alerts</b> tell your devices when your PC crashes, restarts, sleeps, or loses power or internet. They come with alerts and have their own switch. A PC that is offline can't send anything, so while it is connected it leaves encrypted alerts with the relay, for up to 16 devices. The relay can't read them. It does see each device's push address and whether your PC said it was closing, restarting or going to sleep.</p>
+  <p>The relay keeps this in memory only and deletes it when an alert has been sent, when you turn offline alerts or Remote off, or when you quit RoALT. If your PC reconnects first, the old alerts are replaced. After an alert, the relay remembers your PC's IP address for 10 minutes and the time it went offline for up to 24 hours, so RoALT can tell you how long it was gone. Restarting the relay erases all of it. Its log notes that an alert was sent and to how many devices, with no address or ID. A push service may hold an undelivered offline alert for up to 24 hours.</p>
 
   <h2>The website roalt.dev</h2>
   <ul>
@@ -134,7 +137,7 @@
 
   <h2>Your choices and rights</h2>
   <ul>
-    <li>Turn off the online counter, News, the sponsor card, Rolimons and Remote in Settings.</li>
+    <li>Turn off the online counter, News, the sponsor card, Rolimons, Remote, device alerts and offline alerts in Settings.</li>
     <li>Ask for a copy of the data we hold about you, or for it to be deleted, at <a href="mailto:business@roalt.dev">business@roalt.dev</a>.</li>
     <li>Delete your developer account in the API portal at api.roalt.dev, or ask us to.</li>
     <li>Uninstalling RoALT on Windows with "also delete my data" removes everything it stored on your PC. On macOS and Linux, delete the folder named above.</li>
